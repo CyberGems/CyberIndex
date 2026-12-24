@@ -1,7 +1,7 @@
 "use strict";
 
 /**
- * CyberIndex background script (Firefox MV3 event page).
+ * CyberRank background script (Firefox MV3 event page).
  *
  * Aggregates free public data sources for the active site and keeps the
  * toolbar badge updated from the bundled offline snapshot or the live rank.
@@ -662,7 +662,7 @@ async function updateBadgeForTab(tabId, url) {
 
   if (!host) {
     await browser.action.setBadgeText({ tabId, text: "" });
-    await browser.action.setTitle({ tabId, title: "CyberIndex" });
+    await browser.action.setTitle({ tabId, title: "CyberRank" });
     return;
   }
 

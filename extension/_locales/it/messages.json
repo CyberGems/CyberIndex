@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "CyberIndex — classifiche pubbliche dei siti"
+    "message": "CyberRank — classifiche pubbliche dei siti"
   },
   "extShortName": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "extDescription": {
     "message": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server."
   },
   "commandOpen": {
-    "message": "Apri CyberIndex"
+    "message": "Apri CyberRank"
   },
   "popupTitle": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "copyReport": {
     "message": "Copia report"
@@ -423,13 +423,13 @@
     "message": "Pagina non supportata"
   },
   "onlyWebPages": {
-    "message": "CyberIndex analizza solo pagine web"
+    "message": "CyberRank analizza solo pagine web"
   },
   "openHttp": {
     "message": "Apri un indirizzo <code>http://</code> o <code>https://</code> e fai di nuovo clic sull'icona."
   },
   "optionsTitle": {
-    "message": "CyberIndex · Impostazioni"
+    "message": "CyberRank · Impostazioni"
   },
   "optionsSub": {
     "message": "Chiavi opzionali per le fonti che richiedono una registrazione gratuita."
@@ -465,7 +465,7 @@
     "message": "Modalità offline (solo snapshot offline)"
   },
   "offlineHelp": {
-    "message": "Se attivata, CyberIndex non contatta alcuna API esterna e non sonda il sito visitato. Mostra solo le tre liste incluse e il badge usa lo snapshot locale."
+    "message": "Se attivata, CyberRank non contatta alcuna API esterna e non sonda il sito visitato. Mostra solo le tre liste incluse e il badge usa lo snapshot locale."
   },
   "offlineToggle": {
     "message": "Non inviare il dominio a servizi esterni"
@@ -492,7 +492,7 @@
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>Google DNS</strong> e <strong>ipwho.is</strong>: servizi pubblici senza chiave."
   },
   "shortcutNote": {
-    "message": "Scorciatoia da tastiera: <code>Alt+Shift+R</code> apre CyberIndex. Per modificarla: <code>about:addons</code> → icona ingranaggio → «Gestisci scorciatoie delle estensioni». L'autorizzazione sull'attività di navigazione è richiesta da Firefox per interrogare le API con il dominio della scheda; la modalità offline impedisce qualsiasi invio."
+    "message": "Scorciatoia da tastiera: <code>Alt+Shift+R</code> apre CyberRank. Per modificarla: <code>about:addons</code> → icona ingranaggio → «Gestisci scorciatoie delle estensioni». L'autorizzazione sull'attività di navigazione è richiesta da Firefox per interrogare le API con il dominio della scheda; la modalità offline impedisce qualsiasi invio."
   },
   "saveSettings": {
     "message": "Salva impostazioni"
@@ -590,7 +590,7 @@
     "message": "Nessuna risposta"
   },
   "badgeTitleRank": {
-    "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+    "message": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
     "placeholders": {
       "domain": {
         "content": "$1"
@@ -604,7 +604,7 @@
     }
   },
   "badgeTitleNone": {
-    "message": "CyberIndex — $DOMAIN$ · fuori dalla top $LIMIT$ (istantanea)",
+    "message": "CyberRank — $DOMAIN$ · fuori dalla top $LIMIT$ (istantanea)",
     "placeholders": {
       "domain": {
         "content": "$1"

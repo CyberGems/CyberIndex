@@ -590,7 +590,7 @@ function renderReport(report, options = {}) {
 function reportAsText(report) {
   const s = report.sources || {};
   const ranks = report.offline.ranks;
-  const lines = [`CyberIndex — ${report.host}`, `${t("registrableDomain")} ${report.domain}`];
+  const lines = [`CyberRank — ${report.host}`, `${t("registrableDomain")} ${report.domain}`];
   if (report.offlineOnly) {
     lines.push(`Tranco (snapshot): ${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : "—"}`);
   } else if (s.tranco && s.tranco.ok && s.tranco.data.rank) {

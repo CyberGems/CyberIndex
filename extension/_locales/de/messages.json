@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "CyberIndex — öffentliche Seiten-Rankings"
+    "message": "CyberRank — öffentliche Seiten-Rankings"
   },
   "extShortName": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "extDescription": {
     "message": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/Geo und Serverstatus."
   },
   "commandOpen": {
-    "message": "CyberIndex öffnen"
+    "message": "CyberRank öffnen"
   },
   "popupTitle": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "copyReport": {
     "message": "Bericht kopieren"
@@ -423,13 +423,13 @@
     "message": "Nicht unterstützte Seite"
   },
   "onlyWebPages": {
-    "message": "CyberIndex analysiert nur Webseiten"
+    "message": "CyberRank analysiert nur Webseiten"
   },
   "openHttp": {
     "message": "Öffne eine <code>http://</code>- oder <code>https://</code>-Adresse und klicke erneut auf das Symbol."
   },
   "optionsTitle": {
-    "message": "CyberIndex · Einstellungen"
+    "message": "CyberRank · Einstellungen"
   },
   "optionsSub": {
     "message": "Optionale Schlüssel für Quellen, die eine kostenlose Registrierung erfordern."
@@ -465,7 +465,7 @@
     "message": "Offline-Modus (nur Offline-Snapshot)"
   },
   "offlineHelp": {
-    "message": "Wenn aktiviert, kontaktiert CyberIndex keine externe API und testet die besuchte Website nicht. Es werden nur die drei mitgelieferten Listen angezeigt; das Badge nutzt den lokalen Snapshot."
+    "message": "Wenn aktiviert, kontaktiert CyberRank keine externe API und testet die besuchte Website nicht. Es werden nur die drei mitgelieferten Listen angezeigt; das Badge nutzt den lokalen Snapshot."
   },
   "offlineToggle": {
     "message": "Domain nicht an externe Dienste senden"
@@ -492,7 +492,7 @@
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>Google DNS</strong> und <strong>ipwho.is</strong>: öffentliche Dienste ohne Schlüssel."
   },
   "shortcutNote": {
-    "message": "Tastenkürzel: <code>Alt+Shift+R</code> öffnet CyberIndex. Zum Ändern: <code>about:addons</code> → Zahnrad-Symbol → «Erweiterungs-Tastenkürzel verwalten». Die Berechtigung für die Browsing-Aktivität ist in Firefox erforderlich, um APIs mit der Domain des Tabs abzufragen; der Offline-Modus verhindert jede Übertragung."
+    "message": "Tastenkürzel: <code>Alt+Shift+R</code> öffnet CyberRank. Zum Ändern: <code>about:addons</code> → Zahnrad-Symbol → «Erweiterungs-Tastenkürzel verwalten». Die Berechtigung für die Browsing-Aktivität ist in Firefox erforderlich, um APIs mit der Domain des Tabs abzufragen; der Offline-Modus verhindert jede Übertragung."
   },
   "saveSettings": {
     "message": "Einstellungen speichern"
@@ -590,7 +590,7 @@
     "message": "Keine Antwort"
   },
   "badgeTitleRank": {
-    "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+    "message": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
     "placeholders": {
       "domain": {
         "content": "$1"
@@ -604,7 +604,7 @@
     }
   },
   "badgeTitleNone": {
-    "message": "CyberIndex — $DOMAIN$ · außerhalb Top $LIMIT$ (Snapshot)",
+    "message": "CyberRank — $DOMAIN$ · außerhalb Top $LIMIT$ (Snapshot)",
     "placeholders": {
       "domain": {
         "content": "$1"

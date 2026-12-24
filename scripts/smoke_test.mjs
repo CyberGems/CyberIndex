@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Smoke test for the CyberIndex background script.
+ * Smoke test for the CyberRank background script.
  *
  * Loads extension/background.js inside a Node VM with a minimal `browser`
  * stub (in-memory storage, local file fetch for moz-extension:// URLs) and

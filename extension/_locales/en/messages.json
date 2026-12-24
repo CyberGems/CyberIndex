@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "CyberIndex — public site rankings"
+    "message": "CyberRank — public site rankings"
   },
   "extShortName": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "extDescription": {
     "message": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status."
   },
   "commandOpen": {
-    "message": "Open CyberIndex"
+    "message": "Open CyberRank"
   },
   "popupTitle": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "copyReport": {
     "message": "Copy report"
@@ -423,13 +423,13 @@
     "message": "Unsupported page"
   },
   "onlyWebPages": {
-    "message": "CyberIndex only analyzes web pages"
+    "message": "CyberRank only analyzes web pages"
   },
   "openHttp": {
     "message": "Open an <code>http://</code> or <code>https://</code> address and click the icon again."
   },
   "optionsTitle": {
-    "message": "CyberIndex · Settings"
+    "message": "CyberRank · Settings"
   },
   "optionsSub": {
     "message": "Optional keys for sources that require free registration."
@@ -465,7 +465,7 @@
     "message": "Offline mode (offline snapshot only)"
   },
   "offlineHelp": {
-    "message": "When enabled, CyberIndex does not contact any external API or probe the visited site. It only shows the three bundled lists and the badge uses the local snapshot."
+    "message": "When enabled, CyberRank does not contact any external API or probe the visited site. It only shows the three bundled lists and the badge uses the local snapshot."
   },
   "offlineToggle": {
     "message": "Do not send the domain to external services"
@@ -492,7 +492,7 @@
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>Google DNS</strong> and <strong>ipwho.is</strong>: public keyless services."
   },
   "shortcutNote": {
-    "message": "Keyboard shortcut: <code>Alt+Shift+R</code> opens CyberIndex. To change it: <code>about:addons</code> → gear icon → «Manage Extension Shortcuts». The browsing activity permission is required by Firefox to query APIs with the tab's domain; offline mode prevents any sending."
+    "message": "Keyboard shortcut: <code>Alt+Shift+R</code> opens CyberRank. To change it: <code>about:addons</code> → gear icon → «Manage Extension Shortcuts». The browsing activity permission is required by Firefox to query APIs with the tab's domain; offline mode prevents any sending."
   },
   "saveSettings": {
     "message": "Save settings"
@@ -590,7 +590,7 @@
     "message": "No response"
   },
   "badgeTitleRank": {
-    "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+    "message": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
     "placeholders": {
       "domain": {
         "content": "$1"
@@ -604,7 +604,7 @@
     }
   },
   "badgeTitleNone": {
-    "message": "CyberIndex — $DOMAIN$ · outside top $LIMIT$ (snapshot)",
+    "message": "CyberRank — $DOMAIN$ · outside top $LIMIT$ (snapshot)",
     "placeholders": {
       "domain": {
         "content": "$1"

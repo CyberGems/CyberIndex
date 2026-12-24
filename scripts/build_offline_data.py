@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the bundled offline ranking snapshot for CyberIndex.
+"""Build the bundled offline ranking snapshot for CyberRank.
 
 Downloads three free top-1M lists and writes one compact JSON file per source
 into extension/data/ with the top LIMIT domains from each list:
@@ -52,7 +52,7 @@ SOURCES = {
     },
 }
 
-UA = "CyberIndex/0.1 (offline index builder)"
+UA = "CyberRank/0.1 (offline index builder)"
 
 
 def download(name: str, url: str, use_cache: bool = True) -> Path:

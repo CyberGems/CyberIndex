@@ -7,7 +7,7 @@
   "description": "__MSG_extDescription__",
   "browser_specific_settings": {
     "gecko": {
-      "id": "cyberindex@cybergems.org",
+      "id": "cyberrank@cybergems.org",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
@@ -37,7 +37,7 @@
     ]
   },
   "action": {
-    "default_title": "CyberIndex",
+    "default_title": "CyberRank",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

@@ -1,4 +1,4 @@
-# CyberIndex
+# CyberRank
 
 [English](README.md)
 
@@ -48,7 +48,7 @@ Requisitos: Firefox 140 o superior en escritorio. No se ha probado en Android.
 
 1. Abre `about:debugging#/runtime/this-firefox`.
 2. Pulsa **Cargar complemento temporal…**.
-3. Selecciona `extension/manifest.json` (o el zip `dist/cyberindex-0.1.4.zip`).
+3. Selecciona `extension/manifest.json` (o el zip `dist/cyberrank-0.1.4.zip`).
 4. Si Firefox muestra permisos de acceso a sitios, acéptalos: hacen falta para consultar las APIs y sondear el servidor.
 
 También se puede lanzar en desarrollo con:
@@ -80,7 +80,7 @@ Los seis catálogos se generan desde un único registro en `scripts/build_locale
 
 ```
 extension/
-  manifest.json          MV3, Firefox 140+, default_locale en, gecko id cyberindex@cybergems.org, atajo Alt+Shift+R
+  manifest.json          MV3, Firefox 140+, default_locale en, gecko id cyberrank@cybergems.org, atajo Alt+Shift+R
   _locales/              Seis catálogos de mensajes (en, es, de, fr, it, pt_BR)
   background.js          Event page: PSL, snapshot offline, fuentes, caché, badge, mensajes
   data/
@@ -103,7 +103,7 @@ scripts/
   build_preview.mjs      Genera una vista previa estática del popup con datos mock
   capture_previews.mjs   Captura y recorta las imágenes del README a su altura natural
 dist/
-  cyberindex-0.1.4.zip     Paquete listo para cargar en Firefox
+  cyberrank-0.1.4.zip     Paquete listo para cargar en Firefox
 docs/
   popup-full.png, popup-no-keys.png, popup-offline.png, popup-loading.png
   popup-scrollable.png
@@ -145,7 +145,7 @@ node scripts/render_smoke.mjs
 
 # Lint y empaquetado
 npx web-ext lint --source-dir extension
-npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberindex-0.1.4.zip --overwrite-dest
+npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-0.1.4.zip --overwrite-dest
 
 # Vista previa del popup sin abrir Firefox -> scripts/.cache/preview.html
 node scripts/build_preview.mjs
