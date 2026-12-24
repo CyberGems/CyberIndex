@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Minimal browser.i18n stub backed by the real _locales/<lang>/messages.json.
- * Used by the Node VM smoke tests and static previews so they exercise the
- * same keys and placeholder substitution as Firefox.
+ * Mimics Firefox's two-step substitution: first replace $1, $2, ... in each
+ * placeholder's content, then replace $NAME$ in the message. This catches
+ * malformed placeholder content (e.g. "$1$" leaving a stray "$").
  */
 
 import fs from "node:fs";
@@ -21,11 +22,14 @@ export function makeI18n(lang = "en") {
       const entry = catalog[key];
       if (!entry) return "";
       let message = entry.message;
-      const names = entry.placeholders ? Object.keys(entry.placeholders) : [];
-      names.forEach((name, index) => {
-        const value = subs && subs[index] !== undefined ? String(subs[index]) : "";
-        message = message.replace(new RegExp(`\\$${name.toUpperCase()}\\$`, "g"), value);
-      });
+      const placeholders = entry.placeholders || {};
+      for (const [name, def] of Object.entries(placeholders)) {
+        let content = def.content || "";
+        for (let i = 0; i < (subs ? subs.length : 0); i++) {
+          content = content.split(`$${i + 1}`).join(subs[i] === undefined ? "" : String(subs[i]));
+        }
+        message = message.split(`$${name.toUpperCase()}$`).join(content);
+      }
       return message;
     },
   };

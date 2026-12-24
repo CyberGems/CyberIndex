@@ -4,8 +4,23 @@ function t(key, subs) {
   return browser.i18n.getMessage(key, subs) || key;
 }
 
+// Firefox does not substitute __MSG_*__ in the options page embedded in
+// about:addons, so localize every data-i18n node explicitly via browser.i18n.
+function setLocalizedHtml(el, html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  el.replaceChildren(...Array.from(doc.body.childNodes, (node) => document.importNode(node, true)));
+}
+
+function applyLocale() {
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    setLocalizedHtml(el, t(el.dataset.i18n));
+  }
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  }
+}
+
 const fields = {
-  radarToken: document.getElementById("radarToken"),
   openPageRankKey: document.getElementById("openPageRankKey"),
   cruxKey: document.getElementById("cruxKey"),
 };
@@ -62,4 +77,5 @@ showKeys.addEventListener("change", () => {
   for (const input of Object.values(fields)) input.type = type;
 });
 
+applyLocale();
 load().catch((err) => setStatus(t("loadFailed", [err.message || err]), true));

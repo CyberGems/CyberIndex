@@ -33,6 +33,29 @@ function t(key, subs) {
   return browser.i18n.getMessage(key, subs) || key;
 }
 
+// Localize static nodes explicitly: Firefox does not substitute __MSG_*__ in
+// extension HTML embedded in about:addons, and this keeps one mechanism everywhere.
+function setLocalizedHtml(el, html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  el.replaceChildren(...Array.from(doc.body.childNodes, (node) => document.importNode(node, true)));
+}
+
+function applyLocale() {
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    setLocalizedHtml(el, t(el.dataset.i18n));
+  }
+  for (const el of document.querySelectorAll("[data-i18n-placeholder]")) {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  }
+  for (const el of document.querySelectorAll("[data-i18n-attr]")) {
+    for (const pair of el.dataset.i18nAttr.split(",")) {
+      const [attr, key] = pair.split(":");
+      el.setAttribute(attr, t(key.trim()));
+    }
+  }
+}
+applyLocale();
+
 // ---------------------------------------------------------------------------
 // Formatting helpers
 // ---------------------------------------------------------------------------
@@ -277,52 +300,6 @@ function rankingsCard(report) {
   rows.push(offlineRow("Cisco Umbrella", ranks.umbrella, SOURCE_HOME.umbrella, t("umbrellaTitle")));
   rows.push(offlineRow("Majestic Million", ranks.majestic, SOURCE_HOME.majestic, t("majesticTitle")));
 
-  // Cloudflare Radar (only when a token is configured)
-  if (!report.offlineOnly && cfg.radar) {
-    const radar = s.radar;
-    const radarHref = `https://radar.cloudflare.com/domains/domain/${encDomain}`;
-    if (!radar || pendingSet.has("radar")) {
-      rows.push(pendingRow(t("cloudflareRadar")));
-    } else if (radar.ok && !radar.data.ranked && !radar.data.missingKey) {
-      rows.push(sourceRow({
-        name: t("cloudflareRadar"),
-        value: t("noData"),
-        pillKind: "off",
-        pillText: t("token"),
-        detail: esc(t("radarNotRanked")),
-        href: radarHref,
-      }));
-    } else if (radar.ok && radar.data.ranked) {
-      const d = radar.data;
-      const bucketNumber = Number(d.bucket);
-      let value = "—";
-      if (typeof d.rank === "number") value = `#${fmtNum(d.rank)}`;
-      else if (d.bucket) value = Number.isFinite(bucketNumber) ? t("topBucket", [fmtNum(bucketNumber)]) : String(d.bucket);
-      const detail = [];
-      if (d.categories && d.categories.length) detail.push(esc(t("categories", [d.categories.join(", ")])));
-      if (d.topLocations && d.topLocations.length) {
-        detail.push(
-          esc(t("topCountries", [
-            d.topLocations
-              .slice(0, 4)
-              .map((loc) => `${loc.name || loc.code}${loc.rank ? ` (#${fmtNum(loc.rank)})` : ""}`)
-              .join(", "),
-          ]))
-        );
-      }
-      rows.push(sourceRow({
-        name: t("cloudflareRadar"),
-        value,
-        pillKind: "live",
-        pillText: t("token"),
-        detail: detail.join("<br>"),
-        href: radarHref,
-      }));
-    } else if (!radar.ok) {
-      rows.push(sourceRow({ name: t("cloudflareRadar"), value: t("error"), pillKind: "err", pillText: t("token"), detail: esc(radar.error), href: radarHref }));
-    }
-  }
-
   // Open PageRank (only when a key is configured)
   if (!report.offlineOnly && cfg.openPageRank) {
     const opr = s.openPageRank;
@@ -551,7 +528,6 @@ function countWorkingSources(report) {
     report.offlineOnly ? Boolean(ranks.tranco) : Boolean(settled("tranco") && s.tranco && s.tranco.ok && s.tranco.data.rank),
     Boolean(ranks.umbrella),
     Boolean(ranks.majestic),
-    Boolean(settled("radar") && s.radar && s.radar.ok && s.radar.data.ranked),
     Boolean(settled("openPageRank") && s.openPageRank && s.openPageRank.ok && s.openPageRank.data.found),
     Boolean(settled("crux") && s.crux && s.crux.ok && s.crux.data.found),
     Boolean(
@@ -588,7 +564,7 @@ function renderReport(report, options = {}) {
   if (!report.offlineOnly) {
     parts.push(serverCard(report));
     if (cfg.crux) parts.push(cruxCard(report));
-    if (cfg.radar || cfg.openPageRank || cfg.crux) parts.push(trafficCard(report));
+    if (cfg.openPageRank || cfg.crux) parts.push(trafficCard(report));
   }
   const previousScroll = els.content.scrollTop;
   setContent(parts.join(""));
@@ -598,7 +574,7 @@ function renderReport(report, options = {}) {
   els.updatedAt.textContent = t("updated", [fmtDate(report.generatedAt, true)]) + (report.fromCache ? ` · ${t("cache")}` : "");
   els.sourceCount.textContent = t("sourcesWithData", [countWorkingSources(report)]);
 
-  const optionalCount = [!cfg.radar, !cfg.openPageRank, !cfg.crux].filter(Boolean).length;
+  const optionalCount = [!cfg.openPageRank, !cfg.crux].filter(Boolean).length;
   if (!report.offlineOnly && optionalCount) {
     els.optionalHint.textContent = `+ ${optionalCount} ${t(optionalCount === 1 ? "optionalSource" : "optionalSources")} · ${t("configure")}`;
     els.optionalBar.hidden = false;
@@ -624,11 +600,6 @@ function reportAsText(report) {
   lines.push(`Majestic Million: ${ranks.majestic ? `#${fmtNum(ranks.majestic)}` : "—"}`);
   if (report.offlineOnly) return lines.join("\n");
 
-  if (s.radar && s.radar.ok && s.radar.data.ranked) {
-    const d = s.radar.data;
-    const val = typeof d.rank === "number" ? `#${fmtNum(d.rank)}` : d.bucket ? `Top ${d.bucket}` : "—";
-    lines.push(`Cloudflare Radar: ${val}`);
-  }
   if (s.openPageRank && s.openPageRank.ok && s.openPageRank.data.found) {
     lines.push(`Open PageRank: ${Number(s.openPageRank.data.score).toFixed(2)}/10`);
   }

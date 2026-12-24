@@ -39,20 +39,6 @@ const mock = {
   },
   sources: {
     tranco: { ok: true, data: { rank: 30, date: "2026-12-19", delta: 3, days: 29, history } },
-    radar: {
-      ok: true,
-      data: {
-        ranked: true,
-        rank: null,
-        bucket: "2000",
-        categories: ["Technology", "Software"],
-        topLocations: [
-          { code: "US", name: "United States", rank: 2 },
-          { code: "IN", name: "India", rank: 5 },
-          { code: "DE", name: "Germany", rank: 7 },
-        ],
-      },
-    },
     openPageRank: {
       ok: true,
       data: { found: true, score: 9.12, rank: 41, referringDomains: 412345, asOf: "2026-12-01" },
@@ -95,21 +81,20 @@ const mock = {
     },
   },
   probe: { ok: true, data: { reachable: true, status: 200, statusText: "OK", ms: 225, url: "https://github.com/" } },
-  configured: { radar: true, openPageRank: true, crux: true, offlineOnly: false },
+  configured: { openPageRank: true, crux: true, offlineOnly: false },
   offlineOnly: false,
   fromCache: false,
 };
 
 if (missingKeys) {
   // Default experience without API keys: unconfigured sources are hidden.
-  mock.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: false };
-  mock.sources.radar = { ok: true, data: { missingKey: true } };
+  mock.configured = { openPageRank: false, crux: false, offlineOnly: false };
   mock.sources.openPageRank = { ok: true, data: { missingKey: true } };
   mock.sources.crux = { ok: true, data: { missingKey: true } };
 }
 
 if (offlineOnly) {
-  mock.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: true };
+  mock.configured = { openPageRank: false, crux: false, offlineOnly: true };
   mock.offlineOnly = true;
   mock.sources = {};
   mock.probe = null;
@@ -122,8 +107,6 @@ if (apexHost) {
 
 const catalog = JSON.parse(await fs.readFile(path.join(EXT, "_locales", "en", "messages.json"), "utf8"));
 let html = await fs.readFile(path.join(EXT, "popup", "popup.html"), "utf8");
-// Firefox substitutes __MSG_key__ from _locales; do the same for the static preview.
-html = html.replace(/__MSG_([A-Za-z0-9_]+)__/g, (_, key) => (catalog[key] ? catalog[key].message : key));
 html = html.replace(
   '<link rel="stylesheet" href="popup.css" />',
   `<link rel="stylesheet" href="../../extension/popup/popup.css" />
@@ -152,11 +135,13 @@ html = html.replace(
             const entry = __catalog[key];
             if (!entry) return "";
             let message = entry.message;
-            const names = entry.placeholders ? Object.keys(entry.placeholders) : [];
-            names.forEach((name, i) => {
-              const value = subs && subs[i] !== undefined ? String(subs[i]) : "";
-              message = message.replace(new RegExp("\\\\$" + name.toUpperCase() + "\\\\$", "g"), value);
-            });
+            for (const [name, def] of Object.entries(entry.placeholders || {})) {
+              let content = def.content || "";
+              for (let i = 0; i < (subs ? subs.length : 0); i++) {
+                content = content.split("$" + (i + 1)).join(subs[i] === undefined ? "" : String(subs[i]));
+              }
+              message = message.split("$" + name.toUpperCase() + "$").join(content);
+            }
             return message;
           },
         },

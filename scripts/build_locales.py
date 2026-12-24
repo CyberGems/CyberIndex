@@ -36,12 +36,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "CyberIndex", "it": "CyberIndex", "pt_BR": "CyberIndex",
     },
     "extDescription": {
-        "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status.",
-        "es": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/geo y estado del servidor.",
-        "de": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/Geo und Serverstatus.",
-        "fr": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/géo et état du serveur.",
-        "it": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server.",
-        "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e status do servidor.",
+        "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status.",
+        "es": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo y estado del servidor.",
+        "de": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/Geo und Serverstatus.",
+        "fr": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/géo et état du serveur.",
+        "it": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server.",
+        "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e status do servidor.",
     },
     "commandOpen": {
         "en": "Open CyberIndex",
@@ -250,40 +250,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Ouvrir la page officielle de Majestic Million",
         "it": "Apri la pagina ufficiale di Majestic Million",
         "pt_BR": "Abrir a página oficial do Majestic Million",
-    },
-    "cloudflareRadar": {
-        "en": "Cloudflare Radar", "es": "Cloudflare Radar", "de": "Cloudflare Radar",
-        "fr": "Cloudflare Radar", "it": "Cloudflare Radar", "pt_BR": "Cloudflare Radar",
-    },
-    "noData": {
-        "en": "No data", "es": "Sin datos", "de": "Keine Daten",
-        "fr": "Aucune donnée", "it": "Nessun dato", "pt_BR": "Sem dados",
-    },
-    "radarNotRanked": {
-        "en": "The domain does not appear in Radar's ranking.",
-        "es": "El dominio no aparece en el ranking de Radar.",
-        "de": "Die Domain erscheint nicht in Radars Ranking.",
-        "fr": "Le domaine n'apparaît pas dans le classement de Radar.",
-        "it": "Il dominio non compare nella classifica di Radar.",
-        "pt_BR": "O domínio não aparece no ranking do Radar.",
-    },
-    "topBucket": {
-        "en": "Top $N$", "es": "Top $N$", "de": "Top $N$",
-        "fr": "Top $N$", "it": "Top $N$", "pt_BR": "Top $N$",
-    },
-    "categories": {
-        "en": "Categories: $LIST$", "es": "Categorías: $LIST$",
-        "de": "Kategorien: $LIST$", "fr": "Catégories : $LIST$",
-        "it": "Categorie: $LIST$", "pt_BR": "Categorias: $LIST$",
-    },
-    "topCountries": {
-        "en": "Top countries: $LIST$", "es": "Mejores países: $LIST$",
-        "de": "Top-Länder: $LIST$", "fr": "Meilleurs pays : $LIST$",
-        "it": "Paesi principali: $LIST$", "pt_BR": "Principais países: $LIST$",
-    },
-    "token": {
-        "en": "token", "es": "token", "de": "Token",
-        "fr": "jeton", "it": "token", "pt_BR": "token",
     },
     "key": {
         "en": "key", "es": "clave", "de": "Schlüssel",
@@ -651,28 +617,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "it": "Senza chiavi funzionano già Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP. Le chiavi sono salvate solo in <code>browser.storage.local</code> e inviate soltanto all'endpoint ufficiale di ogni servizio.",
         "pt_BR": "Sem chaves, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP já funcionam. As chaves são salvas apenas em <code>browser.storage.local</code> e enviadas somente ao endpoint oficial de cada serviço.",
     },
-    "radarTokenTitle": {
-        "en": "Cloudflare Radar · API token", "es": "Cloudflare Radar · API token",
-        "de": "Cloudflare Radar · API-Token", "fr": "Cloudflare Radar · jeton API",
-        "it": "Cloudflare Radar · token API", "pt_BR": "Cloudflare Radar · token de API",
-    },
-    "radarHelp": {
-        "en": "Adds popularity bucket, site category and top countries. Create a custom token with the <strong>Account → Radar → Read</strong> permission.",
-        "es": "Añade cubo de popularidad, categoría del sitio y mejores países. Crea un token personalizado con el permiso <strong>Account → Radar → Read</strong>.",
-        "de": "Fügt Popularitäts-Bucket, Seitenkategorie und Top-Länder hinzu. Erstelle einen benutzerdefinierten Token mit der Berechtigung <strong>Account → Radar → Read</strong>.",
-        "fr": "Ajoute la tranche de popularité, la catégorie du site et les meilleurs pays. Créez un jeton personnalisé avec l'autorisation <strong>Account → Radar → Read</strong>.",
-        "it": "Aggiunge fascia di popolarità, categoria del sito e paesi principali. Crea un token personalizzato con il permesso <strong>Account → Radar → Read</strong>.",
-        "pt_BR": "Adiciona faixa de popularidade, categoria do site e principais países. Crie um token personalizado com a permissão <strong>Account → Radar → Read</strong>.",
-    },
-    "radarHow": {
-        "en": "How to get it ↗", "es": "Cómo obtenerlo ↗", "de": "So erhalten Sie es ↗",
-        "fr": "Comment l'obtenir ↗", "it": "Come ottenerlo ↗", "pt_BR": "Como obter ↗",
-    },
-    "radarPlaceholder": {
-        "en": "Cloudflare Radar token", "es": "Token de Cloudflare Radar",
-        "de": "Cloudflare-Radar-Token", "fr": "Jeton Cloudflare Radar",
-        "it": "Token Cloudflare Radar", "pt_BR": "Token do Cloudflare Radar",
-    },
     "oprTitle": {
         "en": "Open PageRank · API key", "es": "Open PageRank · API key",
         "de": "Open PageRank · API-Schlüssel", "fr": "Open PageRank · clé API",
@@ -774,14 +718,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "<strong>Majestic Million</strong> : CC BY 3.0, fourni par Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
         "it": "<strong>Majestic Million</strong>: CC BY 3.0, fornito da Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
         "pt_BR": "<strong>Majestic Million</strong>: CC BY 3.0, cortesia de Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
-    },
-    "creditRadar": {
-        "en": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, non-commercial use, attribution required (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
-        "es": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, uso no comercial, atribución obligatoria (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
-        "de": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, nicht kommerzielle Nutzung, Namensnennung erforderlich (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
-        "fr": "<strong>Cloudflare Radar</strong> : CC BY-NC 4.0, usage non commercial, attribution obligatoire (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
-        "it": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, uso non commerciale, attribuzione obbligatoria (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
-        "pt_BR": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, uso não comercial, atribuição obrigatória (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>).",
     },
     "creditOpr": {
         "en": "<strong>Open PageRank</strong>: data from the Common Crawl graph via Keywords Everywhere.",
@@ -931,7 +867,7 @@ def build_catalog(lang: str) -> dict:
         names = PLACEHOLDER.findall(translations["en"])
         entry = {"message": message}
         if names:
-            entry["placeholders"] = {name.lower(): {"content": f"${i + 1}$"} for i, name in enumerate(names)}
+            entry["placeholders"] = {name.lower(): {"content": f"${i + 1}"} for i, name in enumerate(names)}
         catalog[key] = entry
     return catalog
 

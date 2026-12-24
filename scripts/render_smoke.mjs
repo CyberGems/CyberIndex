@@ -53,10 +53,6 @@ const fullReport = {
   offline: { meta: { generated: "2026-12-20T00:00:00Z", limit: 100000 }, ranks: { tranco: 30, umbrella: 1770, majestic: 10 } },
   sources: {
     tranco: { ok: true, data: { rank: 31, date: "2026-12-19", delta: 3, days: 37, history } },
-    radar: {
-      ok: true,
-      data: { ranked: true, rank: null, bucket: "2000", categories: ["Technology"], topLocations: [{ code: "US", name: "United States", rank: 2 }] },
-    },
     openPageRank: { ok: true, data: { found: true, score: 9.12, rank: 41, referringDomains: 412345, asOf: "2026-12-01" } },
     crux: { ok: true, data: { found: true, lcp: 2100, inp: 180, cls: 0.04, fcp: 1300, period: { firstDate: "2026-11-01", lastDate: "2026-11-30" } } },
     rdap: {
@@ -67,7 +63,7 @@ const fullReport = {
     serverGeo: { ok: true, data: { ip: "140.82.114.3", country: "United States", city: "San Francisco", region: "California", isp: "GitHub, Inc.", asn: 36459 } },
   },
   probe: { ok: true, data: { reachable: true, status: 200, statusText: "OK", ms: 444, url: "https://github.com/" } },
-  configured: { radar: true, openPageRank: true, crux: true, offlineOnly: false },
+  configured: { openPageRank: true, crux: true, offlineOnly: false },
   offlineOnly: false,
   fromCache: false,
 };
@@ -84,6 +80,9 @@ const documentStub = {
   },
   importNode(node) {
     return node;
+  },
+  querySelectorAll() {
+    return [];
   },
   body: { appendChild() {} },
   addEventListener() {},
@@ -143,6 +142,11 @@ function inspect(label, html) {
     (a) => !/target="_blank"/.test(a) || !/rel="noopener noreferrer"/.test(a)
   );
   check(`${label}: external links open safely in new tabs`, missingRel.length === 0);
+
+  // A stray "$" means an i18n placeholder was not substituted correctly.
+  const text = html.replace(/<[^>]*>/g, "");
+  const strayDollar = /\d\$|\$\s|[a-z]\$\b/i.test(text);
+  check(`${label}: no stray placeholder dollars`, !strayDollar, strayDollar ? text.match(/.{0,20}\$.{0,20}/)?.[0] : "");
 }
 
 const scenarios = {
@@ -152,13 +156,12 @@ const scenarios = {
   },
   "no keys": () => {
     const r = JSON.parse(JSON.stringify(fullReport));
-    r.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: false };
-    delete r.sources.radar;
+    r.configured = { openPageRank: false, crux: false, offlineOnly: false };
     delete r.sources.openPageRank;
     delete r.sources.crux;
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
     const html = vm.runInContext("globalThis.__html", ctx);
-    check("no keys: hides unconfigured sources", !html.includes("Cloudflare Radar") && !html.includes("Open PageRank") && !html.includes("solo de pago"));
+    check("no keys: hides unconfigured sources", !html.includes("Open PageRank") && !html.includes("paid only"));
     return html;
   },
   "progressive partial": () => {
@@ -181,7 +184,7 @@ const scenarios = {
   "offline only": () => {
     const r = JSON.parse(JSON.stringify(fullReport));
     r.offlineOnly = true;
-    r.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: true };
+    r.configured = { openPageRank: false, crux: false, offlineOnly: true };
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
     const html = vm.runInContext("globalThis.__html", ctx);
     const domainLinks = [...html.matchAll(/<a\b[^>]*href="([^"]*)"/g)].filter((m) => /github\.com/.test(m[1]));

@@ -169,12 +169,11 @@ console.log(`\nReport built in ${elapsed} ms`);
 
 const expectedDomain = await vm.runInContext(`registrableDomain(${JSON.stringify(host)})`, context);
 check("domain resolved", report.domain === expectedDomain, report.domain);
-check("configured flags", report.configured && report.configured.radar === false && report.configured.openPageRank === false && report.configured.crux === false && report.configured.offlineOnly === false, JSON.stringify(report.configured));
+check("configured flags", report.configured && report.configured.openPageRank === false && report.configured.crux === false && report.configured.offlineOnly === false, JSON.stringify(report.configured));
 check("offline Tranco rank", report.offline.ranks.tranco > 0, String(report.offline.ranks.tranco));
 check("offline Umbrella rank", report.offline.ranks.umbrella > 0, String(report.offline.ranks.umbrella));
 check("offline Majestic rank", report.offline.ranks.majestic > 0, String(report.offline.ranks.majestic));
 check("Tranco live", report.sources.tranco.ok && report.sources.tranco.data.rank > 0, JSON.stringify(report.sources.tranco.ok ? { rank: report.sources.tranco.data.rank, delta: report.sources.tranco.data.delta, points: report.sources.tranco.data.history.length } : report.sources.tranco));
-check("Radar not queried without key", report.sources.radar === undefined);
 check("Open PageRank not queried without key", report.sources.openPageRank === undefined);
 check("CrUX not queried without key", report.sources.crux === undefined);
 check("RDAP", report.sources.rdap.ok && Boolean(report.sources.rdap.data.registrar || report.sources.rdap.data.created), report.sources.rdap.ok ? `${report.sources.rdap.data.registrar || "?"} / ${report.sources.rdap.data.created || "?"}` : report.sources.rdap.error);
@@ -203,7 +202,7 @@ await vm.runInContext(
 check("badge uses live rank", badgeState.get("title:7")?.includes("(live)"), badgeState.get("title:7"));
 
 // --- Offline-only mode ----------------------------------------------------
-store.set("settings", { radarToken: "", openPageRankKey: "", cruxKey: "", offlineOnly: true });
+store.set("settings", { openPageRankKey: "", cruxKey: "", offlineOnly: true });
 // Seed a stale ONLINE cached report to make sure the cache path cannot leak it.
 store.set(`cache:report:${host}`, { savedAt: Date.now(), value: report });
 const beforeOffline = networkCalls;
@@ -216,7 +215,7 @@ await vm.runInContext(
   context
 );
 check("badge uses snapshot in offline-only mode", badgeState.get("title:8")?.includes("(snapshot)"), badgeState.get("title:8"));
-store.set("settings", { radarToken: "", openPageRankKey: "", cruxKey: "", offlineOnly: false });
+store.set("settings", { openPageRankKey: "", cruxKey: "", offlineOnly: false });
 
 // --- Pruning survives a simulated event page restart ----------------------
 // Fill the cache well beyond MAX_CACHE_ENTRIES, then evaluate background.js in a
@@ -248,11 +247,10 @@ console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`)
 
 // --- Invalid optional keys should surface as per-source errors ------------
 if (process.env.FAKE_KEYS === "1") {
-  store.set("settings", { radarToken: "fake-token", openPageRankKey: "fake-key", cruxKey: "fake-key", offlineOnly: false });
+  store.set("settings", { openPageRankKey: "fake-key", cruxKey: "fake-key", offlineOnly: false });
   const bad = await send({ type: "getReport", host, force: true });
   const s = bad.report.sources;
   const badChecks = [
-    ["Radar invalid token handled", s.radar.ok === false, s.radar.error],
     ["Open PageRank invalid key handled", s.openPageRank.ok === false, s.openPageRank.error],
     ["CrUX invalid key handled", s.crux.ok === false, s.crux.error],
   ];

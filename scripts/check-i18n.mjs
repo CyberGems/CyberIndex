@@ -3,9 +3,11 @@
  * Guard for _locales parity and externalized strings.
  *
  * Checks that all six catalogs exist, share the same keys, have identical
- * placeholders in the same order, and that no __MSG_key__ in manifest/HTML
- * is missing from a catalog. Also flags leftover Spanish prose in extension
- * source files.
+ * placeholders in the same order, and that every placeholder's content is a
+ * bare "$1", "$2", ... (a trailing "$" leaves stray dollars in Firefox).
+ * Also verifies that every __MSG_key__ in manifest.json and every data-i18n
+ * key in the HTML pages exists in the catalogs, and flags leftover Spanish
+ * prose in extension source.
  *
  * Usage:
  *   node scripts/check-i18n.mjs
@@ -45,6 +47,7 @@ for (const lang of LANGS) {
   const keys = Object.keys(catalogs[lang]);
   check(`${lang}: same key set as en`, keys.length === enKeys.length && enKeys.every((k) => k in catalogs[lang]));
   let placeholderMismatch = 0;
+  let badContent = 0;
   for (const key of enKeys) {
     const enEntry = catalogs.en[key];
     const entry = catalogs[lang][key];
@@ -57,25 +60,40 @@ for (const lang of LANGS) {
     if (JSON.stringify(enNames) !== JSON.stringify(names)) placeholderMismatch++;
     const declared = Object.keys(entry.placeholders || {}).map((n) => n.toUpperCase());
     if (JSON.stringify(enNames) !== JSON.stringify(declared)) placeholderMismatch++;
+    enNames.forEach((_, i) => {
+      const name = declared[i].toLowerCase();
+      const content = entry.placeholders[name]?.content;
+      // Firefox substitutes $1, $2 ... inside content; a trailing "$" leaks a dollar sign.
+      if (content !== `$${i + 1}`) badContent++;
+    });
   }
   check(`${lang}: placeholders match en`, placeholderMismatch === 0, `${placeholderMismatch} mismatches`);
+  check(`${lang}: placeholder content is $1..$N`, badContent === 0, `${badContent} malformed`);
   const empty = enKeys.filter((k) => !catalogs[lang][k] || !catalogs[lang][k].message?.trim());
   check(`${lang}: no empty messages`, empty.length === 0, empty.join(", "));
 }
 
-// Every __MSG_key__ used in manifest and HTML must exist in every catalog.
-const surfaceFiles = [
-  path.join(EXT, "manifest.json"),
+// Every __MSG_key__ in manifest and every data-i18n key in HTML must exist.
+const manifest = await fs.readFile(path.join(EXT, "manifest.json"), "utf8");
+const htmlFiles = [
   path.join(EXT, "popup", "popup.html"),
   path.join(EXT, "options", "options.html"),
 ];
 const usedKeys = new Set();
-for (const file of surfaceFiles) {
+for (const m of manifest.matchAll(/__MSG_([A-Za-z0-9_]+)__/g)) usedKeys.add(m[1]);
+for (const file of htmlFiles) {
   const text = await fs.readFile(file, "utf8");
-  for (const m of text.matchAll(/__MSG_([A-Za-z0-9_]+)__/g)) usedKeys.add(m[1]);
+  for (const m of text.matchAll(/\bdata-i18n(?:-placeholder|-attr)?="([^"]*)"/g)) {
+    const val = m[1];
+    if (val.includes(":")) {
+      for (const pair of val.split(",")) usedKeys.add(pair.split(":")[1].trim());
+    } else {
+      usedKeys.add(val);
+    }
+  }
 }
 const missingStatic = [...usedKeys].filter((key) => !(key in catalogs.en));
-check("all __MSG__ keys exist", missingStatic.length === 0, missingStatic.join(", "));
+check("all __MSG__ / data-i18n keys exist", missingStatic.length === 0, missingStatic.join(", "));
 
 // No leftover Spanish prose in extension source (excluding _locales).
 const sourceFiles = [

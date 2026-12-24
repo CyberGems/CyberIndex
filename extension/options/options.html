@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>__MSG_optionsTitle__</title>
+    <title data-i18n="optionsTitle"></title>
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
@@ -11,79 +11,63 @@
       <header class="page-header">
         <img src="../icons/icon-48.png" alt="" width="36" height="36" />
         <div>
-          <h1>__MSG_optionsTitle__</h1>
-          <p class="sub">__MSG_optionsSub__</p>
+          <h1 data-i18n="optionsTitle"></h1>
+          <p class="sub" data-i18n="optionsSub"></p>
         </div>
       </header>
 
-      <p class="note">
-        __MSG_optionsNote__
-      </p>
+      <p class="note" data-i18n="optionsNote"></p>
 
       <section class="card">
-        <label class="field" for="radarToken">
-          <span class="field-title">__MSG_radarTokenTitle__</span>
-          <span class="field-help">
-            __MSG_radarHelp__
-            <a href="https://developers.cloudflare.com/radar/get-started/first-request/" target="_blank" rel="noopener noreferrer">__MSG_radarHow__</a>
-          </span>
-        </label>
-        <input id="radarToken" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_radarPlaceholder__" />
-
         <label class="field" for="openPageRankKey">
-          <span class="field-title">__MSG_oprTitle__</span>
+          <span class="field-title" data-i18n="oprTitle"></span>
           <span class="field-help">
-            __MSG_oprHelp__
-            <a href="https://keywordseverywhere.com/account/openpagerank" target="_blank" rel="noopener noreferrer">__MSG_oprCreate__</a>
+            <span data-i18n="oprHelp"></span>
+            <a href="https://keywordseverywhere.com/account/openpagerank" target="_blank" rel="noopener noreferrer" data-i18n="oprCreate"></a>
           </span>
         </label>
-        <input id="openPageRankKey" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_oprPlaceholder__" />
+        <input id="openPageRankKey" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="oprPlaceholder" />
 
         <label class="field" for="cruxKey">
-          <span class="field-title">__MSG_cruxTitle__</span>
+          <span class="field-title" data-i18n="cruxTitle"></span>
           <span class="field-help">
-            __MSG_cruxHelp__
-            <a href="https://developer.chrome.com/docs/crux/api" target="_blank" rel="noopener noreferrer">__MSG_cruxDocs__</a>
+            <span data-i18n="cruxHelp"></span>
+            <a href="https://developer.chrome.com/docs/crux/api" target="_blank" rel="noopener noreferrer" data-i18n="cruxDocs"></a>
           </span>
         </label>
-        <input id="cruxKey" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_cruxPlaceholder__" />
+        <input id="cruxKey" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="cruxPlaceholder" />
 
         <label class="toggle">
           <input id="showKeys" type="checkbox" />
-          <span>__MSG_showKeys__</span>
+          <span data-i18n="showKeys"></span>
         </label>
       </section>
 
       <section class="card">
-        <label class="field-title" for="offlineOnly">__MSG_offlineTitle__</label>
-        <span class="field-help">
-          __MSG_offlineHelp__
-        </span>
+        <label class="field-title" for="offlineOnly" data-i18n="offlineTitle"></label>
+        <span class="field-help" data-i18n="offlineHelp"></span>
         <label class="toggle">
           <input id="offlineOnly" type="checkbox" />
-          <span>__MSG_offlineToggle__</span>
+          <span data-i18n="offlineToggle"></span>
         </label>
       </section>
 
       <section class="card">
-        <h2 class="section-title">__MSG_sourcesLicenses__</h2>
+        <h2 class="section-title" data-i18n="sourcesLicenses"></h2>
         <ul class="credits">
-          <li>__MSG_creditTranco__</li>
-          <li>__MSG_creditUmbrella__</li>
-          <li>__MSG_creditMajestic__</li>
-          <li>__MSG_creditRadar__</li>
-          <li>__MSG_creditOpr__</li>
-          <li>__MSG_creditCrux__</li>
-          <li>__MSG_creditPublic__</li>
+          <li data-i18n="creditTranco"></li>
+          <li data-i18n="creditUmbrella"></li>
+          <li data-i18n="creditMajestic"></li>
+          <li data-i18n="creditOpr"></li>
+          <li data-i18n="creditCrux"></li>
+          <li data-i18n="creditPublic"></li>
         </ul>
-        <p class="field-help">
-          __MSG_shortcutNote__
-        </p>
+        <p class="field-help" data-i18n="shortcutNote"></p>
       </section>
 
       <div class="actions">
-        <button id="save" type="button" class="primary">__MSG_saveSettings__</button>
-        <button id="clearCache" type="button">__MSG_clearCache__</button>
+        <button id="save" type="button" class="primary" data-i18n="saveSettings"></button>
+        <button id="clearCache" type="button" data-i18n="clearCache"></button>
         <span id="status" class="status" role="status"></span>
       </div>
     </main>

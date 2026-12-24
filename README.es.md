@@ -4,7 +4,7 @@
 
 Extensión para Firefox de la suite [CyberGems](https://cybergems.org) que muestra el ranking y datos públicos del sitio que visitas. Nace como reemplazo de **Blexb - Alexa Rank Alternative**, cuya última versión es de febrero de 2023 y cuyo backend (`blexb.com`) ya no existe.
 
-Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más tres opcionales que solo necesitan una clave gratuita. La interfaz está disponible en inglés, español, alemán, francés, italiano y portugués (Brasil), y se adapta automáticamente al idioma del navegador con el inglés como respaldo.
+Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más dos opcionales que solo necesitan una clave gratuita. La interfaz está disponible en inglés, español, alemán, francés, italiano y portugués (Brasil), y se adapta automáticamente al idioma del navegador con el inglés como respaldo.
 
 ![Popup con todas las fuentes](docs/popup-full.png)
 
@@ -15,7 +15,6 @@ Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más tres
 | Ranking exacto y tendencia 30 días | [Tranco](https://tranco-list.eu/) | Gratis, sin clave. API 1 consulta/segundo | Lista de investigación; cita el paper NDSS 2019 |
 | Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Incluido en la extensión (top 100k) | Lista gratuita basada en DNS |
 | Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Incluido en la extensión (top 100k) | CC BY 3.0 |
-| Cubo de popularidad, categoría, mejores países | [Cloudflare Radar](https://developers.cloudflare.com/radar/) | Token gratuito opcional | CC BY-NC 4.0, no comercial |
 | Puntuación 0-10, posición, dominios enlazantes | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Clave gratuita opcional (30.000 dominios/mes) | Grafo de Common Crawl |
 | Core Web Vitals reales (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Clave gratuita opcional de Google Cloud | CC BY 4.0 |
 | Registrador, creación, expiración, nameservers | RDAP vía [bootstrap de IANA](https://data.iana.org/rdap/dns.json) | Gratis, sin clave | Varía según el TLD |
@@ -25,9 +24,9 @@ Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más tres
 
 El **badge** de la barra de herramientas muestra el ranking (`30`, `1.2k`, `120k`) y se actualiza al cambiar de pestaña. Usa el resultado en vivo de Tranco si está en caché y, si no, el snapshot offline; el tooltip indica cuál de los dos (`(en vivo)` o `(snapshot)`).
 
-Las fuentes que requieren clave (Cloudflare Radar, Open PageRank y CrUX) y el bloque de servicios de pago **se ocultan** hasta que el usuario configura al menos una clave. Un botón discreto en el pie abre Ajustes para activarlas. En Ajustes también existe un **modo sin red** que desactiva toda salida a internet y muestra solo el snapshot offline.
+Las fuentes que requieren clave (Open PageRank y CrUX) y el bloque de servicios de pago **se ocultan** hasta que el usuario configura al menos una clave. Un botón discreto en el pie abre Ajustes para activarlas. En Ajustes también existe un **modo sin red** que desactiva toda salida a internet y muestra solo el snapshot offline.
 
-Cada fila de fuente tiene un enlace `↗` para abrirla en una pestaña nueva y contrastar los datos (Tranco API, páginas oficiales de Umbrella y Majestic, dominio en Cloudflare Radar, Open PageRank, IP en ipinfo.io, registro en ICANN Lookup, calendario de Wayback y origen en PageSpeed Insights). En modo sin red los enlaces apuntan a la página general de cada servicio y nunca llevan el dominio en la URL.
+Cada fila de fuente tiene un enlace `↗` para abrirla en una pestaña nueva y contrastar los datos (Tranco API, páginas oficiales de Umbrella y Majestic, Open PageRank, IP en ipinfo.io, registro en ICANN Lookup, calendario de Wayback y origen en PageSpeed Insights). En modo sin red los enlaces apuntan a la página general de cada servicio y nunca llevan el dominio en la URL.
 
 El gráfico del hero muestra las **fechas de inicio y fin** bajo el eje, una línea base de referencia y debajo el rango de posiciones del período (`mejor #… · peor #…`).
 
@@ -66,7 +65,6 @@ Se introducen en **Ajustes** (engranaje del popup o botón de fuentes opcionales
 
 El atajo `Alt+Shift+R` abre el popup (se cambia en `about:addons` → icono de engranaje → «Administrar atajos de extensiones»). El botón de copiar del encabezado vuelca un resumen en texto plano al portapapeles. Ajustes incluye además las atribuciones y licencias de todas las fuentes y el interruptor de **modo sin red**.
 
-- **Cloudflare Radar**: token personalizado con permiso `Account → Radar → Read`. [Guía](https://developers.cloudflare.com/radar/get-started/first-request/)
 - **Open PageRank**: clave gratuita de Keywords Everywhere. [Crear clave](https://keywordseverywhere.com/account/openpagerank)
 - **CrUX**: habilitar la Chrome UX Report API en Google Cloud y crear una clave de API. [Documentación](https://developer.chrome.com/docs/crux/api)
 
@@ -159,17 +157,16 @@ node scripts/build_preview.mjs --scrollable   # layout real, con scroll interno
 Estado verificado durante la construcción:
 
 - `web-ext lint`: 0 errores, 0 avisos, 0 notas.
-- `check-i18n.mjs`: las 154 claves x 6 idiomas alineadas, placeholders coincidentes, ninguna clave `__MSG__` ausente y ninguna cadena en español en el código de la extensión.
+- `check-i18n.mjs`: las 142 claves x 6 idiomas alineadas, placeholders coincidentes, ninguna clave `__MSG__` o `data-i18n` ausente y ninguna cadena en español en el código de la extensión.
 - `smoke_test.mjs` contra `www.github.com`: 36/36 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTP, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo y snapshot, modo sin red incluso con informe online previo en caché y con 0 peticiones de red) y 3/3 con claves inválidas.
 - `render_smoke.mjs`: todas las ramas del popup (con claves, sin claves, progresivo, modo sin red, todas las fuentes fallando y dominio raíz) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, y sin fugas del dominio en los enlaces del modo sin red.
-- Las fuentes con clave (Radar, Open PageRank, CrUX) no se han probado con claves válidas porque no había ninguna disponible. Su parsing sigue la documentación oficial y el caso de clave inválida sí está probado.
+- Las fuentes con clave (Open PageRank, CrUX) no se han probado con claves válidas porque no había ninguna disponible. Su parsing sigue la documentación oficial y el caso de clave inválida sí está probado.
 - El popup se ha revisado con capturas de Chrome headless sobre datos mock; no se ha pulsado dentro de Firefox.
 
 ## Limitaciones conocidas
 
 - El snapshot offline solo cubre el top 100k de Umbrella y Majestic. Para dominios fuera de él, esas dos filas muestran `—`; Tranco en vivo sigue cubriendo el top 1.000.000.
 - El bucket de popularidad de CrUX (top 1k, 10k, 100k…) solo está disponible en BigQuery, no en su API. Por eso la extensión solo muestra Core Web Vitals.
-- Cloudflare Radar solo da ranking exacto para el top 100; el resto son cubos (top 2.000, top 200.000…).
 - La sonda HTTP y el resto de peticiones salen desde el navegador: sitios que bloquean bots o que exigen cookies pueden responder de forma distinta a una visita normal.
-- Los datos de terceros tienen sus licencias (Radar CC BY-NC 4.0, Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco cita obligatoria). Las atribuciones ya se muestran en Ajustes, pero antes de publicar en addons.mozilla.org hay que revisar el uso no comercial de Radar.
+- Los datos de terceros tienen sus licencias (Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco cita obligatoria). Las atribuciones se muestran en Ajustes.
 - Seis idiomas están incluidos, pero las traducciones no han sido revisadas por hablantes nativos. Para añadir otro idioma basta una entrada nueva en `scripts/build_locales.py` y regenerar los catálogos.

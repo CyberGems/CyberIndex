@@ -4,7 +4,7 @@
 
 A Firefox extension from the [CyberGems](https://cybergems.org) suite that shows the public ranking and data for the site you visit. It was built as a replacement for **Blexb - Alexa Rank Alternative**, whose last release was in February 2023 and whose backend (`blexb.com`) no longer exists.
 
-It uses every free source that could be integrated without registration, plus three optional ones that only need a free API key. The interface is available in English, Spanish, German, French, Italian and Portuguese (Brazil), and follows the browser language automatically with English as the fallback.
+It uses every free source that could be integrated without registration, plus two optional ones that only need a free API key. The interface is available in English, Spanish, German, French, Italian and Portuguese (Brazil), and follows the browser language automatically with English as the fallback.
 
 ![Popup with all sources](docs/popup-full.png)
 
@@ -15,7 +15,6 @@ It uses every free source that could be integrated without registration, plus th
 | Exact rank and 30-day trend | [Tranco](https://tranco-list.eu/) | Free, no key. API 1 request/second | Research list; cite the NDSS 2019 paper |
 | Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 100k) | Free DNS-based list |
 | Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 100k) | CC BY 3.0 |
-| Popularity bucket, category, top countries | [Cloudflare Radar](https://developers.cloudflare.com/radar/) | Optional free token | CC BY-NC 4.0, non-commercial |
 | 0-10 score, rank, referring domains | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Optional free key (30,000 domains/month) | Common Crawl graph |
 | Real Core Web Vitals (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Optional free Google Cloud key | CC BY 4.0 |
 | Registrar, creation, expiration, nameservers | RDAP via [IANA bootstrap](https://data.iana.org/rdap/dns.json) | Free, no key | Varies by TLD |
@@ -25,9 +24,9 @@ It uses every free source that could be integrated without registration, plus th
 
 The **toolbar badge** shows the rank (`30`, `1.2k`, `120k`) and updates when you switch tabs. It uses the live Tranco result if cached and the offline snapshot otherwise; the tooltip indicates which one (`(live)` or `(snapshot)`).
 
-Sources that require a key (Cloudflare Radar, Open PageRank and CrUX) and the paid-services block **stay hidden** until you configure at least one key. A discreet button in the footer opens Settings to enable them. Settings also includes an **offline mode** that disables all outbound network traffic and shows only the offline snapshot.
+Sources that require a key (Open PageRank and CrUX) and the paid-services block **stay hidden** until you configure at least one key. A discreet button in the footer opens Settings to enable them. Settings also includes an **offline mode** that disables all outbound network traffic and shows only the offline snapshot.
 
-Every source row has a `↗` link to open it in a new tab and cross-check the data (Tranco API, official Umbrella and Majestic pages, the domain on Cloudflare Radar, Open PageRank, the IP on ipinfo.io, the registration on ICANN Lookup, the Wayback calendar and the origin on PageSpeed Insights). In offline mode the links point to each service's general homepage and never carry the domain in the URL.
+Every source row has a `↗` link to open it in a new tab and cross-check the data (Tranco API, official Umbrella and Majestic pages, Open PageRank, the IP on ipinfo.io, the registration on ICANN Lookup, the Wayback calendar and the origin on PageSpeed Insights). In offline mode the links point to each service's general homepage and never carry the domain in the URL.
 
 The hero chart shows the **start and end dates** below the axis, a baseline and the position range for the period (`best #… · worst #…`).
 
@@ -66,7 +65,6 @@ Enter them in **Settings** (the gear in the popup or the optional-sources button
 
 The `Alt+Shift+R` shortcut opens the popup (change it in `about:addons` → gear icon → «Manage Extension Shortcuts»). The copy button in the header writes a plain-text summary to the clipboard. Settings also includes the source attributions and licenses and the **offline mode** switch.
 
-- **Cloudflare Radar**: custom token with the `Account → Radar → Read` permission. [Guide](https://developers.cloudflare.com/radar/get-started/first-request/)
 - **Open PageRank**: free key from Keywords Everywhere. [Create a key](https://keywordseverywhere.com/account/openpagerank)
 - **CrUX**: enable the Chrome UX Report API in Google Cloud and create an API key. [Documentation](https://developer.chrome.com/docs/crux/api)
 
@@ -159,16 +157,15 @@ node scripts/build_preview.mjs --scrollable   # real layout, inner scrollbar
 Verification status during development:
 
 - `web-ext lint`: 0 errors, 0 warnings, 0 notices.
-- `check-i18n.mjs`: all 154 keys x 6 languages aligned, placeholders match, no `__MSG__` key missing, no Spanish prose left in extension source.
+- `check-i18n.mjs`: all 142 keys x 6 languages aligned, placeholders match, no missing `__MSG__` or `data-i18n` key, no Spanish prose left in extension source.
 - `smoke_test.mjs` against `www.github.com`: 36/36 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 3/3 with invalid keys.
 - `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
-- Sources with keys (Radar, Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
+- Sources with keys (Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
 
 ## Known limitations
 
 - The offline snapshot covers only the top 100k of Umbrella and Majestic. For domains outside it, those two rows show `—`; live Tranco still covers the top 1,000,000.
 - The CrUX popularity bucket (top 1k, 10k, 100k…) is only available in BigQuery, not in its API. The extension therefore shows only Core Web Vitals.
-- Cloudflare Radar gives an exact rank only for the top 100; the rest are buckets (top 2,000, top 200,000…).
 - The HTTP probe and other requests go out from the browser: sites that block bots or require cookies may respond differently from a normal visit.
-- Third-party data carries its own licenses (Radar CC BY-NC 4.0, Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco citation required). Attributions are shown in Settings, but before publishing on addons.mozilla.org you must review the non-commercial use of Radar.
+- Third-party data carries its own licenses (Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco citation required). Attributions are shown in Settings.

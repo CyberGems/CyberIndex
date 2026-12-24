@@ -6,7 +6,7 @@
     "message": "CyberIndex"
   },
   "extDescription": {
-    "message": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server."
+    "message": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server."
   },
   "commandOpen": {
     "message": "Apri CyberIndex"
@@ -30,7 +30,7 @@
     "message": "Apri $NAME$ nella fonte",
     "placeholders": {
       "name": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -44,16 +44,16 @@
     "message": "Andamento della classifica dal $START$ al $END$. Posizione migliore #$BEST$, peggiore #$WORST$. Più alta è la linea, migliore è la posizione.",
     "placeholders": {
       "start": {
-        "content": "$1$"
+        "content": "$1"
       },
       "end": {
-        "content": "$2$"
+        "content": "$2"
       },
       "best": {
-        "content": "$3$"
+        "content": "$3"
       },
       "worst": {
-        "content": "$4$"
+        "content": "$4"
       }
     }
   },
@@ -61,10 +61,10 @@
     "message": "migliore #$BEST$ · peggiore #$WORST$",
     "placeholders": {
       "best": {
-        "content": "$1$"
+        "content": "$1"
       },
       "worst": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -78,7 +78,7 @@
     "message": "$N$ giorno",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -86,7 +86,7 @@
     "message": "$N$ giorni",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -94,10 +94,10 @@
     "message": "▲ $N$ in $PERIOD$",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       },
       "period": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -105,10 +105,10 @@
     "message": "▼ $N$ in $PERIOD$",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       },
       "period": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -143,10 +143,10 @@
     "message": "Istantanea offline della top $LIMIT$ ($GENERATED$). Tranco, Umbrella e Majestic usano metodologie diverse: le loro posizioni non sono confrontabili.",
     "placeholders": {
       "limit": {
-        "content": "$1$"
+        "content": "$1"
       },
       "generated": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -180,42 +180,6 @@
   "majesticTitle": {
     "message": "Apri la pagina ufficiale di Majestic Million"
   },
-  "cloudflareRadar": {
-    "message": "Cloudflare Radar"
-  },
-  "noData": {
-    "message": "Nessun dato"
-  },
-  "radarNotRanked": {
-    "message": "Il dominio non compare nella classifica di Radar."
-  },
-  "topBucket": {
-    "message": "Top $N$",
-    "placeholders": {
-      "n": {
-        "content": "$1$"
-      }
-    }
-  },
-  "categories": {
-    "message": "Categorie: $LIST$",
-    "placeholders": {
-      "list": {
-        "content": "$1$"
-      }
-    }
-  },
-  "topCountries": {
-    "message": "Paesi principali: $LIST$",
-    "placeholders": {
-      "list": {
-        "content": "$1$"
-      }
-    }
-  },
-  "token": {
-    "message": "token"
-  },
   "key": {
     "message": "chiave"
   },
@@ -229,7 +193,7 @@
     "message": "Posizione #$N$",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -237,7 +201,7 @@
     "message": "$N$ domini di riferimento",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -245,7 +209,7 @@
     "message": "dati del $DATE$",
     "placeholders": {
       "date": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -319,10 +283,10 @@
     "message": "Prima cattura: $FIRST$ · Ultima: $LAST$",
     "placeholders": {
       "first": {
-        "content": "$1$"
+        "content": "$1"
       },
       "last": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -351,7 +315,7 @@
     "message": "75° percentile degli utenti reali di Chrome$PERIOD$.",
     "placeholders": {
       "period": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -377,7 +341,7 @@
     "message": "Aggiornato $DATE$",
     "placeholders": {
       "date": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -388,7 +352,7 @@
     "message": "$N$ fonti con dati",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -408,10 +372,10 @@
     "message": "Stato del server: HTTP $STATUS$ · $MS$ ms",
     "placeholders": {
       "status": {
-        "content": "$1$"
+        "content": "$1"
       },
       "ms": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -422,7 +386,7 @@
     "message": "IP: $IP$",
     "placeholders": {
       "ip": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -430,10 +394,10 @@
     "message": "Wayback Machine: $FIRST$ al $LAST$",
     "placeholders": {
       "first": {
-        "content": "$1$"
+        "content": "$1"
       },
       "last": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   },
@@ -472,18 +436,6 @@
   },
   "optionsNote": {
     "message": "Senza chiavi funzionano già Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP. Le chiavi sono salvate solo in <code>browser.storage.local</code> e inviate soltanto all'endpoint ufficiale di ogni servizio."
-  },
-  "radarTokenTitle": {
-    "message": "Cloudflare Radar · token API"
-  },
-  "radarHelp": {
-    "message": "Aggiunge fascia di popolarità, categoria del sito e paesi principali. Crea un token personalizzato con il permesso <strong>Account → Radar → Read</strong>."
-  },
-  "radarHow": {
-    "message": "Come ottenerlo ↗"
-  },
-  "radarPlaceholder": {
-    "message": "Token Cloudflare Radar"
   },
   "oprTitle": {
     "message": "Open PageRank · chiave API"
@@ -530,9 +482,6 @@
   "creditMajestic": {
     "message": "<strong>Majestic Million</strong>: CC BY 3.0, fornito da Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>)."
   },
-  "creditRadar": {
-    "message": "<strong>Cloudflare Radar</strong>: CC BY-NC 4.0, uso non commerciale, attribuzione obbligatoria (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>)."
-  },
   "creditOpr": {
     "message": "<strong>Open PageRank</strong>: dati dal grafo Common Crawl tramite Keywords Everywhere."
   },
@@ -555,7 +504,7 @@
     "message": "Impostazioni salvate. Cache svuotata ($N$ voci).",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -563,7 +512,7 @@
     "message": "Impossibile salvare: $ERROR$",
     "placeholders": {
       "error": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -574,7 +523,7 @@
     "message": "Cache svuotata ($N$ voci).",
     "placeholders": {
       "n": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -582,7 +531,7 @@
     "message": "Impossibile svuotare la cache: $ERROR$",
     "placeholders": {
       "error": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -590,7 +539,7 @@
     "message": "Impossibile caricare le impostazioni: $ERROR$",
     "placeholders": {
       "error": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -601,7 +550,7 @@
     "message": "Tranco ha risposto HTTP $STATUS$",
     "placeholders": {
       "status": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -609,7 +558,7 @@
     "message": "Il bootstrap RDAP ha risposto HTTP $STATUS$",
     "placeholders": {
       "status": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -617,7 +566,7 @@
     "message": "RDAP ha risposto HTTP $STATUS$",
     "placeholders": {
       "status": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -625,7 +574,7 @@
     "message": "Il TLD .$TLD$ non pubblica RDAP",
     "placeholders": {
       "tld": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -633,7 +582,7 @@
     "message": "DNS ha risposto HTTP $STATUS$",
     "placeholders": {
       "status": {
-        "content": "$1$"
+        "content": "$1"
       }
     }
   },
@@ -644,13 +593,13 @@
     "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
     "placeholders": {
       "domain": {
-        "content": "$1$"
+        "content": "$1"
       },
       "rank": {
-        "content": "$2$"
+        "content": "$2"
       },
       "state": {
-        "content": "$3$"
+        "content": "$3"
       }
     }
   },
@@ -658,10 +607,10 @@
     "message": "CyberIndex — $DOMAIN$ · fuori dalla top $LIMIT$ (istantanea)",
     "placeholders": {
       "domain": {
-        "content": "$1$"
+        "content": "$1"
       },
       "limit": {
-        "content": "$2$"
+        "content": "$2"
       }
     }
   }

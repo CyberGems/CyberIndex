@@ -14,7 +14,6 @@ const MAX_CACHE_ENTRIES = 80;
 const CACHE_INDEX_KEY = "cache:index"; // durable key->savedAt index; survives event page restarts
 
 const DEFAULT_SETTINGS = {
-  radarToken: "",
   openPageRankKey: "",
   cruxKey: "",
   offlineOnly: false,
@@ -247,32 +246,6 @@ async function sourceTranco(domain) {
     // Positive delta means the site climbed (the rank number went down).
     delta: oldest.rank - latest.rank,
     days,
-  };
-}
-
-async function sourceRadar(domain, token) {
-  if (!token) return { missingKey: true };
-  const url =
-    `https://api.cloudflare.com/client/v4/radar/ranking/domain/${encodeURIComponent(domain)}` +
-    "?limit=5&includeTopLocations=true&format=json";
-  const res = await request(url, { headers: { Authorization: `Bearer ${token}` } });
-  const json = res.json;
-  if (!res.ok || !json || !json.success) {
-    const message = (json && json.errors && json.errors[0] && json.errors[0].message) || `HTTP ${res.status}`;
-    throw new Error(message);
-  }
-  const details = json.result && json.result.details_0;
-  if (!details) return { ranked: false };
-  return {
-    ranked: true,
-    rank: typeof details.rank === "number" ? details.rank : null,
-    bucket: details.bucket || null,
-    categories: (details.categories || []).map((item) => item.name).filter(Boolean),
-    topLocations: (details.top_locations || []).map((item) => ({
-      code: item.locationCode,
-      name: item.locationName,
-      rank: item.rank,
-    })),
   };
 }
 
@@ -554,7 +527,6 @@ async function getReport(host, force, hooks = {}) {
     limit: offline.meta && offline.meta.limit,
   };
   const configured = {
-    radar: Boolean(settings.radarToken),
     openPageRank: Boolean(settings.openPageRankKey),
     crux: Boolean(settings.cruxKey),
     offlineOnly: Boolean(settings.offlineOnly),
@@ -606,7 +578,6 @@ async function getReport(host, force, hooks = {}) {
   }
 
   const pending = ["tranco", "serverGeo", "rdap", "wayback", "probe"];
-  if (configured.radar) pending.push("radar");
   if (configured.openPageRank) pending.push("openPageRank");
   if (configured.crux) pending.push("crux");
 
@@ -650,7 +621,6 @@ async function getReport(host, force, hooks = {}) {
     runSource("wayback", () => sourceWayback(domain)),
     runProbe(),
   ];
-  if (configured.radar) jobs.push(runSource("radar", () => sourceRadar(domain, settings.radarToken)));
   if (configured.openPageRank) jobs.push(runSource("openPageRank", () => sourceOpenPageRank(domain, settings.openPageRankKey)));
   if (configured.crux) jobs.push(runSource("crux", () => sourceCrux(host, domain, settings.cruxKey)));
 
