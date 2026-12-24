@@ -120,12 +120,13 @@ docs/
 7. The badge reads the cached live rank if present and otherwise loads only `tranco.json` from the snapshot. The three offline files load on demand. Badge labels are **at most 4 characters** (`1.0k`, `10k`, `995k`, `1M`) and empty when the site is in none of the lists. On settings changes, `storage.onChanged` refreshes the badges of open tabs.
 8. All dynamic text passes through `esc()` before insertion.
 
-The offline snapshot is split into three files so each stays below 5 MB, the limit used by `web-ext lint`.
+Each offline list is stored as a meta stub (`<name>.json`) plus ten 100k-row chunks (`<name>-1.json` to `<name>-10.json`), so every file stays below the 5 MB limit used by `web-ext lint`.
 
 ## Rebuild data and validate
 
 ```bash
 # Offline data (downloads ~100 MB into scripts/.cache; safe to delete afterwards)
+# Add --no-cache to download fresh lists instead of reusing the cache
 python scripts/build_offline_data.py --limit 1000000
 python scripts/build_psl.py
 python scripts/build_icons.py
@@ -166,6 +167,16 @@ Verification status during development:
 - `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
 - Sources with keys (Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
+
+## Package size
+
+The packaged archive is about 33 MB (around 91 MB of JSON inside `extension/data/`) because it bundles the top 1,000,000 domains of Tranco, Cisco Umbrella and Majestic Million. Keeping the full 1M is deliberate: live Tranco already covers that range, so the offline fallback, the badge and the popup rows have the same coverage with or without network.
+
+- Around 3M rows of JSON compress to about 33 MB in the zip.
+- Each list is split into a meta stub plus ten 100k-row chunks so no non-binary file exceeds the 5 MB limit enforced by `web-ext lint`.
+- Lowering the snapshots to the top 100k would shrink the zip to about 3 MB, but every site ranked between 100k and 1M would lose its offline rank, so 1M is the documented minimum.
+
+Refresh the snapshots with `python scripts/build_offline_data.py --no-cache` when the upstream lists change.
 
 ## Known limitations
 
