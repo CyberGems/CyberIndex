@@ -120,12 +120,13 @@ docs/
 7. El badge lee el ranking en vivo cacheado si existe y, si no, carga únicamente `tranco.json` del snapshot. Los tres ficheros offline se cargan bajo demanda. Las etiquetas del badge tienen **como máximo 4 caracteres** (`1.0k`, `10k`, `995k`, `1M`) y quedan vacías si el sitio no está en las listas. Al cambiar ajustes, `storage.onChanged` refresca los badges de las pestañas abiertas.
 8. Todo texto dinámico pasa por `esc()` antes de insertarse.
 
-Los datos del snapshot offline están divididos en tres ficheros para que cada uno quede por debajo de 5 MB, el límite que usa `web-ext lint`.
+Cada lista offline se guarda como un stub de metadatos (`<nombre>.json`) más diez chunks de 100k filas (`<nombre>-1.json` a `<nombre>-10.json`), de modo que cada fichero queda por debajo del límite de 5 MB que usa `web-ext lint`.
 
 ## Reconstruir los datos y validar
 
 ```bash
 # Datos offline (descarga ~100 MB en scripts/.cache; se puede borrar después)
+# Añade --no-cache para descargar las listas nuevas en vez de reutilizar la caché
 python scripts/build_offline_data.py --limit 1000000
 python scripts/build_psl.py
 python scripts/build_icons.py
@@ -166,6 +167,16 @@ Estado verificado durante la construcción:
 - `render_smoke.mjs`: todas las ramas del popup (con claves, sin claves, progresivo, modo sin red, todas las fuentes fallando y dominio raíz) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, y sin fugas del dominio en los enlaces del modo sin red.
 - Las fuentes con clave (Open PageRank, CrUX) no se han probado con claves válidas porque no había ninguna disponible. Su parsing sigue la documentación oficial y el caso de clave inválida sí está probado.
 - El popup se ha revisado con capturas de Chrome headless sobre datos mock; no se ha pulsado dentro de Firefox.
+
+## Tamaño del paquete
+
+El archivo empaquetado pesa unos 33 MB (unos 91 MB de JSON dentro de `extension/data/`) porque incluye el top 1.000.000 de dominios de Tranco, Cisco Umbrella y Majestic Million. Mantener el 1M completo es deliberado: Tranco en vivo ya cubre ese rango, así que el respaldo offline, el badge y las filas del popup muestran la misma cobertura con o sin red.
+
+- Unas 3M de filas en JSON se comprimen a unos 33 MB en el zip.
+- Cada lista se parte en un stub de metadatos más diez chunks de 100k filas para que ningún fichero no binario supere el límite de 5 MB que aplica `web-ext lint`.
+- Bajar los snapshots a 100k reduciría el zip a unos 3 MB, pero todos los sitios entre el puesto 100k y 1M perderían su ranking offline, así que 1M es el mínimo documentado.
+
+Actualiza los snapshots con `python scripts/build_offline_data.py --no-cache` cuando cambien las listas de origen.
 
 ## Limitaciones conocidas
 
