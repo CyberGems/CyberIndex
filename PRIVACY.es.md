@@ -46,9 +46,8 @@ La extensión guarda los ajustes, las claves opcionales y la caché de corta dur
 ## Permisos
 
 - `storage`: guarda ajustes, claves opcionales y caché en local.
-- `tabs`: lee la URL de la pestaña activa para mostrar el badge y el informe del popup.
 - `clipboardWrite`: permite que el botón de copiar escriba el informe en texto plano en el portapapeles.
-- `<all_urls>`: permite la sonda HTTP contra el sitio visitado y las peticiones a las APIs públicas.
+- `<all_urls>`: permite la sonda HTTP contra el sitio visitado, las peticiones a las APIs públicas y leer la URL de la pestaña activa para el badge y el informe del popup.
 - `browsingActivity`: declara el procesamiento del dominio visitado descrito arriba.
 
 ## Cambios y contacto

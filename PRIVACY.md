@@ -46,9 +46,8 @@ The extension keeps settings, optional keys and the short-lived cache locally in
 ## Permissions
 
 - `storage`: saves settings, optional keys and cache locally.
-- `tabs`: reads the active tab URL to show the badge and the popup report.
 - `clipboardWrite`: lets the copy button write the plain-text report to the clipboard.
-- `<all_urls>`: allows the HTTP probe against the visited site and requests to the public APIs.
+- `<all_urls>`: allows the HTTP probe against the visited site, requests to the public APIs and reading the active tab URL for the badge and the popup report.
 - `browsingActivity`: declares the processing of the visited domain described above.
 
 ## Changes and contact
