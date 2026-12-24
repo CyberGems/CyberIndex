@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+/**
+ * Render smoke test for the popup.
+ *
+ * Evaluates the real extension/popup/popup.js in a Node VM with a minimal DOM
+ * stub and exercises every rendering branch (with keys, without keys,
+ * progressive partials, offline-only, all-sources-failing, apex host).
+ * Catches ReferenceErrors and broken markup that node --check cannot see.
+ *
+ * Usage:
+ *   node scripts/render_smoke.mjs
+ */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const POPUP_DIR = path.join(ROOT, "extension", "popup");
+
+function makeElement() {
+  const listeners = {};
+  return {
+    textContent: "",
+    hidden: false,
+    title: "",
+    disabled: false,
+    scrollTop: 0,
+    style: {},
+    classList: { add() {}, remove() {}, toggle() {} },
+    setAttribute() {},
+    addEventListener(type, fn) {
+      (listeners[type] ||= []).push(fn);
+    },
+    appendChild() {},
+    replaceChildren() {},
+  };
+}
+
+const elements = new Map();
+const history = [];
+for (let i = 29; i >= 0; i--) {
+  const date = new Date(Date.UTC(2026, 11, 19 - i));
+  history.push({ date: date.toISOString().slice(0, 10), rank: 33 - i });
+}
+
+const fullReport = {
+  host: "www.github.com",
+  domain: "github.com",
+  generatedAt: new Date().toISOString(),
+  offline: { meta: { generated: "2026-12-20T00:00:00Z", limit: 100000 }, ranks: { tranco: 30, umbrella: 1770, majestic: 10 } },
+  sources: {
+    tranco: { ok: true, data: { rank: 31, date: "2026-12-19", delta: 3, days: 37, history } },
+    radar: {
+      ok: true,
+      data: { ranked: true, rank: null, bucket: "2000", categories: ["Technology"], topLocations: [{ code: "US", name: "United States", rank: 2 }] },
+    },
+    openPageRank: { ok: true, data: { found: true, score: 9.12, rank: 41, referringDomains: 412345, asOf: "2026-12-01" } },
+    crux: { ok: true, data: { found: true, lcp: 2100, inp: 180, cls: 0.04, fcp: 1300, period: { firstDate: "2026-11-01", lastDate: "2026-11-30" } } },
+    rdap: {
+      ok: true,
+      data: { supported: true, registrar: "MarkMonitor Inc.", created: "2007-10-09T18:20:50Z", expires: "2027-10-09T18:20:50Z", statuses: ["client delete prohibited"], nameservers: ["DNS1.P08.NSONE.NET"] },
+    },
+    wayback: { ok: true, data: { found: true, first: "20080514210148", last: "20261224072034" } },
+    serverGeo: { ok: true, data: { ip: "140.82.114.3", country: "United States", city: "San Francisco", region: "California", isp: "GitHub, Inc.", asn: 36459 } },
+  },
+  probe: { ok: true, data: { reachable: true, status: 200, statusText: "OK", ms: 444, url: "https://github.com/" } },
+  configured: { radar: true, openPageRank: true, crux: true, offlineOnly: false },
+  offlineOnly: false,
+  fromCache: false,
+};
+
+let currentListener = null;
+
+const documentStub = {
+  getElementById(id) {
+    if (!elements.has(id)) elements.set(id, makeElement());
+    return elements.get(id);
+  },
+  createElement() {
+    return { ...makeElement(), select() {}, remove() {} };
+  },
+  importNode(node) {
+    return node;
+  },
+  body: { appendChild() {} },
+  addEventListener() {},
+};
+
+const browserStub = {
+  tabs: { query: async () => [{ id: 1, url: "https://github.com/", favIconUrl: "" }] },
+  runtime: {
+    onMessage: { addListener(fn) { currentListener = fn; } },
+    sendMessage: async () => ({ ok: true, report: JSON.parse(JSON.stringify(fullReport)) }),
+    openOptionsPage() {},
+  },
+};
+
+const ctx = vm.createContext({
+  document: documentStub,
+  browser: browserStub,
+  DOMParser: class {
+    parseFromString() {
+      return { body: { childNodes: [] } };
+    }
+  },
+  Element: class {},
+  navigator: { clipboard: { writeText: async () => {} } },
+  Intl,
+  URL,
+  setTimeout,
+  clearTimeout,
+});
+
+const source = await fs.readFile(path.join(POPUP_DIR, "popup.js"), "utf8");
+vm.runInContext(source, ctx, { filename: "popup.js" });
+await new Promise((r) => setTimeout(r, 50)); // let initial init() settle
+
+// Capture setContent HTML directly so we can inspect the generated markup.
+vm.runInContext(`globalThis.__html = ""; setContent = (h) => { globalThis.__html = h; };`, ctx);
+
+let failures = 0;
+function check(name, cond, detail = "") {
+  console.log(`${cond ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+  if (!cond) failures++;
+}
+
+function inspect(label, html) {
+  const ok = typeof html === "string" && html.includes("<section") && !html.includes("error-title");
+  check(`${label}: renders sections`, ok);
+
+  const anchors = [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+  const badHref = anchors.filter((a) => {
+    const href = (a.match(/href="([^"]*)"/) || [])[1] || "";
+    return !href.startsWith("https://") || /undefined|null|\[object/.test(href);
+  });
+  check(`${label}: all links are clean https URLs`, badHref.length === 0, badHref[0] || "");
+
+  const missingRel = anchors.filter(
+    (a) => !/target="_blank"/.test(a) || !/rel="noopener noreferrer"/.test(a)
+  );
+  check(`${label}: external links open safely in new tabs`, missingRel.length === 0);
+}
+
+const scenarios = {
+  "full keys": () => {
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(fullReport)});`, ctx);
+    return vm.runInContext("globalThis.__html", ctx);
+  },
+  "no keys": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    r.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: false };
+    delete r.sources.radar;
+    delete r.sources.openPageRank;
+    delete r.sources.crux;
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    const html = vm.runInContext("globalThis.__html", ctx);
+    check("no keys: hides unconfigured sources", !html.includes("Cloudflare Radar") && !html.includes("Open PageRank") && !html.includes("solo de pago"));
+    return html;
+  },
+  "progressive partial": () => {
+    vm.runInContext(
+      `applyProgress({ kind: "partial", host: "www.github.com", report: ${JSON.stringify(fullReport)}, pending: ["probe", "rdap"] })`,
+      ctx
+    );
+    const html = vm.runInContext("globalThis.__html", ctx);
+    check("progressive: pending rows show Consultando", html.includes("Consultando…"));
+    return html;
+  },
+  "progressive source updates": () => {
+    if (currentListener) {
+      // Exercise the runtime.onMessage path too.
+      currentListener({ type: "reportProgress", kind: "source", host: "www.github.com", source: "probe", value: fullReport.probe });
+    }
+    vm.runInContext(`applyProgress({ kind: "source", source: "rdap", value: ${JSON.stringify(fullReport.sources.rdap)} })`, ctx);
+    return vm.runInContext("globalThis.__html", ctx);
+  },
+  "offline only": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    r.offlineOnly = true;
+    r.configured = { radar: false, openPageRank: false, crux: false, offlineOnly: true };
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    const html = vm.runInContext("globalThis.__html", ctx);
+    const domainLinks = [...html.matchAll(/<a\b[^>]*href="([^"]*)"/g)].filter((m) => /github\.com/.test(m[1]));
+    check("offline only: no link leaks the domain", domainLinks.length === 0, domainLinks.length ? domainLinks[0][1] : "");
+    return html;
+  },
+  "all sources failing": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    for (const k of Object.keys(r.sources)) r.sources[k] = { ok: false, error: "boom" };
+    r.probe = { ok: true, data: { reachable: false, error: "boom" } };
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    return vm.runInContext("globalThis.__html", ctx);
+  },
+  "apex host": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    r.host = r.domain;
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    return vm.runInContext("globalThis.__html", ctx);
+  },
+};
+
+for (const [label, run] of Object.entries(scenarios)) {
+  try {
+    const html = run();
+    inspect(label, html);
+  } catch (err) {
+    check(`${label}: no exception`, false, err.message);
+  }
+}
+
+console.log(`\n${failures === 0 ? "All popup render checks passed" : `${failures} check(s) failed`}`);
+process.exit(failures ? 1 : 0);
