@@ -29,7 +29,7 @@ def main() -> None:
     CACHE.mkdir(parents=True, exist_ok=True)
     if not SOURCE.exists() or SOURCE.stat().st_size == 0:
         print(f"[fetch] {URL}")
-        req = urllib.request.Request(URL, headers={"User-Agent": "CyberIndex/0.1"})
+        req = urllib.request.Request(URL, headers={"User-Agent": "CyberRank/0.1"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             SOURCE.write_bytes(resp.read())
 

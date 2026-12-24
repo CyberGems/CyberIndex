@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the bundled offline ranking snapshot for CyberIndex.
+"""Build the bundled offline ranking snapshot for CyberRank.
 
 Downloads three free top-1M lists and writes one compact JSON file per source
 into extension/data/ with the top LIMIT domains from each list:
@@ -8,11 +8,12 @@ into extension/data/ with the top LIMIT domains from each list:
   - Cisco Umbrella   https://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip
   - Majestic Million https://downloads.majestic.com/majestic_million.csv
 
-Files are split by source so each one stays under 5 MB, which keeps
-web-ext lint and AMO validation happy.
+Files are split by source so the badge can load Tranco alone without the
+other two. At the 1M default each file is roughly 25-40 MB of JSON, which
+deflates to about a third of that inside the zip.
 
 Usage:
-    python scripts/build_offline_data.py [--limit 100000] [--no-cache]
+    python scripts/build_offline_data.py [--limit 1000000] [--no-cache]
 """
 
 from __future__ import annotations
@@ -52,7 +53,12 @@ SOURCES = {
     },
 }
 
-UA = "CyberIndex/0.1 (offline index builder)"
+UA = "CyberRank/0.1 (offline index builder)"
+
+# web-ext lint errors on non-binary files above 5 MB, so each list is split
+# into chunks that stay below that cap (100k rows fits every source with
+# margin, Umbrella included).
+CHUNK_ROWS = 100_000
 
 
 def download(name: str, url: str, use_cache: bool = True) -> Path:
@@ -123,7 +129,7 @@ def parse_list(name: str, path: Path, limit: int) -> list[list]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=100_000)
+    ap.add_argument("--limit", type=int, default=1_000_000)
     ap.add_argument("--no-cache", action="store_true")
     args = ap.parse_args()
 
@@ -134,23 +140,29 @@ def main() -> int:
     for name, spec in SOURCES.items():
         path = download(name, spec["url"], use_cache=not args.no_cache)
         rows = parse_list(name, path, args.limit)
-        payload = {
-            "meta": {
-                "source": name,
-                "url": spec["url"],
-                "license": spec["license"],
-                "generated": generated,
-                "limit": args.limit,
-                "count": len(rows),
-            },
-            "rows": rows,
+        chunks = [rows[i : i + CHUNK_ROWS] for i in range(0, len(rows), CHUNK_ROWS)] or [[]]
+        meta = {
+            "source": name,
+            "url": spec["url"],
+            "license": spec["license"],
+            "generated": generated,
+            "limit": args.limit,
+            "count": len(rows),
+            "chunks": len(chunks),
         }
-        out = OUT_DIR / f"{name}.json"
-        with open(out, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(payload, fh, separators=(",", ":"))
-        size = out.stat().st_size
-        flag = "  <-- OVER 5 MB" if size > 5 * 1024 * 1024 else ""
-        print(f"[write] {out.relative_to(ROOT)}: {size / 1e6:.2f} MB{flag}")
+
+        stub = OUT_DIR / f"{name}.json"
+        with open(stub, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"meta": meta, "rows": []}, fh, separators=(",", ":"))
+        print(f"[write] {stub.relative_to(ROOT)}: meta stub, {len(chunks)} chunks")
+
+        for index, chunk in enumerate(chunks, start=1):
+            out = OUT_DIR / f"{name}-{index}.json"
+            with open(out, "w", encoding="utf-8", newline="\n") as fh:
+                json.dump({"rows": chunk}, fh, separators=(",", ":"))
+            size = out.stat().st_size
+            flag = "  <-- OVER 5 MB" if size > 5 * 1024 * 1024 else ""
+            print(f"[write] {out.relative_to(ROOT)}: {size / 1e6:.2f} MB{flag}")
 
     print(f"[done] in {time.time() - started:.1f}s")
     return 0

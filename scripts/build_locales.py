@@ -24,16 +24,16 @@ PLACEHOLDER = re.compile(r"\$([A-Z0-9_]+)\$")
 MESSAGES: dict[str, dict[str, str]] = {
     # --- manifest.json ---
     "extName": {
-        "en": "CyberIndex — public site rankings",
-        "es": "CyberIndex — ranking y datos públicos",
-        "de": "CyberIndex — öffentliche Seiten-Rankings",
-        "fr": "CyberIndex — classements publics des sites",
-        "it": "CyberIndex — classifiche pubbliche dei siti",
-        "pt_BR": "CyberIndex — classificações públicas de sites",
+        "en": "CyberRank — public site rankings",
+        "es": "CyberRank — ranking y datos públicos",
+        "de": "CyberRank — öffentliche Seiten-Rankings",
+        "fr": "CyberRank — classements publics des sites",
+        "it": "CyberRank — classifiche pubbliche dei siti",
+        "pt_BR": "CyberRank — classificações públicas de sites",
     },
     "extShortName": {
-        "en": "CyberIndex", "es": "CyberIndex", "de": "CyberIndex",
-        "fr": "CyberIndex", "it": "CyberIndex", "pt_BR": "CyberIndex",
+        "en": "CyberRank", "es": "CyberRank", "de": "CyberRank",
+        "fr": "CyberRank", "it": "CyberRank", "pt_BR": "CyberRank",
     },
     "extDescription": {
         "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status.",
@@ -44,16 +44,16 @@ MESSAGES: dict[str, dict[str, str]] = {
         "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e status do servidor.",
     },
     "commandOpen": {
-        "en": "Open CyberIndex",
-        "es": "Abrir CyberIndex",
-        "de": "CyberIndex öffnen",
-        "fr": "Ouvrir CyberIndex",
-        "it": "Apri CyberIndex",
-        "pt_BR": "Abrir CyberIndex",
+        "en": "Open CyberRank",
+        "es": "Abrir CyberRank",
+        "de": "CyberRank öffnen",
+        "fr": "Ouvrir CyberRank",
+        "it": "Apri CyberRank",
+        "pt_BR": "Abrir CyberRank",
     },
 
     # --- popup.html / shared buttons ---
-    "popupTitle": {lang: "CyberIndex" for lang in LOCALES},
+    "popupTitle": {lang: "CyberRank" for lang in LOCALES},
     "copyReport": {
         "en": "Copy report", "es": "Copiar informe", "de": "Bericht kopieren",
         "fr": "Copier le rapport", "it": "Copia report", "pt_BR": "Copiar relatório",
@@ -579,12 +579,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "it": "Pagina non supportata", "pt_BR": "Página não suportada",
     },
     "onlyWebPages": {
-        "en": "CyberIndex only analyzes web pages",
-        "es": "CyberIndex solo analiza páginas web",
-        "de": "CyberIndex analysiert nur Webseiten",
-        "fr": "CyberIndex analyse uniquement les pages web",
-        "it": "CyberIndex analizza solo pagine web",
-        "pt_BR": "O CyberIndex analisa apenas páginas web",
+        "en": "CyberRank only analyzes web pages",
+        "es": "CyberRank solo analiza páginas web",
+        "de": "CyberRank analysiert nur Webseiten",
+        "fr": "CyberRank analyse uniquement les pages web",
+        "it": "CyberRank analizza solo pagine web",
+        "pt_BR": "O CyberRank analisa apenas páginas web",
     },
     "openHttp": {
         "en": "Open an <code>http://</code> or <code>https://</code> address and click the icon again.",
@@ -597,9 +597,9 @@ MESSAGES: dict[str, dict[str, str]] = {
 
     # --- options.html ---
     "optionsTitle": {
-        "en": "CyberIndex · Settings", "es": "CyberIndex · Ajustes",
-        "de": "CyberIndex · Einstellungen", "fr": "CyberIndex · Paramètres",
-        "it": "CyberIndex · Impostazioni", "pt_BR": "CyberIndex · Configurações",
+        "en": "CyberRank · Settings", "es": "CyberRank · Ajustes",
+        "de": "CyberRank · Einstellungen", "fr": "CyberRank · Paramètres",
+        "it": "CyberRank · Impostazioni", "pt_BR": "CyberRank · Configurações",
     },
     "optionsSub": {
         "en": "Optional keys for sources that require free registration.",
@@ -675,12 +675,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "pt_BR": "Modo offline (apenas snapshot offline)",
     },
     "offlineHelp": {
-        "en": "When enabled, CyberIndex does not contact any external API or probe the visited site. It only shows the three bundled lists and the badge uses the local snapshot.",
-        "es": "Si lo activas, CyberIndex no contacta con ninguna API externa ni sondea el sitio visitado. Solo muestra las tres listas incluidas en la extensión y el badge usa el snapshot local.",
-        "de": "Wenn aktiviert, kontaktiert CyberIndex keine externe API und testet die besuchte Website nicht. Es werden nur die drei mitgelieferten Listen angezeigt; das Badge nutzt den lokalen Snapshot.",
-        "fr": "Si activé, CyberIndex ne contacte aucune API externe et ne sonde pas le site visité. Il affiche uniquement les trois listes incluses et le badge utilise l'instantané local.",
-        "it": "Se attivata, CyberIndex non contatta alcuna API esterna e non sonda il sito visitato. Mostra solo le tre liste incluse e il badge usa lo snapshot locale.",
-        "pt_BR": "Quando ativado, o CyberIndex não contacta nenhuma API externa nem sonda o site visitado. Exibe apenas as três listas incluídas e o badge usa o snapshot local.",
+        "en": "When enabled, CyberRank does not contact any external API or probe the visited site. It only shows the three bundled lists and the badge uses the local snapshot.",
+        "es": "Si lo activas, CyberRank no contacta con ninguna API externa ni sondea el sitio visitado. Solo muestra las tres listas incluidas en la extensión y el badge usa el snapshot local.",
+        "de": "Wenn aktiviert, kontaktiert CyberRank keine externe API und testet die besuchte Website nicht. Es werden nur die drei mitgelieferten Listen angezeigt; das Badge nutzt den lokalen Snapshot.",
+        "fr": "Si activé, CyberRank ne contacte aucune API externe et ne sonde pas le site visité. Il affiche uniquement les trois listes incluses et le badge utilise l'instantané local.",
+        "it": "Se attivata, CyberRank non contatta alcuna API esterna e non sonda il sito visitato. Mostra solo le tre liste incluse e il badge usa lo snapshot locale.",
+        "pt_BR": "Quando ativado, o CyberRank não contacta nenhuma API externa nem sonda o site visitado. Exibe apenas as três listas incluídas e o badge usa o snapshot local.",
     },
     "offlineToggle": {
         "en": "Do not send the domain to external services",
@@ -744,12 +744,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "pt_BR": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>DNS do Google</strong> e <strong>ipwho.is</strong>: serviços públicos sem chave.",
     },
     "shortcutNote": {
-        "en": "Keyboard shortcut: <code>Alt+Shift+R</code> opens CyberIndex. To change it: <code>about:addons</code> → gear icon → «Manage Extension Shortcuts». The browsing activity permission is required by Firefox to query APIs with the tab's domain; offline mode prevents any sending.",
-        "es": "Atajo de teclado: <code>Alt+Shift+R</code> abre CyberIndex. Para cambiarlo: <code>about:addons</code> → icono de engranaje → «Administrar atajos de extensiones». El permiso de actividad de navegación es obligatorio en Firefox para consultar APIs con el dominio de la pestaña; el modo sin red evita cualquier envío.",
-        "de": "Tastenkürzel: <code>Alt+Shift+R</code> öffnet CyberIndex. Zum Ändern: <code>about:addons</code> → Zahnrad-Symbol → «Erweiterungs-Tastenkürzel verwalten». Die Berechtigung für die Browsing-Aktivität ist in Firefox erforderlich, um APIs mit der Domain des Tabs abzufragen; der Offline-Modus verhindert jede Übertragung.",
-        "fr": "Raccourci clavier : <code>Alt+Shift+R</code> ouvre CyberIndex. Pour le modifier : <code>about:addons</code> → icône d'engrenage → « Gérer les raccourcis des extensions ». L'autorisation d'activité de navigation est requise par Firefox pour interroger les API avec le domaine de l'onglet ; le mode hors ligne empêche tout envoi.",
-        "it": "Scorciatoia da tastiera: <code>Alt+Shift+R</code> apre CyberIndex. Per modificarla: <code>about:addons</code> → icona ingranaggio → «Gestisci scorciatoie delle estensioni». L'autorizzazione sull'attività di navigazione è richiesta da Firefox per interrogare le API con il dominio della scheda; la modalità offline impedisce qualsiasi invio.",
-        "pt_BR": "Atalho de teclado: <code>Alt+Shift+R</code> abre o CyberIndex. Para alterar: <code>about:addons</code> → ícone de engrenagem → «Gerenciar atalhos de extensões». A permissão de atividade de navegação é obrigatória no Firefox para consultar APIs com o domínio da aba; o modo offline impede qualquer envio.",
+        "en": "Keyboard shortcut: <code>Alt+Shift+R</code> opens CyberRank. To change it: <code>about:addons</code> → gear icon → «Manage Extension Shortcuts». The browsing activity permission is required by Firefox to query APIs with the tab's domain; offline mode prevents any sending.",
+        "es": "Atajo de teclado: <code>Alt+Shift+R</code> abre CyberRank. Para cambiarlo: <code>about:addons</code> → icono de engranaje → «Administrar atajos de extensiones». El permiso de actividad de navegación es obligatorio en Firefox para consultar APIs con el dominio de la pestaña; el modo sin red evita cualquier envío.",
+        "de": "Tastenkürzel: <code>Alt+Shift+R</code> öffnet CyberRank. Zum Ändern: <code>about:addons</code> → Zahnrad-Symbol → «Erweiterungs-Tastenkürzel verwalten». Die Berechtigung für die Browsing-Aktivität ist in Firefox erforderlich, um APIs mit der Domain des Tabs abzufragen; der Offline-Modus verhindert jede Übertragung.",
+        "fr": "Raccourci clavier : <code>Alt+Shift+R</code> ouvre CyberRank. Pour le modifier : <code>about:addons</code> → icône d'engrenage → « Gérer les raccourcis des extensions ». L'autorisation d'activité de navigation est requise par Firefox pour interroger les API avec le domaine de l'onglet ; le mode hors ligne empêche tout envoi.",
+        "it": "Scorciatoia da tastiera: <code>Alt+Shift+R</code> apre CyberRank. Per modificarla: <code>about:addons</code> → icona ingranaggio → «Gestisci scorciatoie delle estensioni». L'autorizzazione sull'attività di navigazione è richiesta da Firefox per interrogare le API con il dominio della scheda; la modalità offline impedisce qualsiasi invio.",
+        "pt_BR": "Atalho de teclado: <code>Alt+Shift+R</code> abre o CyberRank. Para alterar: <code>about:addons</code> → ícone de engrenagem → «Gerenciar atalhos de extensões». A permissão de atividade de navegação é obrigatória no Firefox para consultar APIs com o domínio da aba; o modo offline impede qualquer envio.",
     },
     "saveSettings": {
         "en": "Save settings", "es": "Guardar ajustes", "de": "Einstellungen speichern",
@@ -842,20 +842,20 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "Aucune réponse", "it": "Nessuna risposta", "pt_BR": "Sem resposta",
     },
     "badgeTitleRank": {
-        "en": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
-        "es": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
-        "de": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
-        "fr": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
-        "it": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
-        "pt_BR": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "en": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "es": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "de": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "fr": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "it": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
+        "pt_BR": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
     },
     "badgeTitleNone": {
-        "en": "CyberIndex — $DOMAIN$ · outside top $LIMIT$ (snapshot)",
-        "es": "CyberIndex — $DOMAIN$ · fuera del top $LIMIT$ (snapshot)",
-        "de": "CyberIndex — $DOMAIN$ · außerhalb Top $LIMIT$ (Snapshot)",
-        "fr": "CyberIndex — $DOMAIN$ · hors du top $LIMIT$ (instantané)",
-        "it": "CyberIndex — $DOMAIN$ · fuori dalla top $LIMIT$ (istantanea)",
-        "pt_BR": "CyberIndex — $DOMAIN$ · fora do top $LIMIT$ (snapshot)",
+        "en": "CyberRank — $DOMAIN$ · outside top $LIMIT$ (snapshot)",
+        "es": "CyberRank — $DOMAIN$ · fuera del top $LIMIT$ (snapshot)",
+        "de": "CyberRank — $DOMAIN$ · außerhalb Top $LIMIT$ (Snapshot)",
+        "fr": "CyberRank — $DOMAIN$ · hors du top $LIMIT$ (instantané)",
+        "it": "CyberRank — $DOMAIN$ · fuori dalla top $LIMIT$ (istantanea)",
+        "pt_BR": "CyberRank — $DOMAIN$ · fora do top $LIMIT$ (snapshot)",
     },
 }
 

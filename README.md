@@ -1,4 +1,4 @@
-# CyberIndex
+# CyberRank
 
 [Español](README.es.md)
 
@@ -13,8 +13,8 @@ It uses every free source that could be integrated without registration, plus tw
 | Section | Source | Access | License / note |
 |---|---|---|---|
 | Exact rank and 30-day trend | [Tranco](https://tranco-list.eu/) | Free, no key. API 1 request/second | Research list; cite the NDSS 2019 paper |
-| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 100k) | Free DNS-based list |
-| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 100k) | CC BY 3.0 |
+| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 1M) | Free DNS-based list |
+| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 1M) | CC BY 3.0 |
 | 0-10 score, rank, referring domains | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Optional free key (30,000 domains/month) | Common Crawl graph |
 | Real Core Web Vitals (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Optional free Google Cloud key | CC BY 4.0 |
 | Registrar, creation, expiration, nameservers | RDAP via [IANA bootstrap](https://data.iana.org/rdap/dns.json) | Free, no key | Varies by TLD |
@@ -48,7 +48,7 @@ Requires Firefox 140 or later on desktop. Not tested on Android.
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
-3. Select `extension/manifest.json` (or the archive `dist/cyberindex-0.1.4.zip`).
+3. Select `extension/manifest.json` (or the archive `dist/cyberrank-0.1.4.zip`).
 4. If Firefox asks for site access permissions, accept them: they are needed to query the APIs and probe the server.
 
 You can also run it in development with:
@@ -80,13 +80,13 @@ The six catalogs are generated from a single registry in `scripts/build_locales.
 
 ```
 extension/
-  manifest.json          MV3, Firefox 140+, default_locale en, gecko id cyberindex@cybergems.org, Alt+Shift+R
+  manifest.json          MV3, Firefox 140+, default_locale en, gecko id hello@cybergems.org, Alt+Shift+R
   background.js          Event page: PSL, offline snapshot, sources, cache, badge, messages
   _locales/              Six message catalogs (en, es, de, fr, it, pt_BR)
   data/
-    tranco.json          Tranco top 100k (2.3 MB)
-    umbrella.json        Cisco Umbrella top 100k (4.1 MB)
-    majestic.json        Majestic Million top 100k (2.4 MB)
+    tranco*.json         Tranco top 1M: meta stub plus 10 row chunks (<5 MB each)
+    umbrella*.json       Cisco Umbrella top 1M: meta stub plus 10 row chunks
+    majestic*.json       Majestic Million top 1M: meta stub plus 10 row chunks
     psl.json             ICANN and PRIVATE Public Suffix List rules (173 KB)
   popup/                 Popup UI (HTML, CSS, JS)
   options/               Settings page
@@ -103,7 +103,7 @@ scripts/
   build_preview.mjs      Generates a static headless preview of the popup
   capture_previews.mjs   Captures and crops the README screenshots at natural height
 dist/
-  cyberindex-0.1.4.zip   Package ready to load in Firefox
+  cyberrank-0.1.4.zip   Package ready to load in Firefox
 docs/
   popup-full.png, popup-no-keys.png, popup-offline.png, popup-loading.png
   popup-scrollable.png
@@ -126,7 +126,7 @@ The offline snapshot is split into three files so each stays below 5 MB, the lim
 
 ```bash
 # Offline data (downloads ~100 MB into scripts/.cache; safe to delete afterwards)
-python scripts/build_offline_data.py --limit 100000
+python scripts/build_offline_data.py --limit 1000000
 python scripts/build_psl.py
 python scripts/build_icons.py
 python scripts/build_locales.py
@@ -145,7 +145,7 @@ node scripts/render_smoke.mjs
 
 # Lint and package
 npx web-ext lint --source-dir extension
-npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberindex-0.1.4.zip --overwrite-dest
+npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-0.1.4.zip --overwrite-dest
 
 # Static popup preview without opening Firefox -> scripts/.cache/preview.html
 node scripts/build_preview.mjs
@@ -162,14 +162,14 @@ Verification status during development:
 
 - `web-ext lint`: 0 errors, 0 warnings, 0 notices.
 - `check-i18n.mjs`: all 142 keys x 6 languages aligned, placeholders match, no missing `__MSG__` or `data-i18n` key, no Spanish prose left in extension source.
-- `smoke_test.mjs` against `www.github.com`: 35/35 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 2/2 with invalid keys.
+- `smoke_test.mjs` against `www.github.com`: 36/36 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live, snapshot and no-rank badge, offline mode even with a cached online report and 0 network calls) plus 2/2 with invalid keys.
 - `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
 - Sources with keys (Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
 
 ## Known limitations
 
-- The offline snapshot covers only the top 100k of Umbrella and Majestic. For domains outside it, those two rows show `—`; live Tranco still covers the top 1,000,000.
+- The offline snapshots cover the top 1M of each source. For domains outside them, the snapshot rows show `—`; live Tranco covers the same top 1,000,000.
 - The CrUX popularity bucket (top 1k, 10k, 100k…) is only available in BigQuery, not in its API. The extension therefore shows only Core Web Vitals.
 - The HTTP probe and other requests go out from the browser: sites that block bots or require cookies may respond differently from a normal visit.
 - Third-party data carries its own licenses (Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco citation required). Attributions are shown in Settings.

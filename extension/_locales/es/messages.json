@@ -1,18 +1,18 @@
 {
   "extName": {
-    "message": "CyberIndex — ranking y datos públicos"
+    "message": "CyberRank — ranking y datos públicos"
   },
   "extShortName": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "extDescription": {
     "message": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo y estado del servidor."
   },
   "commandOpen": {
-    "message": "Abrir CyberIndex"
+    "message": "Abrir CyberRank"
   },
   "popupTitle": {
-    "message": "CyberIndex"
+    "message": "CyberRank"
   },
   "copyReport": {
     "message": "Copiar informe"
@@ -423,13 +423,13 @@
     "message": "Página no compatible"
   },
   "onlyWebPages": {
-    "message": "CyberIndex solo analiza páginas web"
+    "message": "CyberRank solo analiza páginas web"
   },
   "openHttp": {
     "message": "Abre una dirección <code>http://</code> o <code>https://</code> y vuelve a pulsar el icono."
   },
   "optionsTitle": {
-    "message": "CyberIndex · Ajustes"
+    "message": "CyberRank · Ajustes"
   },
   "optionsSub": {
     "message": "Claves opcionales para fuentes que requieren registro gratuito."
@@ -465,7 +465,7 @@
     "message": "Modo sin red (solo snapshot offline)"
   },
   "offlineHelp": {
-    "message": "Si lo activas, CyberIndex no contacta con ninguna API externa ni sondea el sitio visitado. Solo muestra las tres listas incluidas en la extensión y el badge usa el snapshot local."
+    "message": "Si lo activas, CyberRank no contacta con ninguna API externa ni sondea el sitio visitado. Solo muestra las tres listas incluidas en la extensión y el badge usa el snapshot local."
   },
   "offlineToggle": {
     "message": "No enviar el dominio a servicios externos"
@@ -492,7 +492,7 @@
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>DNS de Google</strong> e <strong>ipwho.is</strong>: servicios públicos sin clave."
   },
   "shortcutNote": {
-    "message": "Atajo de teclado: <code>Alt+Shift+R</code> abre CyberIndex. Para cambiarlo: <code>about:addons</code> → icono de engranaje → «Administrar atajos de extensiones». El permiso de actividad de navegación es obligatorio en Firefox para consultar APIs con el dominio de la pestaña; el modo sin red evita cualquier envío."
+    "message": "Atajo de teclado: <code>Alt+Shift+R</code> abre CyberRank. Para cambiarlo: <code>about:addons</code> → icono de engranaje → «Administrar atajos de extensiones». El permiso de actividad de navegación es obligatorio en Firefox para consultar APIs con el dominio de la pestaña; el modo sin red evita cualquier envío."
   },
   "saveSettings": {
     "message": "Guardar ajustes"
@@ -590,7 +590,7 @@
     "message": "Sin respuesta"
   },
   "badgeTitleRank": {
-    "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+    "message": "CyberRank — $DOMAIN$ · #$RANK$ ($STATE$)",
     "placeholders": {
       "domain": {
         "content": "$1"
@@ -604,7 +604,7 @@
     }
   },
   "badgeTitleNone": {
-    "message": "CyberIndex — $DOMAIN$ · fuera del top $LIMIT$ (snapshot)",
+    "message": "CyberRank — $DOMAIN$ · fuera del top $LIMIT$ (snapshot)",
     "placeholders": {
       "domain": {
         "content": "$1"

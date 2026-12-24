@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Smoke test for the CyberIndex background script.
+ * Smoke test for the CyberRank background script.
  *
  * Loads extension/background.js inside a Node VM with a minimal `browser`
  * stub (in-memory storage, local file fetch for moz-extension:// URLs) and
@@ -215,6 +215,14 @@ await vm.runInContext(
   context
 );
 check("badge uses snapshot in offline-only mode", badgeState.get("title:8")?.includes("(snapshot)"), badgeState.get("title:8"));
+
+// A domain outside the bundled snapshot must fall back to the snapshot limit
+// in the tooltip, not to a generic placeholder.
+await vm.runInContext(
+  `updateBadgeForTab(9, "https://zz-unranked-smoke-424242.example/")`,
+  context
+);
+check("badge outside snapshot shows the limit", badgeState.get("title:9")?.includes("1M"), badgeState.get("title:9"));
 store.set("settings", { openPageRankKey: "", cruxKey: "", offlineOnly: false });
 
 // --- Pruning survives a simulated event page restart ----------------------
