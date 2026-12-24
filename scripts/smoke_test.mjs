@@ -222,7 +222,7 @@ await vm.runInContext(
   `updateBadgeForTab(9, "https://zz-unranked-smoke-424242.example/")`,
   context
 );
-check("badge outside snapshot shows the limit", badgeState.get("title:9")?.includes("100k"), badgeState.get("title:9"));
+check("badge outside snapshot shows the limit", badgeState.get("title:9")?.includes("1M"), badgeState.get("title:9"));
 store.set("settings", { openPageRankKey: "", cruxKey: "", offlineOnly: false });
 
 // --- Pruning survives a simulated event page restart ----------------------

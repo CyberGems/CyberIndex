@@ -13,8 +13,8 @@ It uses every free source that could be integrated without registration, plus tw
 | Section | Source | Access | License / note |
 |---|---|---|---|
 | Exact rank and 30-day trend | [Tranco](https://tranco-list.eu/) | Free, no key. API 1 request/second | Research list; cite the NDSS 2019 paper |
-| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 100k) | Free DNS-based list |
-| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 100k) | CC BY 3.0 |
+| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 1M) | Free DNS-based list |
+| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 1M) | CC BY 3.0 |
 | 0-10 score, rank, referring domains | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Optional free key (30,000 domains/month) | Common Crawl graph |
 | Real Core Web Vitals (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Optional free Google Cloud key | CC BY 4.0 |
 | Registrar, creation, expiration, nameservers | RDAP via [IANA bootstrap](https://data.iana.org/rdap/dns.json) | Free, no key | Varies by TLD |
@@ -84,9 +84,9 @@ extension/
   background.js          Event page: PSL, offline snapshot, sources, cache, badge, messages
   _locales/              Six message catalogs (en, es, de, fr, it, pt_BR)
   data/
-    tranco.json          Tranco top 100k (2.3 MB)
-    umbrella.json        Cisco Umbrella top 100k (4.1 MB)
-    majestic.json        Majestic Million top 100k (2.4 MB)
+    tranco*.json         Tranco top 1M: meta stub plus 10 row chunks (<5 MB each)
+    umbrella*.json       Cisco Umbrella top 1M: meta stub plus 10 row chunks
+    majestic*.json       Majestic Million top 1M: meta stub plus 10 row chunks
     psl.json             ICANN and PRIVATE Public Suffix List rules (173 KB)
   popup/                 Popup UI (HTML, CSS, JS)
   options/               Settings page
@@ -126,7 +126,7 @@ The offline snapshot is split into three files so each stays below 5 MB, the lim
 
 ```bash
 # Offline data (downloads ~100 MB into scripts/.cache; safe to delete afterwards)
-python scripts/build_offline_data.py --limit 100000
+python scripts/build_offline_data.py --limit 1000000
 python scripts/build_psl.py
 python scripts/build_icons.py
 python scripts/build_locales.py
@@ -169,7 +169,7 @@ Verification status during development:
 
 ## Known limitations
 
-- The offline snapshot covers only the top 100k of Umbrella and Majestic. For domains outside it, those two rows show `—`; live Tranco still covers the top 1,000,000.
+- The offline snapshots cover the top 1M of each source. For domains outside them, the snapshot rows show `—`; live Tranco covers the same top 1,000,000.
 - The CrUX popularity bucket (top 1k, 10k, 100k…) is only available in BigQuery, not in its API. The extension therefore shows only Core Web Vitals.
 - The HTTP probe and other requests go out from the browser: sites that block bots or require cookies may respond differently from a normal visit.
 - Third-party data carries its own licenses (Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco citation required). Attributions are shown in Settings.

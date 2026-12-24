@@ -13,8 +13,8 @@ Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más dos 
 | Sección | Fuente | Acceso | Licencia / nota |
 |---|---|---|---|
 | Ranking exacto y tendencia 30 días | [Tranco](https://tranco-list.eu/) | Gratis, sin clave. API 1 consulta/segundo | Lista de investigación; cita el paper NDSS 2019 |
-| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Incluido en la extensión (top 100k) | Lista gratuita basada en DNS |
-| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Incluido en la extensión (top 100k) | CC BY 3.0 |
+| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Incluido en la extensión (top 1M) | Lista gratuita basada en DNS |
+| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Incluido en la extensión (top 1M) | CC BY 3.0 |
 | Puntuación 0-10, posición, dominios enlazantes | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Clave gratuita opcional (30.000 dominios/mes) | Grafo de Common Crawl |
 | Core Web Vitals reales (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Clave gratuita opcional de Google Cloud | CC BY 4.0 |
 | Registrador, creación, expiración, nameservers | RDAP vía [bootstrap de IANA](https://data.iana.org/rdap/dns.json) | Gratis, sin clave | Varía según el TLD |
@@ -84,9 +84,9 @@ extension/
   _locales/              Seis catálogos de mensajes (en, es, de, fr, it, pt_BR)
   background.js          Event page: PSL, snapshot offline, fuentes, caché, badge, mensajes
   data/
-    tranco.json          Top 100k de Tranco (2,3 MB)
-    umbrella.json        Top 100k de Cisco Umbrella (4,1 MB)
-    majestic.json        Top 100k de Majestic Million (2,4 MB)
+    tranco*.json         Top 1M de Tranco: stub de meta más 10 chunks de filas
+    umbrella*.json       Top 1M de Cisco Umbrella: stub de meta más 10 chunks de filas
+    majestic*.json       Top 1M de Majestic Million: stub de meta más 10 chunks de filas
     psl.json             Reglas ICANN y PRIVATE de la Public Suffix List (173 KB)
   popup/                 Interfaz del popup (HTML, CSS, JS)
   options/               Pantalla de ajustes
@@ -126,7 +126,7 @@ Los datos del snapshot offline están divididos en tres ficheros para que cada u
 
 ```bash
 # Datos offline (descarga ~100 MB en scripts/.cache; se puede borrar después)
-python scripts/build_offline_data.py --limit 100000
+python scripts/build_offline_data.py --limit 1000000
 python scripts/build_psl.py
 python scripts/build_icons.py
 python scripts/build_locales.py
@@ -169,7 +169,7 @@ Estado verificado durante la construcción:
 
 ## Limitaciones conocidas
 
-- El snapshot offline solo cubre el top 100k de Umbrella y Majestic. Para dominios fuera de él, esas dos filas muestran `—`; Tranco en vivo sigue cubriendo el top 1.000.000.
+- Los snapshots offline cubren el top 1M de cada fuente. Para dominios fuera de ellos, las filas del snapshot muestran `—`; Tranco en vivo cubre el mismo top 1.000.000.
 - El bucket de popularidad de CrUX (top 1k, 10k, 100k…) solo está disponible en BigQuery, no en su API. Por eso la extensión solo muestra Core Web Vitals.
 - La sonda HTTP y el resto de peticiones salen desde el navegador: sitios que bloquean bots o que exigen cookies pueden responder de forma distinta a una visita normal.
 - Los datos de terceros tienen sus licencias (Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco cita obligatoria). Las atribuciones se muestran en Ajustes.

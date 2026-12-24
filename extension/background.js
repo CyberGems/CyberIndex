@@ -166,16 +166,27 @@ async function registrableDomain(host) {
 
 const offlineFiles = new Map();
 
+// Each list is stored as a meta stub (<name>.json) plus row chunks
+// (<name>-1.json ...), because web-ext lint rejects non-binary files above
+// 5 MB. The stub carries the metadata and the chunk count.
 function loadOfflineFile(name) {
   if (!offlineFiles.has(name)) {
     offlineFiles.set(
       name,
       fetch(browser.runtime.getURL(`data/${name}.json`))
         .then((res) => res.json())
-        .then((json) => ({
-          meta: json.meta,
-          map: new Map((json.rows || []).map(([domain, rank]) => [domain, rank])),
-        }))
+        .then(async (stub) => {
+          const parts = await Promise.all(
+            Array.from({ length: stub.meta.chunks || 1 }, (_, i) =>
+              fetch(browser.runtime.getURL(`data/${name}-${i + 1}.json`)).then((res) => res.json())
+            )
+          );
+          const map = new Map();
+          for (const part of parts) {
+            for (const [domain, rank] of part.rows || []) map.set(domain, rank);
+          }
+          return { meta: stub.meta, map };
+        })
     );
   }
   return offlineFiles.get(name);
@@ -683,20 +694,20 @@ async function updateBadgeForTab(tabId, url) {
     rank = lookupRank(tranco.map, host);
   }
 
-  const limitK = await trancoLimitK();
+  const limit = await trancoLimit();
   await browser.action.setBadgeText({ tabId, text: compactRank(rank) });
   await browser.action.setTitle({
     tabId,
     title: rank
       ? t("badgeTitleRank", [domain, rank, state])
-      : t("badgeTitleNone", [domain, limitK ? `${limitK}k` : t("offline")]),
+      : t("badgeTitleNone", [domain, limit ? compactRank(limit) : t("offline")]),
   });
 }
 
-async function trancoLimitK() {
+async function trancoLimit() {
   // offlineFiles stores promises, so await the entry to reach its metadata.
   const tranco = await loadOfflineFile("tranco");
-  return tranco && tranco.meta && tranco.meta.limit ? Math.round(tranco.meta.limit / 1000) : null;
+  return tranco && tranco.meta && tranco.meta.limit ? tranco.meta.limit : null;
 }
 
 browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
