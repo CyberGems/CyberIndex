@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CyberIndex · Ajustes</title>
+    <title>__MSG_optionsTitle__</title>
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
@@ -11,85 +11,79 @@
       <header class="page-header">
         <img src="../icons/icon-48.png" alt="" width="36" height="36" />
         <div>
-          <h1>CyberIndex · Ajustes</h1>
-          <p class="sub">Claves opcionales para fuentes que requieren registro gratuito.</p>
+          <h1>__MSG_optionsTitle__</h1>
+          <p class="sub">__MSG_optionsSub__</p>
         </div>
       </header>
 
       <p class="note">
-        Sin claves ya funcionan Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine,
-        DNS con geolocalización y la sonda HTTP. Las claves se guardan solo en
-        <code>browser.storage.local</code> y se envían únicamente al endpoint oficial de cada servicio.
+        __MSG_optionsNote__
       </p>
 
       <section class="card">
         <label class="field" for="radarToken">
-          <span class="field-title">Cloudflare Radar · API token</span>
+          <span class="field-title">__MSG_radarTokenTitle__</span>
           <span class="field-help">
-            Añade cubo de popularidad, categoría del sitio y mejores países.
-            Crea un token personalizado con el permiso <strong>Account → Radar → Read</strong>.
-            <a href="https://developers.cloudflare.com/radar/get-started/first-request/" target="_blank" rel="noopener noreferrer">Cómo obtenerlo ↗</a>
+            __MSG_radarHelp__
+            <a href="https://developers.cloudflare.com/radar/get-started/first-request/" target="_blank" rel="noopener noreferrer">__MSG_radarHow__</a>
           </span>
         </label>
-        <input id="radarToken" type="password" autocomplete="off" spellcheck="false" placeholder="Token de Cloudflare Radar" />
+        <input id="radarToken" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_radarPlaceholder__" />
 
         <label class="field" for="openPageRankKey">
-          <span class="field-title">Open PageRank · API key</span>
+          <span class="field-title">__MSG_oprTitle__</span>
           <span class="field-help">
-            Puntuación 0-10, posición global y dominios enlazantes. Plan gratuito con 30.000 dominios al mes.
-            <a href="https://keywordseverywhere.com/account/openpagerank" target="_blank" rel="noopener noreferrer">Crear clave gratis ↗</a>
+            __MSG_oprHelp__
+            <a href="https://keywordseverywhere.com/account/openpagerank" target="_blank" rel="noopener noreferrer">__MSG_oprCreate__</a>
           </span>
         </label>
-        <input id="openPageRankKey" type="password" autocomplete="off" spellcheck="false" placeholder="Clave de Open PageRank" />
+        <input id="openPageRankKey" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_oprPlaceholder__" />
 
         <label class="field" for="cruxKey">
-          <span class="field-title">Chrome UX Report · API key</span>
+          <span class="field-title">__MSG_cruxTitle__</span>
           <span class="field-help">
-            Core Web Vitals reales (LCP, INP, CLS) del origen. Habilita la Chrome UX Report API en Google Cloud y crea una clave de API.
-            <a href="https://developer.chrome.com/docs/crux/api" target="_blank" rel="noopener noreferrer">Documentación ↗</a>
+            __MSG_cruxHelp__
+            <a href="https://developer.chrome.com/docs/crux/api" target="_blank" rel="noopener noreferrer">__MSG_cruxDocs__</a>
           </span>
         </label>
-        <input id="cruxKey" type="password" autocomplete="off" spellcheck="false" placeholder="Clave de la API de CrUX" />
+        <input id="cruxKey" type="password" autocomplete="off" spellcheck="false" placeholder="__MSG_cruxPlaceholder__" />
 
         <label class="toggle">
           <input id="showKeys" type="checkbox" />
-          <span>Mostrar claves</span>
+          <span>__MSG_showKeys__</span>
         </label>
       </section>
 
       <section class="card">
-        <label class="field-title" for="offlineOnly">Modo sin red (solo snapshot offline)</label>
+        <label class="field-title" for="offlineOnly">__MSG_offlineTitle__</label>
         <span class="field-help">
-          Si lo activas, CyberIndex no contacta con ninguna API externa ni sondea el sitio visitado.
-          Solo muestra las tres listas incluidas en la extensión y el badge usa el snapshot local.
+          __MSG_offlineHelp__
         </span>
         <label class="toggle">
           <input id="offlineOnly" type="checkbox" />
-          <span>No enviar el dominio a servicios externos</span>
+          <span>__MSG_offlineToggle__</span>
         </label>
       </section>
 
       <section class="card">
-        <h2 class="section-title">Fuentes y licencias</h2>
+        <h2 class="section-title">__MSG_sourcesLicenses__</h2>
         <ul class="credits">
-          <li><strong>Tranco</strong>: lista de investigación, cita el paper NDSS 2019 (<a href="https://tranco-list.eu/" target="_blank" rel="noopener noreferrer">tranco-list.eu ↗</a>).</li>
-          <li><strong>Cisco Umbrella Popularity List</strong>: lista gratuita basada en DNS.</li>
-          <li><strong>Majestic Million</strong>: CC BY 3.0, concedida por Majestic (<a href="https://majestic.com/reports/majestic-million" target="_blank" rel="noopener noreferrer">majestic.com ↗</a>).</li>
-          <li><strong>Cloudflare Radar</strong>: CC BY-NC 4.0, uso no comercial, atribución obligatoria (<a href="https://radar.cloudflare.com/about" target="_blank" rel="noopener noreferrer">radar.cloudflare.com ↗</a>).</li>
-          <li><strong>Open PageRank</strong>: datos del grafo de Common Crawl vía Keywords Everywhere.</li>
-          <li><strong>Chrome UX Report</strong>: CC BY 4.0, datos agregados de usuarios de Chrome.</li>
-          <li><strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>DNS de Google</strong> e <strong>ipwho.is</strong>: servicios públicos sin clave.</li>
+          <li>__MSG_creditTranco__</li>
+          <li>__MSG_creditUmbrella__</li>
+          <li>__MSG_creditMajestic__</li>
+          <li>__MSG_creditRadar__</li>
+          <li>__MSG_creditOpr__</li>
+          <li>__MSG_creditCrux__</li>
+          <li>__MSG_creditPublic__</li>
         </ul>
         <p class="field-help">
-          Atajo de teclado: <code>Alt+Shift+R</code> abre CyberIndex. Para cambiarlo: <code>about:addons</code> → icono de engranaje → «Administrar atajos de extensiones».
-          El permiso de actividad de navegación es obligatorio en Firefox para consultar APIs con el dominio de la pestaña;
-          el modo sin red evita cualquier envío.
+          __MSG_shortcutNote__
         </p>
       </section>
 
       <div class="actions">
-        <button id="save" type="button" class="primary">Guardar ajustes</button>
-        <button id="clearCache" type="button">Vaciar caché</button>
+        <button id="save" type="button" class="primary">__MSG_saveSettings__</button>
+        <button id="clearCache" type="button">__MSG_clearCache__</button>
         <span id="status" class="status" role="status"></span>
       </div>
     </main>

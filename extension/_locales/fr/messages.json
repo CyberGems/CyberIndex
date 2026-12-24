@@ -1,0 +1,668 @@
+{
+  "extName": {
+    "message": "CyberIndex — classements publics des sites"
+  },
+  "extShortName": {
+    "message": "CyberIndex"
+  },
+  "extDescription": {
+    "message": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, Cloudflare Radar, Open PageRank, CrUX, RDAP, Wayback, DNS/géo et état du serveur."
+  },
+  "commandOpen": {
+    "message": "Ouvrir CyberIndex"
+  },
+  "popupTitle": {
+    "message": "CyberIndex"
+  },
+  "copyReport": {
+    "message": "Copier le rapport"
+  },
+  "refreshData": {
+    "message": "Actualiser les données"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "loadingSources": {
+    "message": "Consultation des sources…"
+  },
+  "openSource": {
+    "message": "Ouvrir $NAME$ dans la source",
+    "placeholders": {
+      "name": {
+        "content": "$1$"
+      }
+    }
+  },
+  "openSourceDefault": {
+    "message": "Ouvrir la source"
+  },
+  "consulting": {
+    "message": "Consultation…"
+  },
+  "sparkLabel": {
+    "message": "Évolution du classement du $START$ au $END$. Meilleure position #$BEST$, pire #$WORST$. Plus la courbe est haute, meilleure est la position.",
+    "placeholders": {
+      "start": {
+        "content": "$1$"
+      },
+      "end": {
+        "content": "$2$"
+      },
+      "best": {
+        "content": "$3$"
+      },
+      "worst": {
+        "content": "$4$"
+      }
+    }
+  },
+  "sparkRange": {
+    "message": "meilleur #$BEST$ · pire #$WORST$",
+    "placeholders": {
+      "best": {
+        "content": "$1$"
+      },
+      "worst": {
+        "content": "$2$"
+      }
+    }
+  },
+  "noHistory": {
+    "message": "aucun historique"
+  },
+  "noChange": {
+    "message": "aucun changement"
+  },
+  "day": {
+    "message": "$N$ jour",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "days": {
+    "message": "$N$ jours",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "deltaUp": {
+    "message": "▲ $N$ en $PERIOD$",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      },
+      "period": {
+        "content": "$2$"
+      }
+    }
+  },
+  "deltaDown": {
+    "message": "▼ $N$ en $PERIOD$",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      },
+      "period": {
+        "content": "$2$"
+      }
+    }
+  },
+  "siteRanking": {
+    "message": "Classement du site"
+  },
+  "offline": {
+    "message": "hors ligne"
+  },
+  "snapshot": {
+    "message": "instantané"
+  },
+  "live": {
+    "message": "en direct"
+  },
+  "error": {
+    "message": "erreur"
+  },
+  "noRanking": {
+    "message": "Aucun classement"
+  },
+  "offlineHint": {
+    "message": "Mode hors ligne actif : seules les données de l'instantané hors ligne sont affichées."
+  },
+  "consultingLive": {
+    "message": "Consultation du classement en direct…"
+  },
+  "outsideTranco": {
+    "message": "Hors du top 1 000 000 de Tranco"
+  },
+  "heroHint": {
+    "message": "Instantané hors ligne du top $LIMIT$ ($GENERATED$). Tranco, Umbrella et Majestic utilisent des méthodes différentes : leurs positions ne sont pas comparables.",
+    "placeholders": {
+      "limit": {
+        "content": "$1$"
+      },
+      "generated": {
+        "content": "$2$"
+      }
+    }
+  },
+  "outsideSnapshot": {
+    "message": "Hors du top inclus dans l'instantané hors ligne."
+  },
+  "rankingsAuthority": {
+    "message": "Classements et autorité"
+  },
+  "trancoSnapshot": {
+    "message": "Tranco (instantané)"
+  },
+  "trancoLive": {
+    "message": "Tranco (en direct)"
+  },
+  "openTranco": {
+    "message": "Ouvrir Tranco"
+  },
+  "trancoApiTitle": {
+    "message": "Voir les données dans l'API Tranco (JSON)"
+  },
+  "trancoQuery": {
+    "message": "Vérifier sur Tranco"
+  },
+  "outsideTop1M": {
+    "message": "Hors du top 1 M"
+  },
+  "umbrellaTitle": {
+    "message": "Ouvrir la page officielle de la Cisco Umbrella Popularity List"
+  },
+  "majesticTitle": {
+    "message": "Ouvrir la page officielle de Majestic Million"
+  },
+  "cloudflareRadar": {
+    "message": "Cloudflare Radar"
+  },
+  "noData": {
+    "message": "Aucune donnée"
+  },
+  "radarNotRanked": {
+    "message": "Le domaine n'apparaît pas dans le classement de Radar."
+  },
+  "topBucket": {
+    "message": "Top $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "categories": {
+    "message": "Catégories : $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1$"
+      }
+    }
+  },
+  "topCountries": {
+    "message": "Meilleurs pays : $LIST$",
+    "placeholders": {
+      "list": {
+        "content": "$1$"
+      }
+    }
+  },
+  "token": {
+    "message": "jeton"
+  },
+  "key": {
+    "message": "clé"
+  },
+  "api": {
+    "message": "API"
+  },
+  "noScore": {
+    "message": "Aucun score"
+  },
+  "position": {
+    "message": "Position #$N$",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "referringDomains": {
+    "message": "$N$ domaines référents",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "asOf": {
+    "message": "données du $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1$"
+      }
+    }
+  },
+  "openPageRank": {
+    "message": "Open PageRank"
+  },
+  "openPageRankTitle": {
+    "message": "Ouvrir Open PageRank pour consulter le domaine"
+  },
+  "serverStatus": {
+    "message": "État du serveur"
+  },
+  "review": {
+    "message": "à vérifier"
+  },
+  "noResponse": {
+    "message": "Aucune réponse"
+  },
+  "openRespondedUrl": {
+    "message": "Ouvrir l'URL répondue dans un nouvel onglet"
+  },
+  "openSite": {
+    "message": "Ouvrir le site dans un nouvel onglet"
+  },
+  "ipProvider": {
+    "message": "IP et fournisseur"
+  },
+  "dns": {
+    "message": "DNS"
+  },
+  "viewIp": {
+    "message": "Voir les détails de cette IP sur ipinfo.io"
+  },
+  "noARecord": {
+    "message": "Aucun enregistrement A"
+  },
+  "rdapRecord": {
+    "message": "Enregistrement RDAP"
+  },
+  "rdap": {
+    "message": "RDAP"
+  },
+  "notAvailable": {
+    "message": "Non disponible"
+  },
+  "registrar": {
+    "message": "Bureau d'enregistrement"
+  },
+  "created": {
+    "message": "Créé"
+  },
+  "expires": {
+    "message": "Expire"
+  },
+  "status": {
+    "message": "Statut"
+  },
+  "nameservers": {
+    "message": "Serveurs de noms"
+  },
+  "viewRdap": {
+    "message": "Voir l'enregistrement du domaine sur ICANN Lookup (données RDAP)"
+  },
+  "waybackMachine": {
+    "message": "Wayback Machine"
+  },
+  "cdx": {
+    "message": "CDX"
+  },
+  "firstCapture": {
+    "message": "Première capture : $FIRST$ · Dernière : $LAST$",
+    "placeholders": {
+      "first": {
+        "content": "$1$"
+      },
+      "last": {
+        "content": "$2$"
+      }
+    }
+  },
+  "noCaptures": {
+    "message": "Aucune capture"
+  },
+  "viewWayback": {
+    "message": "Voir le calendrier des captures sur Wayback Machine"
+  },
+  "serverDomain": {
+    "message": "Serveur et domaine"
+  },
+  "consultingLower": {
+    "message": "consultation"
+  },
+  "consultingCrux": {
+    "message": "Consultation des métriques CrUX…"
+  },
+  "noDataLower": {
+    "message": "aucune donnée"
+  },
+  "cruxNoData": {
+    "message": "CrUX n'a aucune donnée pour cette origine. Il ne couvre que les sites disposant d'un trafic suffisant mesuré dans Chrome."
+  },
+  "percentile75": {
+    "message": "75e centile des utilisateurs réels de Chrome$PERIOD$.",
+    "placeholders": {
+      "period": {
+        "content": "$1$"
+      }
+    }
+  },
+  "to": {
+    "message": "au"
+  },
+  "cruxTitle": {
+    "message": "Chrome UX Report · clé API"
+  },
+  "psiTitle": {
+    "message": "Ouvrir cette origine dans PageSpeed Insights (données CrUX et plus)"
+  },
+  "paidOnly": {
+    "message": "payant uniquement"
+  },
+  "trafficAudience": {
+    "message": "Trafic et audience"
+  },
+  "trafficNote": {
+    "message": "Le taux de rebond, les visites, les pays, les sources de trafic, les mots-clés et les sites similaires n'ont pas d'équivalent public gratuit. Similarweb, Semrush, Ahrefs et DataForSEO les vendent via API."
+  },
+  "updated": {
+    "message": "Mis à jour $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1$"
+      }
+    }
+  },
+  "cache": {
+    "message": "cache"
+  },
+  "sourcesWithData": {
+    "message": "$N$ sources avec données",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "optionalSource": {
+    "message": "source optionnelle"
+  },
+  "optionalSources": {
+    "message": "sources optionnelles"
+  },
+  "configure": {
+    "message": "Configurer"
+  },
+  "registrableDomain": {
+    "message": "Domaine enregistrable :"
+  },
+  "serverStatusText": {
+    "message": "État du serveur : HTTP $STATUS$ · $MS$ ms",
+    "placeholders": {
+      "status": {
+        "content": "$1$"
+      },
+      "ms": {
+        "content": "$2$"
+      }
+    }
+  },
+  "serverStatusNoResponseText": {
+    "message": "État du serveur : Aucune réponse"
+  },
+  "ipText": {
+    "message": "IP : $IP$",
+    "placeholders": {
+      "ip": {
+        "content": "$1$"
+      }
+    }
+  },
+  "waybackRange": {
+    "message": "Wayback Machine : $FIRST$ au $LAST$",
+    "placeholders": {
+      "first": {
+        "content": "$1$"
+      },
+      "last": {
+        "content": "$2$"
+      }
+    }
+  },
+  "copied": {
+    "message": "Copié"
+  },
+  "copyFailed": {
+    "message": "Impossible de copier"
+  },
+  "preparing": {
+    "message": "Préparation des données…"
+  },
+  "noBackgroundResponse": {
+    "message": "Aucune réponse de l'arrière-plan"
+  },
+  "reportFailed": {
+    "message": "Impossible de charger le rapport"
+  },
+  "initFailed": {
+    "message": "Échec du démarrage"
+  },
+  "unsupportedPage": {
+    "message": "Page non prise en charge"
+  },
+  "onlyWebPages": {
+    "message": "CyberIndex analyse uniquement les pages web"
+  },
+  "openHttp": {
+    "message": "Ouvrez une adresse <code>http://</code> ou <code>https://</code>, puis cliquez à nouveau sur l'icône."
+  },
+  "optionsTitle": {
+    "message": "CyberIndex · Paramètres"
+  },
+  "optionsSub": {
+    "message": "Clés optionnelles pour les sources nécessitant une inscription gratuite."
+  },
+  "optionsNote": {
+    "message": "Sans clé, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTP fonctionnent déjà. Les clés sont stockées uniquement dans <code>browser.storage.local</code> et envoyées seulement au point d'accès officiel de chaque service."
+  },
+  "radarTokenTitle": {
+    "message": "Cloudflare Radar · jeton API"
+  },
+  "radarHelp": {
+    "message": "Ajoute la tranche de popularité, la catégorie du site et les meilleurs pays. Créez un jeton personnalisé avec l'autorisation <strong>Account → Radar → Read</strong>."
+  },
+  "radarHow": {
+    "message": "Comment l'obtenir ↗"
+  },
+  "radarPlaceholder": {
+    "message": "Jeton Cloudflare Radar"
+  },
+  "oprTitle": {
+    "message": "Open PageRank · clé API"
+  },
+  "oprHelp": {
+    "message": "Score 0-10, rang mondial et domaines référents. Offre gratuite de 30 000 domaines par mois."
+  },
+  "oprCreate": {
+    "message": "Créer une clé gratuite ↗"
+  },
+  "oprPlaceholder": {
+    "message": "Clé Open PageRank"
+  },
+  "cruxHelp": {
+    "message": "Core Web Vitals réels (LCP, INP, CLS) pour l'origine. Activez l'API Chrome UX Report dans Google Cloud et créez une clé API."
+  },
+  "cruxDocs": {
+    "message": "Documentation ↗"
+  },
+  "cruxPlaceholder": {
+    "message": "Clé API CrUX"
+  },
+  "showKeys": {
+    "message": "Afficher les clés"
+  },
+  "offlineTitle": {
+    "message": "Mode hors ligne (instantané hors ligne uniquement)"
+  },
+  "offlineHelp": {
+    "message": "Si activé, CyberIndex ne contacte aucune API externe et ne sonde pas le site visité. Il affiche uniquement les trois listes incluses et le badge utilise l'instantané local."
+  },
+  "offlineToggle": {
+    "message": "Ne pas envoyer le domaine aux services externes"
+  },
+  "sourcesLicenses": {
+    "message": "Sources et licences"
+  },
+  "creditTranco": {
+    "message": "<strong>Tranco</strong> : liste de recherche, citez l'article NDSS 2019 (<a href=\"https://tranco-list.eu/\" target=\"_blank\" rel=\"noopener noreferrer\">tranco-list.eu ↗</a>)."
+  },
+  "creditUmbrella": {
+    "message": "<strong>Cisco Umbrella Popularity List</strong> : liste gratuite basée sur le DNS."
+  },
+  "creditMajestic": {
+    "message": "<strong>Majestic Million</strong> : CC BY 3.0, fourni par Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>)."
+  },
+  "creditRadar": {
+    "message": "<strong>Cloudflare Radar</strong> : CC BY-NC 4.0, usage non commercial, attribution obligatoire (<a href=\"https://radar.cloudflare.com/about\" target=\"_blank\" rel=\"noopener noreferrer\">radar.cloudflare.com ↗</a>)."
+  },
+  "creditOpr": {
+    "message": "<strong>Open PageRank</strong> : données du graphe Common Crawl via Keywords Everywhere."
+  },
+  "creditCrux": {
+    "message": "<strong>Chrome UX Report</strong> : CC BY 4.0, données agrégées des utilisateurs de Chrome."
+  },
+  "creditPublic": {
+    "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>DNS Google</strong> et <strong>ipwho.is</strong> : services publics sans clé."
+  },
+  "shortcutNote": {
+    "message": "Raccourci clavier : <code>Alt+Shift+R</code> ouvre CyberIndex. Pour le modifier : <code>about:addons</code> → icône d'engrenage → « Gérer les raccourcis des extensions ». L'autorisation d'activité de navigation est requise par Firefox pour interroger les API avec le domaine de l'onglet ; le mode hors ligne empêche tout envoi."
+  },
+  "saveSettings": {
+    "message": "Enregistrer les paramètres"
+  },
+  "clearCache": {
+    "message": "Vider le cache"
+  },
+  "savedAndCleared": {
+    "message": "Paramètres enregistrés. Cache vidé ($N$ entrées).",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "saveFailed": {
+    "message": "Impossible d'enregistrer : $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1$"
+      }
+    }
+  },
+  "unknownError": {
+    "message": "Erreur inconnue"
+  },
+  "cacheCleared": {
+    "message": "Cache vidé ($N$ entrées).",
+    "placeholders": {
+      "n": {
+        "content": "$1$"
+      }
+    }
+  },
+  "clearFailed": {
+    "message": "Impossible de vider le cache : $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1$"
+      }
+    }
+  },
+  "loadFailed": {
+    "message": "Impossible de charger les paramètres : $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1$"
+      }
+    }
+  },
+  "timeout": {
+    "message": "Délai d'attente dépassé"
+  },
+  "trancoHttp": {
+    "message": "Tranco a répondu HTTP $STATUS$",
+    "placeholders": {
+      "status": {
+        "content": "$1$"
+      }
+    }
+  },
+  "rdapBootstrapHttp": {
+    "message": "Le bootstrap RDAP a répondu HTTP $STATUS$",
+    "placeholders": {
+      "status": {
+        "content": "$1$"
+      }
+    }
+  },
+  "rdapHttp": {
+    "message": "RDAP a répondu HTTP $STATUS$",
+    "placeholders": {
+      "status": {
+        "content": "$1$"
+      }
+    }
+  },
+  "noRdapTld": {
+    "message": "Le TLD .$TLD$ ne publie pas de RDAP",
+    "placeholders": {
+      "tld": {
+        "content": "$1$"
+      }
+    }
+  },
+  "dnsHttp": {
+    "message": "DNS a répondu HTTP $STATUS$",
+    "placeholders": {
+      "status": {
+        "content": "$1$"
+      }
+    }
+  },
+  "noResponseShort": {
+    "message": "Aucune réponse"
+  },
+  "badgeTitleRank": {
+    "message": "CyberIndex — $DOMAIN$ · #$RANK$ ($STATE$)",
+    "placeholders": {
+      "domain": {
+        "content": "$1$"
+      },
+      "rank": {
+        "content": "$2$"
+      },
+      "state": {
+        "content": "$3$"
+      }
+    }
+  },
+  "badgeTitleNone": {
+    "message": "CyberIndex — $DOMAIN$ · hors du top $LIMIT$ (instantané)",
+    "placeholders": {
+      "domain": {
+        "content": "$1$"
+      },
+      "limit": {
+        "content": "$2$"
+      }
+    }
+  }
+}

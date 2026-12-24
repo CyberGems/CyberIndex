@@ -120,7 +120,10 @@ if (apexHost) {
   mock.host = "github.com";
 }
 
+const catalog = JSON.parse(await fs.readFile(path.join(EXT, "_locales", "en", "messages.json"), "utf8"));
 let html = await fs.readFile(path.join(EXT, "popup", "popup.html"), "utf8");
+// Firefox substitutes __MSG_key__ from _locales; do the same for the static preview.
+html = html.replace(/__MSG_([A-Za-z0-9_]+)__/g, (_, key) => (catalog[key] ? catalog[key].message : key));
 html = html.replace(
   '<link rel="stylesheet" href="popup.css" />',
   `<link rel="stylesheet" href="../../extension/popup/popup.css" />
@@ -141,7 +144,22 @@ html = html.replace(
       const __listeners = [];
       const __report = ${JSON.stringify(mock)};
       const __progressive = ${JSON.stringify(progressive)};
+      const __catalog = ${JSON.stringify(catalog)};
       window.browser = {
+        i18n: {
+          getUILanguage: () => "en",
+          getMessage: (key, subs) => {
+            const entry = __catalog[key];
+            if (!entry) return "";
+            let message = entry.message;
+            const names = entry.placeholders ? Object.keys(entry.placeholders) : [];
+            names.forEach((name, i) => {
+              const value = subs && subs[i] !== undefined ? String(subs[i]) : "";
+              message = message.replace(new RegExp("\\\\$" + name.toUpperCase() + "\\\\$", "g"), value);
+            });
+            return message;
+          },
+        },
         tabs: { query: async () => [{ id: 1, url: "https://github.com/", favIconUrl: "" }] },
         runtime: {
           onMessage: { addListener: (fn) => __listeners.push(fn) },

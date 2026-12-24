@@ -1,158 +1,174 @@
 # CyberIndex
 
-Extensión para Firefox de la suite [CyberGems](https://cybergems.org) que muestra el ranking y datos públicos del sitio que visitas. Nace como reemplazo de **Blexb - Alexa Rank Alternative**, cuya última versión es de febrero de 2023 y cuyo backend (`blexb.com`) ya no existe.
+[Español](README.es.md)
 
-Usa todas las fuentes gratuitas que se pudieron integrar sin registro, más tres opcionales que solo necesitan una clave gratuita.
+A Firefox extension from the [CyberGems](https://cybergems.org) suite that shows the public ranking and data for the site you visit. It was built as a replacement for **Blexb - Alexa Rank Alternative**, whose last release was in February 2023 and whose backend (`blexb.com`) no longer exists.
 
-![Popup con todas las fuentes](docs/popup-full.png)
+It uses every free source that could be integrated without registration, plus three optional ones that only need a free API key. The interface is available in English, Spanish, German, French, Italian and Portuguese (Brazil), and follows the browser language automatically with English as the fallback.
 
-## Qué muestra
+![Popup with all sources](docs/popup-full.png)
 
-| Sección | Fuente | Acceso | Licencia / nota |
+## What it shows
+
+| Section | Source | Access | License / note |
 |---|---|---|---|
-| Ranking exacto y tendencia 30 días | [Tranco](https://tranco-list.eu/) | Gratis, sin clave. API 1 consulta/segundo | Lista de investigación; cita el paper NDSS 2019 |
-| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Incluido en la extensión (top 100k) | Lista gratuita basada en DNS |
-| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Incluido en la extensión (top 100k) | CC BY 3.0 |
-| Cubo de popularidad, categoría, mejores países | [Cloudflare Radar](https://developers.cloudflare.com/radar/) | Token gratuito opcional | CC BY-NC 4.0, no comercial |
-| Puntuación 0-10, posición, dominios enlazantes | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Clave gratuita opcional (30.000 dominios/mes) | Grafo de Common Crawl |
-| Core Web Vitals reales (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Clave gratuita opcional de Google Cloud | CC BY 4.0 |
-| Registrador, creación, expiración, nameservers | RDAP vía [bootstrap de IANA](https://data.iana.org/rdap/dns.json) | Gratis, sin clave | Varía según el TLD |
-| Primera y última captura | [Wayback Machine CDX](https://web.archive.org/cdx/) | Gratis, sin clave | |
-| IP, proveedor, ASN y ubicación | [DNS de Google](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Gratis, sin clave | |
-| Estado HTTP y latencia | Sonda propia desde el background | Gratis, sin clave | Puede fallar si el sitio bloquea peticiones |
+| Exact rank and 30-day trend | [Tranco](https://tranco-list.eu/) | Free, no key. API 1 request/second | Research list; cite the NDSS 2019 paper |
+| Ranking (snapshot) | [Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html) | Bundled in the extension (top 100k) | Free DNS-based list |
+| Ranking (snapshot) | [Majestic Million](https://majestic.com/reports/majestic-million) | Bundled in the extension (top 100k) | CC BY 3.0 |
+| Popularity bucket, category, top countries | [Cloudflare Radar](https://developers.cloudflare.com/radar/) | Optional free token | CC BY-NC 4.0, non-commercial |
+| 0-10 score, rank, referring domains | [Open PageRank](https://keywordseverywhere.com/openpagerank) | Optional free key (30,000 domains/month) | Common Crawl graph |
+| Real Core Web Vitals (LCP, INP, CLS) | [Chrome UX Report API](https://developer.chrome.com/docs/crux/api) | Optional free Google Cloud key | CC BY 4.0 |
+| Registrar, creation, expiration, nameservers | RDAP via [IANA bootstrap](https://data.iana.org/rdap/dns.json) | Free, no key | Varies by TLD |
+| First and last capture | [Wayback Machine CDX](https://web.archive.org/cdx/) | Free, no key | |
+| IP, provider, ASN and location | [Google DNS](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Free, no key | |
+| HTTP status and latency | Own probe from the background script | Free, no key | May fail if the site blocks requests |
 
-El **badge** de la barra de herramientas muestra el ranking (`30`, `1.2k`, `120k`) y se actualiza al cambiar de pestaña. Usa el resultado en vivo de Tranco si está en caché y, si no, el snapshot offline; el tooltip indica cuál de los dos (`(en vivo)` o `(snapshot)`).
+The **toolbar badge** shows the rank (`30`, `1.2k`, `120k`) and updates when you switch tabs. It uses the live Tranco result if cached and the offline snapshot otherwise; the tooltip indicates which one (`(live)` or `(snapshot)`).
 
-Las fuentes que requieren clave (Cloudflare Radar, Open PageRank y CrUX) y el bloque de servicios de pago **se ocultan** hasta que el usuario configura al menos una clave. Un botón discreto en el pie abre Ajustes para activarlas. En Ajustes también existe un **modo sin red** que desactiva toda salida a internet y muestra solo el snapshot offline.
+Sources that require a key (Cloudflare Radar, Open PageRank and CrUX) and the paid-services block **stay hidden** until you configure at least one key. A discreet button in the footer opens Settings to enable them. Settings also includes an **offline mode** that disables all outbound network traffic and shows only the offline snapshot.
 
-Cada fila de fuente tiene un enlace `↗` para abrirla en una pestaña nueva y contrastar los datos (Tranco API, páginas oficiales de Umbrella y Majestic, dominio en Cloudflare Radar, Open PageRank, IP en ipinfo.io, registro en ICANN Lookup, calendario de Wayback y origen en PageSpeed Insights). En modo sin red los enlaces apuntan a la página general de cada servicio y nunca llevan el dominio en la URL.
+Every source row has a `↗` link to open it in a new tab and cross-check the data (Tranco API, official Umbrella and Majestic pages, the domain on Cloudflare Radar, Open PageRank, the IP on ipinfo.io, the registration on ICANN Lookup, the Wayback calendar and the origin on PageSpeed Insights). In offline mode the links point to each service's general homepage and never carry the domain in the URL.
 
-El gráfico del hero muestra las **fechas de inicio y fin** bajo el eje, una línea base de referencia y debajo el rango de posiciones del período (`mejor #… · peor #…`).
+The hero chart shows the **start and end dates** below the axis, a baseline and the position range for the period (`best #… · worst #…`).
 
-El popup tiene **una sola barra de desplazamiento vertical** (la interna de `#content`, con estilo) y **ninguna horizontal**: `html`, `body` y `#app` tienen `overflow: hidden` y altura máxima de 540 px para que Firefox no añada su propia barra del documento. El encabezado, el pie y el botón de fuentes opcionales quedan fijos.
+The popup has **a single vertical scrollbar** (the styled inner one on `#content`) and **no horizontal scrollbar**: `html`, `body` and `#app` use `overflow: hidden` and a 540 px max height so Firefox does not add its own document scrollbar. The header, footer and optional-sources button stay fixed.
 
-Lo que **no** incluye: porcentaje de rebote, visitas, países de origen, fuentes de tráfico, palabras clave y sitios similares. Son datos comerciales de Similarweb, Semrush, Ahrefs o DataForSEO y no tienen equivalente público gratuito. El popup lo explica y enlaza a esas herramientas.
+What it **does not** include: bounce rate, visits, visitor countries, traffic sources, keywords and similar sites. Those are commercial datasets from Similarweb, Semrush, Ahrefs or DataForSEO and have no free public equivalent. The popup explains this and links to those tools.
 
-![Popup sin claves opcionales](docs/popup-no-keys.png)
+![Popup without optional keys](docs/popup-no-keys.png)
 
-![Popup en modo sin red](docs/popup-offline.png)
+![Popup in offline mode](docs/popup-offline.png)
 
-![Render progresivo mientras llegan las fuentes](docs/popup-loading.png)
+![Progressive render while sources arrive](docs/popup-loading.png)
 
-![Popup con el layout real: una sola barra vertical y ninguna horizontal](docs/popup-scrollable.png)
+![Popup with the real layout: one vertical scrollbar and no horizontal one](docs/popup-scrollable.png)
 
-## Instalar
+## Install
 
-Requisitos: Firefox 140 o superior en escritorio. No se ha probado en Android.
+Requires Firefox 140 or later on desktop. Not tested on Android.
 
-1. Abre `about:debugging#/runtime/this-firefox`.
-2. Pulsa **Cargar complemento temporal…**.
-3. Selecciona `extension/manifest.json` (o el zip `dist/cyberindex-0.1.4.zip`).
-4. Si Firefox muestra permisos de acceso a sitios, acéptalos: hacen falta para consultar las APIs y sondear el servidor.
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…**.
+3. Select `extension/manifest.json` (or the archive `dist/cyberindex-0.1.4.zip`).
+4. If Firefox asks for site access permissions, accept them: they are needed to query the APIs and probe the server.
 
-También se puede lanzar en desarrollo con:
+You can also run it in development with:
 
 ```bash
 npx web-ext run --source-dir extension
 ```
 
-Al ser un complemento sin firmar, la carga temporal desaparece al cerrar Firefox. Para instalarlo de forma permanente haría falta firmarlo en addons.mozilla.org o usar Developer Edition / Nightly con la verificación de firmas desactivada.
+Because it is an unsigned add-on, the temporary load disappears when Firefox closes. A permanent install requires signing at addons.mozilla.org or using Developer Edition / Nightly with signature verification disabled.
 
-## Claves opcionales
+## Optional API keys
 
-Se introducen en **Ajustes** (engranaje del popup o botón de fuentes opcionales del pie) y se guardan solo en `browser.storage.local`. Se envían únicamente al endpoint oficial de cada servicio. Cambiar cualquier ajuste vacía la caché automáticamente.
+Enter them in **Settings** (the gear in the popup or the optional-sources button in the footer) and they are stored only in `browser.storage.local`. They are sent only to each service's official endpoint. Changing any setting clears the cache automatically.
 
-El atajo `Alt+Shift+R` abre el popup (se cambia en `about:addons` → icono de engranaje → «Administrar atajos de extensiones»). El botón de copiar del encabezado vuelca un resumen en texto plano al portapapeles. Ajustes incluye además las atribuciones y licencias de todas las fuentes y el interruptor de **modo sin red**.
+The `Alt+Shift+R` shortcut opens the popup (change it in `about:addons` → gear icon → «Manage Extension Shortcuts»). The copy button in the header writes a plain-text summary to the clipboard. Settings also includes the source attributions and licenses and the **offline mode** switch.
 
-- **Cloudflare Radar**: token personalizado con permiso `Account → Radar → Read`. [Guía](https://developers.cloudflare.com/radar/get-started/first-request/)
-- **Open PageRank**: clave gratuita de Keywords Everywhere. [Crear clave](https://keywordseverywhere.com/account/openpagerank)
-- **CrUX**: habilitar la Chrome UX Report API en Google Cloud y crear una clave de API. [Documentación](https://developer.chrome.com/docs/crux/api)
+- **Cloudflare Radar**: custom token with the `Account → Radar → Read` permission. [Guide](https://developers.cloudflare.com/radar/get-started/first-request/)
+- **Open PageRank**: free key from Keywords Everywhere. [Create a key](https://keywordseverywhere.com/account/openpagerank)
+- **CrUX**: enable the Chrome UX Report API in Google Cloud and create an API key. [Documentation](https://developer.chrome.com/docs/crux/api)
 
-Las claves no pueden viajar dentro de la extensión: cualquiera podría extraerlas del paquete. Por eso son opcionales y las introduce el usuario.
+Keys cannot be bundled inside the extension: anyone could extract them from the package. That is why they are optional and entered by the user.
 
-## Estructura
+## Localization
+
+All user-facing strings live in `extension/_locales/<lang>/messages.json` and are loaded through `browser.i18n`, with `__MSG_*__` in `manifest.json` and the HTML pages. Firefox picks the locale matching the browser language; `default_locale` is `en`, used when the browser language is not among the six shipped catalogs (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Numbers and dates follow `browser.i18n.getUILanguage()`.
+
+The six catalogs are generated from a single registry in `scripts/build_locales.py`, which enforces identical keys and placeholders. Run `node scripts/check-i18n.mjs` as a guard before committing.
+
+## Project layout
 
 ```
 extension/
-  manifest.json          MV3, Firefox 140+, gecko id cyberindex@cybergems.org, atajo Alt+Shift+R
-  background.js          Event page: PSL, snapshot offline, fuentes, caché, badge, mensajes
+  manifest.json          MV3, Firefox 140+, default_locale en, gecko id cyberindex@cybergems.org, Alt+Shift+R
+  background.js          Event page: PSL, offline snapshot, sources, cache, badge, messages
+  _locales/              Six message catalogs (en, es, de, fr, it, pt_BR)
   data/
-    tranco.json          Top 100k de Tranco (2,3 MB)
-    umbrella.json        Top 100k de Cisco Umbrella (4,1 MB)
-    majestic.json        Top 100k de Majestic Million (2,4 MB)
-    psl.json             Reglas ICANN y PRIVATE de la Public Suffix List (173 KB)
-  popup/                 Interfaz del popup (HTML, CSS, JS)
-  options/               Pantalla de ajustes
-  icons/                 Iconos PNG 16, 32, 48 y 96
+    tranco.json          Tranco top 100k (2.3 MB)
+    umbrella.json        Cisco Umbrella top 100k (4.1 MB)
+    majestic.json        Majestic Million top 100k (2.4 MB)
+    psl.json             ICANN and PRIVATE Public Suffix List rules (173 KB)
+  popup/                 Popup UI (HTML, CSS, JS)
+  options/               Settings page
+  icons/                 PNG icons 16, 32, 48 and 96
 scripts/
-  build_offline_data.py  Descarga las tres listas y genera extension/data/*.json
-  build_psl.py           Descarga la Public Suffix List y genera psl.json
-  build_icons.py         Genera los iconos PNG sin dependencias
-  smoke_test.mjs         Prueba el background en Node contra las APIs reales
-  render_smoke.mjs       Prueba el render del popup en Node con DOM simulado (sin red)
-  build_preview.mjs      Genera una vista previa estática del popup con datos mock
+  build_locales.py       Generates the six _locales catalogs from one registry
+  check-i18n.mjs         Guard for catalog parity and externalized strings
+  i18n-stub.mjs          browser.i18n stub for the Node VM tests
+  build_offline_data.py  Downloads the three lists and builds extension/data/*.json
+  build_psl.py           Downloads the Public Suffix List and builds psl.json
+  build_icons.py         Generates the PNG icons without dependencies
+  smoke_test.mjs         Tests the background script in Node against the live APIs
+  render_smoke.mjs       Tests popup rendering in Node with a DOM stub (no network)
+  build_preview.mjs      Generates a static headless preview of the popup
 dist/
-  cyberindex-0.1.4.zip     Paquete listo para cargar en Firefox
+  cyberindex-0.1.4.zip   Package ready to load in Firefox
 docs/
   popup-full.png, popup-no-keys.png, popup-offline.png, popup-loading.png
   popup-scrollable.png
 ```
 
-### Cómo funciona
+### How it works
 
-1. El popup obtiene la URL de la pestaña activa y envía `getReport` al background.
-2. El background reduce el host a dominio registrable con la Public Suffix List (`blog.example.co.uk → example.co.uk`), incluida la sección **PRIVATE** para no confundir blogs en plataformas como Blogspot o GitHub Pages con la plataforma entera. CrUX y DNS consultan el host visitado con reintentos en `www` y el apex.
-3. **Render progresivo**: el background envía al instante un mensaje `partial` con los datos offline, y el popup los pinta enseguida. Cada fuente de red se consulta en paralelo y se envía con su propio mensaje `kind: "source"` en cuanto termina; cada fila muestra `Consultando…` solo mientras espera a su fuente. El informe final llega al cerrar `sendResponse`. Todo lleva `requestId` para descartar mensajes de una carga antigua.
-4. Los timeouts de las fuentes son de 6 a 12 s y las tres consultas DNS van en paralelo, de modo que ninguna fuente lenta bloquea a las demás.
-5. Las fuentes que necesitan clave y no la tienen **no se consultan** (no salen peticiones con `missingKey`). Los errores de una fuente no afectan a las demás. El contador del pie suma solo fuentes con datos reales y ya mostradas.
-6. El informe y la sonda se guardan por **host** en `browser.storage.local` (30 y 5 minutos). La poda usa un índice durable (`cache:index`) en storage, no contadores en memoria, así que funciona aunque Firefox descargue el event page entre consultas. El botón de actualizar fuerza una consulta nueva.
-7. El badge lee el ranking en vivo cacheado si existe y, si no, carga únicamente `tranco.json` del snapshot. Los tres ficheros offline se cargan bajo demanda. Las etiquetas del badge tienen **como máximo 4 caracteres** (`1.0k`, `10k`, `995k`, `1M`) y quedan vacías si el sitio no está en las listas. Al cambiar ajustes, `storage.onChanged` refresca los badges de las pestañas abiertas.
-8. Todo texto dinámico pasa por `esc()` antes de insertarse.
+1. The popup gets the active tab's URL and sends `getReport` to the background script.
+2. The background reduces the host to its registrable domain with the Public Suffix List (`blog.example.co.uk → example.co.uk`), including the **PRIVATE** section so blogs on platforms like Blogspot or GitHub Pages are not confused with the platform itself. CrUX and DNS query the visited host with retries on `www` and the apex.
+3. **Progressive render**: the background immediately emits a `partial` message with the offline data and the popup paints it right away. Each network source is queried in parallel and sent with its own `kind: "source"` message as soon as it resolves; each row shows `Consulting…` only while waiting for its source. The final report arrives with `sendResponse`. Every message carries a `requestId` to discard stale loads.
+4. Source timeouts are 6 to 12 s and the three DNS queries run in parallel, so no slow source blocks the others.
+5. Sources that need a key and do not have one **are not queried** (no `missingKey` requests go out). A failure in one source does not affect the others. The footer counter only sums sources with real data already displayed.
+6. The report and the probe are cached by **host** in `browser.storage.local` (30 and 5 minutes). Pruning uses a durable index (`cache:index`) in storage, not in-memory counters, so it works even if Firefox unloads the event page between requests. The refresh button forces a fresh query.
+7. The badge reads the cached live rank if present and otherwise loads only `tranco.json` from the snapshot. The three offline files load on demand. Badge labels are **at most 4 characters** (`1.0k`, `10k`, `995k`, `1M`) and empty when the site is in none of the lists. On settings changes, `storage.onChanged` refreshes the badges of open tabs.
+8. All dynamic text passes through `esc()` before insertion.
 
-Los datos del snapshot offline están divididos en tres ficheros para que cada uno quede por debajo de 5 MB, el límite que usa `web-ext lint`.
+The offline snapshot is split into three files so each stays below 5 MB, the limit used by `web-ext lint`.
 
-## Reconstruir los datos y validar
+## Rebuild data and validate
 
 ```bash
-# Datos offline (descarga ~100 MB en scripts/.cache; se puede borrar después)
+# Offline data (downloads ~100 MB into scripts/.cache; safe to delete afterwards)
 python scripts/build_offline_data.py --limit 100000
 python scripts/build_psl.py
 python scripts/build_icons.py
+python scripts/build_locales.py
 
-# Prueba real del background contra las APIs (necesita red)
+# Localization guard (no network)
+node scripts/check-i18n.mjs
+
+# Real background test against the live APIs (needs network)
 node scripts/smoke_test.mjs www.github.com
 
-# Prueba también con claves inválidas para verificar el manejo de errores
+# Also test invalid keys to verify error handling
 FAKE_KEYS=1 node scripts/smoke_test.mjs www.github.com
 
-# Prueba de render del popup (todas las ramas y enlaces, sin red)
+# Popup render test (all branches and links, no network)
 node scripts/render_smoke.mjs
 
-# Lint y empaquetado
+# Lint and package
 npx web-ext lint --source-dir extension
 npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberindex-0.1.4.zip --overwrite-dest
 
-# Vista previa del popup sin abrir Firefox -> scripts/.cache/preview.html
+# Static popup preview without opening Firefox -> scripts/.cache/preview.html
 node scripts/build_preview.mjs
 node scripts/build_preview.mjs --missing
 node scripts/build_preview.mjs --offline
 node scripts/build_preview.mjs --loading
-node scripts/build_preview.mjs --scrollable   # layout real, con scroll interno
+node scripts/build_preview.mjs --scrollable   # real layout, inner scrollbar
 ```
 
-Estado verificado durante la construcción:
+Verification status during development:
 
-- `web-ext lint`: 0 errores, 0 avisos, 0 notas.
-- `smoke_test.mjs` contra `www.github.com`: 36/36 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTP, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo y snapshot, modo sin red incluso con informe online previo en caché y con 0 peticiones de red) y 3/3 con claves inválidas.
-- `render_smoke.mjs`: todas las ramas del popup (con claves, sin claves, progresivo, modo sin red, todas las fuentes fallando y dominio raíz) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, y sin fugas del dominio en los enlaces del modo sin red.
-- Las fuentes con clave (Radar, Open PageRank, CrUX) no se han probado con claves válidas porque no había ninguna disponible. Su parsing sigue la documentación oficial y el caso de clave inválida sí está probado.
-- El popup se ha revisado con capturas de Chrome headless sobre datos mock; no se ha pulsado dentro de Firefox.
+- `web-ext lint`: 0 errors, 0 warnings, 0 notices.
+- `check-i18n.mjs`: all 154 keys x 6 languages aligned, placeholders match, no `__MSG__` key missing, no Spanish prose left in extension source.
+- `smoke_test.mjs` against `www.github.com`: 36/36 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 3/3 with invalid keys.
+- `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
+- Sources with keys (Radar, Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
+- The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
 
-## Limitaciones conocidas
+## Known limitations
 
-- El snapshot offline solo cubre el top 100k de Umbrella y Majestic. Para dominios fuera de él, esas dos filas muestran `—`; Tranco en vivo sigue cubriendo el top 1.000.000.
-- El bucket de popularidad de CrUX (top 1k, 10k, 100k…) solo está disponible en BigQuery, no en su API. Por eso la extensión solo muestra Core Web Vitals.
-- Cloudflare Radar solo da ranking exacto para el top 100; el resto son cubos (top 2.000, top 200.000…).
-- La sonda HTTP y el resto de peticiones salen desde el navegador: sitios que bloquean bots o que exigen cookies pueden responder de forma distinta a una visita normal.
-- Los datos de terceros tienen sus licencias (Radar CC BY-NC 4.0, Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco cita obligatoria). Las atribuciones ya se muestran en Ajustes, pero antes de publicar en addons.mozilla.org hay que revisar el uso no comercial de Radar.
-- La interfaz está fijada en español (`lang="es"`, `Intl.NumberFormat("es-ES")`); no hay `_locales` ni `browser.i18n`. Para publicar en varios idiomas habría que externalizar las cadenas.
+- The offline snapshot covers only the top 100k of Umbrella and Majestic. For domains outside it, those two rows show `—`; live Tranco still covers the top 1,000,000.
+- The CrUX popularity bucket (top 1k, 10k, 100k…) is only available in BigQuery, not in its API. The extension therefore shows only Core Web Vitals.
+- Cloudflare Radar gives an exact rank only for the top 100; the rest are buckets (top 2,000, top 200,000…).
+- The HTTP probe and other requests go out from the browser: sites that block bots or require cookies may respond differently from a normal visit.
+- Third-party data carries its own licenses (Radar CC BY-NC 4.0, Majestic CC BY 3.0, CrUX CC BY 4.0, Tranco citation required). Attributions are shown in Settings, but before publishing on addons.mozilla.org you must review the non-commercial use of Radar.

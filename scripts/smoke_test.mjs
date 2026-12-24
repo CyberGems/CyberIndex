@@ -14,6 +14,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { makeI18n } from "./i18n-stub.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const EXT = path.join(ROOT, "extension");
@@ -26,6 +27,7 @@ let messageListener = null;
 let networkCalls = 0;
 
 const browser = {
+  i18n: makeI18n("en"),
   storage: {
     local: {
       async get(key) {
@@ -198,7 +200,7 @@ await vm.runInContext(
   `updateBadgeForTab(7, ${JSON.stringify(`https://${host}/`)})`,
   context
 );
-check("badge uses live rank", badgeState.get("title:7")?.includes("(en vivo)"), badgeState.get("title:7"));
+check("badge uses live rank", badgeState.get("title:7")?.includes("(live)"), badgeState.get("title:7"));
 
 // --- Offline-only mode ----------------------------------------------------
 store.set("settings", { radarToken: "", openPageRankKey: "", cruxKey: "", offlineOnly: true });

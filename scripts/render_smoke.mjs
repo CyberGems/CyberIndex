@@ -15,6 +15,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { makeI18n } from "./i18n-stub.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const POPUP_DIR = path.join(ROOT, "extension", "popup");
@@ -89,6 +90,7 @@ const documentStub = {
 };
 
 const browserStub = {
+  i18n: makeI18n("en"),
   tabs: { query: async () => [{ id: 1, url: "https://github.com/", favIconUrl: "" }] },
   runtime: {
     onMessage: { addListener(fn) { currentListener = fn; } },
@@ -165,7 +167,7 @@ const scenarios = {
       ctx
     );
     const html = vm.runInContext("globalThis.__html", ctx);
-    check("progressive: pending rows show Consultando", html.includes("Consultando…"));
+    check("progressive: pending rows show Consulting", html.includes("Consulting…"));
     return html;
   },
   "progressive source updates": () => {

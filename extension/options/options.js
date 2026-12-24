@@ -1,5 +1,9 @@
 "use strict";
 
+function t(key, subs) {
+  return browser.i18n.getMessage(key, subs) || key;
+}
+
 const fields = {
   radarToken: document.getElementById("radarToken"),
   openPageRankKey: document.getElementById("openPageRankKey"),
@@ -34,19 +38,19 @@ async function save() {
     // Any cached report may have been built with older keys.
     const response = await browser.runtime.sendMessage({ type: "clearCache" });
     const removed = response && response.ok ? response.removed : 0;
-    setStatus(`Ajustes guardados. Caché vaciada (${removed} entradas).`);
+    setStatus(t("savedAndCleared", [removed]));
   } catch (err) {
-    setStatus(`No se pudo guardar: ${err.message || err}`, true);
+    setStatus(t("saveFailed", [err.message || err]), true);
   }
 }
 
 async function clearCache() {
   try {
     const response = await browser.runtime.sendMessage({ type: "clearCache" });
-    if (!response || !response.ok) throw new Error((response && response.error) || "Error desconocido");
-    setStatus(`Caché vaciada (${response.removed} entradas).`);
+    if (!response || !response.ok) throw new Error((response && response.error) || t("unknownError"));
+    setStatus(t("cacheCleared", [response.removed]));
   } catch (err) {
-    setStatus(`No se pudo vaciar la caché: ${err.message || err}`, true);
+    setStatus(t("clearFailed", [err.message || err]), true);
   }
 }
 
@@ -58,4 +62,4 @@ showKeys.addEventListener("change", () => {
   for (const input of Object.values(fields)) input.type = type;
 });
 
-load().catch((err) => setStatus(`No se pudieron cargar los ajustes: ${err.message || err}`, true));
+load().catch((err) => setStatus(t("loadFailed", [err.message || err]), true));

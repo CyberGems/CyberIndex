@@ -25,7 +25,13 @@ let pendingSet = new Set();
 let currentRequestId = 0;
 let loadSeq = 0;
 
-const nf = new Intl.NumberFormat("es-ES");
+const uiLang = browser.i18n.getUILanguage();
+const nf = new Intl.NumberFormat(uiLang);
+const dateFmt = (opts) => new Intl.DateTimeFormat(uiLang, opts);
+
+function t(key, subs) {
+  return browser.i18n.getMessage(key, subs) || key;
+}
 
 // ---------------------------------------------------------------------------
 // Formatting helpers
@@ -59,7 +65,7 @@ function fmtDate(value, withTime = false) {
     ...(dateOnly ? { timeZone: "UTC" } : {}),
     ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
   };
-  return date.toLocaleDateString("es-ES", options);
+  return dateFmt(options).format(date);
 }
 
 function fmtCdx(timestamp) {
@@ -80,7 +86,8 @@ function safeHttpUrl(value) {
 function sourceLink(href, title) {
   const url = safeHttpUrl(href);
   if (!url) return "";
-  return `<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(title || "Abrir la fuente")}" aria-label="${esc(title || "Abrir la fuente")}">↗</a>`;
+  const label = title || t("openSourceDefault");
+  return `<a class="src-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(label)}" aria-label="${esc(label)}">↗</a>`;
 }
 
 function sourceRow({ name, value, pillKind, pillText, detail, pending = false, href = null, hrefTitle = "" }) {
@@ -93,7 +100,7 @@ function sourceRow({ name, value, pillKind, pillText, detail, pending = false, h
     <div class="source-head">
       <span class="source-id">
         <span class="source-name">${esc(name)}</span>
-        ${sourceLink(href, hrefTitle || `Abrir ${name} en la fuente`)}
+        ${sourceLink(href, hrefTitle || t("openSource", [name]))}
       </span>
       ${valueHtml}
       ${pillHtml}
@@ -102,7 +109,7 @@ function sourceRow({ name, value, pillKind, pillText, detail, pending = false, h
   </div>`;
 }
 
-function pendingRow(name, text = "Consultando…") {
+function pendingRow(name, text = t("consulting")) {
   return sourceRow({ name, value: text, pending: true });
 }
 
@@ -149,7 +156,7 @@ function sparkline(history) {
   const area = `M ${first[0].toFixed(1)} ${baseline.toFixed(1)} L ${points
     .map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`)
     .join(" L ")} L ${last[0].toFixed(1)} ${baseline.toFixed(1)} Z`;
-  const label = `Tendencia del ranking del ${fmtDate(firstDate)} al ${fmtDate(lastDate)}. Mejor posición #${fmtNum(min)}, peor #${fmtNum(max)}. Cuanto más alto está la línea, mejor posición.`;
+  const label = t("sparkLabel", [fmtDate(firstDate), fmtDate(lastDate), fmtNum(min), fmtNum(max)]);
 
   return `<div class="spark-wrap">
     <svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">
@@ -168,16 +175,16 @@ function sparkline(history) {
       <text class="spark-axis" x="${padX}" y="${h - 4}" text-anchor="start">${esc(fmtDate(firstDate))}</text>
       <text class="spark-axis" x="${w - padX}" y="${h - 4}" text-anchor="end">${esc(fmtDate(lastDate))}</text>
     </svg>
-    <div class="spark-range">mejor #${fmtNum(min)} · peor #${fmtNum(max)}</div>
+    <div class="spark-range">${esc(t("sparkRange", [fmtNum(min), fmtNum(max)]))}</div>
   </div>`;
 }
 
 function deltaChip(d) {
-  if (!d.days || d.history.length < 2) return '<span class="chip neutral">sin histórico</span>';
-  if (d.delta === 0) return '<span class="chip neutral">sin cambios</span>';
-  const period = `${d.days} ${d.days === 1 ? "día" : "días"}`;
-  if (d.delta > 0) return `<span class="chip up">▲ ${fmtNum(d.delta)} en ${period}</span>`;
-  return `<span class="chip down">▼ ${fmtNum(Math.abs(d.delta))} en ${period}</span>`;
+  if (!d.days || d.history.length < 2) return `<span class="chip neutral">${esc(t("noHistory"))}</span>`;
+  if (d.delta === 0) return `<span class="chip neutral">${esc(t("noChange"))}</span>`;
+  const period = t(d.days === 1 ? "day" : "days", [fmtNum(d.days)]);
+  if (d.delta > 0) return `<span class="chip up">${esc(t("deltaUp", [fmtNum(d.delta), period]))}</span>`;
+  return `<span class="chip down">${esc(t("deltaDown", [fmtNum(Math.abs(d.delta)), period]))}</span>`;
 }
 
 function heroCard(report) {
@@ -186,34 +193,34 @@ function heroCard(report) {
   let main;
 
   if (report.offlineOnly) {
-    main = `<div class="label">Ranking del sitio ${pill("snapshot", "sin red")}</div>
-      <div class="rank-big ${ranks.tranco ? "" : "rank-none"}">${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : "Sin ranking"}</div>
-      <p class="hint">Modo sin red activo: solo se muestran los datos del snapshot offline.</p>`;
+    main = `<div class="label">${esc(t("siteRanking"))} ${pill("snapshot", t("offline"))}</div>
+      <div class="rank-big ${ranks.tranco ? "" : "rank-none"}">${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : esc(t("noRanking"))}</div>
+      <p class="hint">${esc(t("offlineHint"))}</p>`;
   } else if (!tranco && pendingSet.has("tranco")) {
     // Instant render: show the offline snapshot while the live rank is in flight.
     main = `<div class="hero-main">
       <div>
-        <div class="label">Ranking del sitio ${pill("snapshot", "snapshot")}</div>
-        <div class="rank-big ${ranks.tranco ? "" : "rank-none"}">${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : "Consultando…"}</div>
-        <div class="hero-meta">Consultando el ranking en vivo…</div>
+        <div class="label">${esc(t("siteRanking"))} ${pill("snapshot", t("snapshot"))}</div>
+        <div class="rank-big ${ranks.tranco ? "" : "rank-none"}">${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : esc(t("consulting"))}</div>
+        <div class="hero-meta">${esc(t("consultingLive"))}</div>
       </div>
     </div>`;
   } else if (tranco && tranco.ok && tranco.data.rank) {
     const d = tranco.data;
     main = `<div class="hero-main">
       <div>
-        <div class="label">Ranking del sitio ${pill("live", "en vivo")}</div>
+        <div class="label">${esc(t("siteRanking"))} ${pill("live", t("live"))}</div>
         <div class="rank-big">#${fmtNum(d.rank)}</div>
         <div class="hero-meta">${esc(fmtDate(d.date))} ${deltaChip(d)}</div>
       </div>
       ${sparkline(d.history)}
     </div>`;
   } else if (tranco.ok) {
-    main = `<div class="label">Ranking del sitio ${pill("live", "en vivo")}</div>
-      <div class="rank-big rank-none">Sin ranking</div>
-      <p class="hint">${esc(tranco.data.note || "Fuera del top 1.000.000 de Tranco")}</p>`;
+    main = `<div class="label">${esc(t("siteRanking"))} ${pill("live", t("live"))}</div>
+      <div class="rank-big rank-none">${esc(t("noRanking"))}</div>
+      <p class="hint">${esc(tranco.data.note || t("outsideTranco"))}</p>`;
   } else {
-    main = `<div class="label">Ranking del sitio ${pill("err", "error")}</div>
+    main = `<div class="label">${esc(t("siteRanking"))} ${pill("err", t("error"))}</div>
       <p class="hint">${esc(tranco.error)}</p>`;
   }
 
@@ -228,20 +235,20 @@ function heroCard(report) {
       ${mini("Cisco Umbrella", ranks.umbrella)}
       ${mini("Majestic Million", ranks.majestic)}
     </div>
-    <p class="hint">Snapshot offline del top ${fmtNum(report.offline.meta.limit)} (${esc(fmtDate(report.offline.meta.generated))}). Tranco, Umbrella y Majestic usan metodologías distintas: sus posiciones no son comparables entre sí.</p>
+    <p class="hint">${esc(t("heroHint", [fmtNum(report.offline.meta.limit), fmtDate(report.offline.meta.generated)]))}</p>
   </section>`;
 }
 
 function offlineRow(name, rank, href, hrefTitle) {
   if (rank) {
-    return sourceRow({ name, value: `#${fmtNum(rank)}`, pillKind: "snapshot", pillText: "snapshot", href, hrefTitle });
+    return sourceRow({ name, value: `#${fmtNum(rank)}`, pillKind: "snapshot", pillText: t("snapshot"), href, hrefTitle });
   }
   return sourceRow({
     name,
     value: "—",
     pillKind: "off",
-    pillText: "snapshot",
-    detail: "Fuera del top incluido en el snapshot offline.",
+    pillText: t("snapshot"),
+    detail: esc(t("outsideSnapshot")),
     href,
     hrefTitle,
   });
@@ -256,33 +263,33 @@ function rankingsCard(report) {
   const rows = [];
 
   if (report.offlineOnly) {
-    rows.push(offlineRow("Tranco (snapshot)", ranks.tranco, SOURCE_HOME.tranco, "Abrir Tranco"));
+    rows.push(offlineRow(t("trancoSnapshot"), ranks.tranco, SOURCE_HOME.tranco, t("openTranco")));
   } else if (!s.tranco && pendingSet.has("tranco")) {
-    rows.push(pendingRow("Tranco (en vivo)"));
+    rows.push(pendingRow(t("trancoLive")));
   } else if (s.tranco && s.tranco.ok && s.tranco.data.rank) {
-    rows.push(sourceRow({ name: "Tranco (en vivo)", value: `#${fmtNum(s.tranco.data.rank)}`, pillKind: "live", pillText: "API", href: trancoHref, hrefTitle: "Ver los datos en la API de Tranco (JSON)" }));
+    rows.push(sourceRow({ name: t("trancoLive"), value: `#${fmtNum(s.tranco.data.rank)}`, pillKind: "live", pillText: t("api"), href: trancoHref, hrefTitle: t("trancoApiTitle") }));
   } else if (s.tranco && s.tranco.ok) {
-    rows.push(sourceRow({ name: "Tranco (en vivo)", value: "Fuera del top 1M", pillKind: "off", pillText: "API", href: trancoHref, hrefTitle: "Consultar en Tranco" }));
+    rows.push(sourceRow({ name: t("trancoLive"), value: t("outsideTop1M"), pillKind: "off", pillText: t("api"), href: trancoHref, hrefTitle: t("trancoQuery") }));
   } else {
-    rows.push(sourceRow({ name: "Tranco (en vivo)", value: "Error", pillKind: "err", pillText: "API", detail: esc(s.tranco ? s.tranco.error : ""), href: SOURCE_HOME.tranco, hrefTitle: "Abrir Tranco" }));
+    rows.push(sourceRow({ name: t("trancoLive"), value: t("error"), pillKind: "err", pillText: t("api"), detail: esc(s.tranco ? s.tranco.error : ""), href: SOURCE_HOME.tranco, hrefTitle: t("openTranco") }));
   }
 
-  rows.push(offlineRow("Cisco Umbrella", ranks.umbrella, SOURCE_HOME.umbrella, "Abrir la página oficial de Cisco Umbrella Popularity List"));
-  rows.push(offlineRow("Majestic Million", ranks.majestic, SOURCE_HOME.majestic, "Abrir la página oficial de Majestic Million"));
+  rows.push(offlineRow("Cisco Umbrella", ranks.umbrella, SOURCE_HOME.umbrella, t("umbrellaTitle")));
+  rows.push(offlineRow("Majestic Million", ranks.majestic, SOURCE_HOME.majestic, t("majesticTitle")));
 
   // Cloudflare Radar (only when a token is configured)
   if (!report.offlineOnly && cfg.radar) {
     const radar = s.radar;
     const radarHref = `https://radar.cloudflare.com/domains/domain/${encDomain}`;
     if (!radar || pendingSet.has("radar")) {
-      rows.push(pendingRow("Cloudflare Radar"));
+      rows.push(pendingRow(t("cloudflareRadar")));
     } else if (radar.ok && !radar.data.ranked && !radar.data.missingKey) {
       rows.push(sourceRow({
-        name: "Cloudflare Radar",
-        value: "Sin datos",
+        name: t("cloudflareRadar"),
+        value: t("noData"),
         pillKind: "off",
-        pillText: "token",
-        detail: "El dominio no aparece en el ranking de Radar.",
+        pillText: t("token"),
+        detail: esc(t("radarNotRanked")),
         href: radarHref,
       }));
     } else if (radar.ok && radar.data.ranked) {
@@ -290,28 +297,29 @@ function rankingsCard(report) {
       const bucketNumber = Number(d.bucket);
       let value = "—";
       if (typeof d.rank === "number") value = `#${fmtNum(d.rank)}`;
-      else if (d.bucket) value = Number.isFinite(bucketNumber) ? `Top ${fmtNum(bucketNumber)}` : String(d.bucket);
+      else if (d.bucket) value = Number.isFinite(bucketNumber) ? t("topBucket", [fmtNum(bucketNumber)]) : String(d.bucket);
       const detail = [];
-      if (d.categories && d.categories.length) detail.push(`Categorías: ${esc(d.categories.join(", "))}`);
+      if (d.categories && d.categories.length) detail.push(esc(t("categories", [d.categories.join(", ")])));
       if (d.topLocations && d.topLocations.length) {
         detail.push(
-          "Mejores países: " +
+          esc(t("topCountries", [
             d.topLocations
               .slice(0, 4)
-              .map((loc) => `${esc(loc.name || loc.code)}${loc.rank ? ` (#${fmtNum(loc.rank)})` : ""}`)
-              .join(", ")
+              .map((loc) => `${loc.name || loc.code}${loc.rank ? ` (#${fmtNum(loc.rank)})` : ""}`)
+              .join(", "),
+          ]))
         );
       }
       rows.push(sourceRow({
-        name: "Cloudflare Radar",
+        name: t("cloudflareRadar"),
         value,
         pillKind: "live",
-        pillText: "token",
+        pillText: t("token"),
         detail: detail.join("<br>"),
         href: radarHref,
       }));
     } else if (!radar.ok) {
-      rows.push(sourceRow({ name: "Cloudflare Radar", value: "Error", pillKind: "err", pillText: "token", detail: esc(radar.error), href: radarHref }));
+      rows.push(sourceRow({ name: t("cloudflareRadar"), value: t("error"), pillKind: "err", pillText: t("token"), detail: esc(radar.error), href: radarHref }));
     }
   }
 
@@ -319,31 +327,31 @@ function rankingsCard(report) {
   if (!report.offlineOnly && cfg.openPageRank) {
     const opr = s.openPageRank;
     if (!opr || pendingSet.has("openPageRank")) {
-      rows.push(pendingRow("Open PageRank"));
+      rows.push(pendingRow(t("openPageRank")));
     } else if (opr.ok && !opr.data.found && !opr.data.missingKey) {
-      rows.push(sourceRow({ name: "Open PageRank", value: "Sin puntuación", pillKind: "off", pillText: "clave", href: SOURCE_HOME.openPageRank }));
+      rows.push(sourceRow({ name: t("openPageRank"), value: t("noScore"), pillKind: "off", pillText: t("key"), href: SOURCE_HOME.openPageRank }));
     } else if (opr.ok && opr.data.found) {
       const d = opr.data;
       const parts = [];
-      if (d.rank) parts.push(`Posición #${fmtNum(d.rank)}`);
-      if (d.referringDomains) parts.push(`${fmtNum(d.referringDomains)} dominios enlazantes`);
-      if (d.asOf) parts.push(`datos de ${fmtDate(d.asOf)}`);
+      if (d.rank) parts.push(t("position", [fmtNum(d.rank)]));
+      if (d.referringDomains) parts.push(t("referringDomains", [fmtNum(d.referringDomains)]));
+      if (d.asOf) parts.push(t("asOf", [fmtDate(d.asOf)]));
       rows.push(sourceRow({
-        name: "Open PageRank",
+        name: t("openPageRank"),
         value: `${Number(d.score).toFixed(2)}/10`,
         pillKind: "live",
-        pillText: "clave",
+        pillText: t("key"),
         detail: esc(parts.join(" · ")),
         href: SOURCE_HOME.openPageRank,
-        hrefTitle: "Abrir Open PageRank para consultar el dominio",
+        hrefTitle: t("openPageRankTitle"),
       }));
     } else if (!opr.ok) {
-      rows.push(sourceRow({ name: "Open PageRank", value: "Error", pillKind: "err", pillText: "clave", detail: esc(opr.error), href: SOURCE_HOME.openPageRank }));
+      rows.push(sourceRow({ name: t("openPageRank"), value: t("error"), pillKind: "err", pillText: t("key"), detail: esc(opr.error), href: SOURCE_HOME.openPageRank }));
     }
   }
 
   return `<section class="card">
-    <h3 class="section-title">Rankings y autoridad</h3>
+    <h3 class="section-title">${esc(t("rankingsAuthority"))}</h3>
     ${rows.join("")}
   </section>`;
 }
@@ -356,34 +364,34 @@ function serverCard(report) {
   // Live HTTP probe
   const probe = report.probe;
   if (!probe || pendingSet.has("probe")) {
-    rows.push(pendingRow("Estado del servidor"));
+    rows.push(pendingRow(t("serverStatus")));
   } else if (probe.ok && probe.data.reachable) {
     const good = probe.data.status >= 200 && probe.data.status < 400;
     rows.push(sourceRow({
-      name: "Estado del servidor",
+      name: t("serverStatus"),
       value: `HTTP ${probe.data.status} · ${fmtNum(probe.data.ms)} ms`,
       pillKind: good ? "live" : "err",
-      pillText: good ? "en vivo" : "revisar",
+      pillText: good ? t("live") : t("review"),
       detail: probe.data.url ? esc(probe.data.url) : "",
       href: probe.data.url || `https://${report.host}/`,
-      hrefTitle: "Abrir la URL respondida en una pestaña nueva",
+      hrefTitle: t("openRespondedUrl"),
     }));
   } else {
     rows.push(sourceRow({
-      name: "Estado del servidor",
-      value: "Sin respuesta",
+      name: t("serverStatus"),
+      value: t("noResponse"),
       pillKind: "err",
-      pillText: "en vivo",
+      pillText: t("live"),
       detail: esc(probe.ok ? probe.data.error : probe.error),
       href: `https://${report.host}/`,
-      hrefTitle: "Abrir el sitio en una pestaña nueva",
+      hrefTitle: t("openSite"),
     }));
   }
 
   // DNS + IP geolocation
   const geo = s.serverGeo;
   if (!geo || pendingSet.has("serverGeo")) {
-    rows.push(pendingRow("IP y proveedor"));
+    rows.push(pendingRow(t("ipProvider")));
   } else if (geo.ok && geo.data.ip) {
     const g = geo.data;
     const lines = [];
@@ -392,71 +400,71 @@ function serverCard(report) {
     const place = [g.city, g.region, g.country].filter(Boolean).join(", ");
     if (place) lines.push(esc(place));
     rows.push(sourceRow({
-      name: "IP y proveedor",
+      name: t("ipProvider"),
       value: g.ip,
       pillKind: "live",
-      pillText: "DNS",
+      pillText: t("dns"),
       detail: lines.join("<br>"),
       href: `https://ipinfo.io/${encodeURIComponent(g.ip)}`,
-      hrefTitle: "Ver detalles de esta IP en ipinfo.io",
+      hrefTitle: t("viewIp"),
     }));
   } else if (geo.ok) {
-    rows.push(sourceRow({ name: "IP y proveedor", value: "Sin registro A", pillKind: "off", pillText: "DNS", detail: esc(geo.data.note || "") }));
+    rows.push(sourceRow({ name: t("ipProvider"), value: t("noARecord"), pillKind: "off", pillText: t("dns"), detail: esc(geo.data.note || "") }));
   } else {
-    rows.push(sourceRow({ name: "IP y proveedor", value: "Error", pillKind: "err", pillText: "DNS", detail: esc(geo.error) }));
+    rows.push(sourceRow({ name: t("ipProvider"), value: t("error"), pillKind: "err", pillText: t("dns"), detail: esc(geo.error) }));
   }
 
   // RDAP (link to ICANN Lookup, which renders RDAP data as HTML)
   const rdap = s.rdap;
   const rdapHref = `https://lookup.icann.org/en/lookup?name=${encDomain}`;
   if (!rdap || pendingSet.has("rdap")) {
-    rows.push(pendingRow("Registro RDAP"));
+    rows.push(pendingRow(t("rdapRecord")));
   } else if (rdap.ok && rdap.data.supported === false) {
     rows.push(sourceRow({
-      name: "Registro RDAP",
-      value: "No disponible",
+      name: t("rdapRecord"),
+      value: t("notAvailable"),
       pillKind: "off",
-      pillText: "RDAP",
+      pillText: t("rdap"),
       detail: esc(rdap.data.note || ""),
       href: rdapHref,
     }));
   } else if (rdap.ok) {
     const d = rdap.data;
     const kv = [];
-    if (d.registrar) kv.push(["Registrador", esc(d.registrar)]);
-    if (d.created) kv.push(["Creado", esc(fmtDate(d.created))]);
-    if (d.expires) kv.push(["Expira", esc(fmtDate(d.expires))]);
-    if (d.statuses && d.statuses.length) kv.push(["Estado", esc(d.statuses.slice(0, 3).join(", "))]);
-    if (d.nameservers && d.nameservers.length) kv.push(["Nameservers", esc(d.nameservers.slice(0, 4).join(", "))]);
-    const detail = kv.length ? `<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : "";
-    rows.push(sourceRow({ name: "Registro RDAP", pillKind: "live", pillText: "RDAP", detail, href: rdapHref, hrefTitle: "Ver el registro del dominio en ICANN Lookup (datos RDAP)" }));
+    if (d.registrar) kv.push([t("registrar"), esc(d.registrar)]);
+    if (d.created) kv.push([t("created"), esc(fmtDate(d.created))]);
+    if (d.expires) kv.push([t("expires"), esc(fmtDate(d.expires))]);
+    if (d.statuses && d.statuses.length) kv.push([t("status"), esc(d.statuses.slice(0, 3).join(", "))]);
+    if (d.nameservers && d.nameservers.length) kv.push([t("nameservers"), esc(d.nameservers.slice(0, 4).join(", "))]);
+    const detail = kv.length ? `<dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>` : "";
+    rows.push(sourceRow({ name: t("rdapRecord"), pillKind: "live", pillText: t("rdap"), detail, href: rdapHref, hrefTitle: t("viewRdap") }));
   } else {
-    rows.push(sourceRow({ name: "Registro RDAP", value: "Error", pillKind: "err", pillText: "RDAP", detail: esc(rdap.error), href: rdapHref }));
+    rows.push(sourceRow({ name: t("rdapRecord"), value: t("error"), pillKind: "err", pillText: t("rdap"), detail: esc(rdap.error), href: rdapHref }));
   }
 
   // Wayback Machine
   const wb = s.wayback;
   const wbHref = `https://web.archive.org/web/*/${encDomain}`;
   if (!wb || pendingSet.has("wayback")) {
-    rows.push(pendingRow("Wayback Machine"));
+    rows.push(pendingRow(t("waybackMachine")));
   } else if (wb.ok && wb.data.found) {
     rows.push(sourceRow({
-      name: "Wayback Machine",
+      name: t("waybackMachine"),
       value: wb.data.first ? wb.data.first.slice(0, 4) : "—",
       pillKind: "live",
-      pillText: "CDX",
-      detail: `Primera captura: ${esc(fmtCdx(wb.data.first))} · Última: ${esc(fmtCdx(wb.data.last))}`,
+      pillText: t("cdx"),
+      detail: esc(t("firstCapture", [fmtCdx(wb.data.first), fmtCdx(wb.data.last)])),
       href: wbHref,
-      hrefTitle: "Ver el calendario de capturas en Wayback Machine",
+      hrefTitle: t("viewWayback"),
     }));
   } else if (wb.ok) {
-    rows.push(sourceRow({ name: "Wayback Machine", value: "Sin capturas", pillKind: "off", pillText: "CDX", href: wbHref }));
+    rows.push(sourceRow({ name: t("waybackMachine"), value: t("noCaptures"), pillKind: "off", pillText: t("cdx"), href: wbHref }));
   } else {
-    rows.push(sourceRow({ name: "Wayback Machine", value: "Error", pillKind: "err", pillText: "CDX", detail: esc(wb.error), href: wbHref }));
+    rows.push(sourceRow({ name: t("waybackMachine"), value: t("error"), pillKind: "err", pillText: t("cdx"), detail: esc(wb.error), href: wbHref }));
   }
 
   return `<section class="card">
-    <h3 class="section-title">Servidor y dominio</h3>
+    <h3 class="section-title">${esc(t("serverDomain"))}</h3>
     ${rows.join("")}
   </section>`;
 }
@@ -489,34 +497,34 @@ function cruxCard(report) {
   let body;
 
   if (!crux || pendingSet.has("crux")) {
-    titlePill = pill("off", "consultando");
-    body = '<p class="muted" style="margin:0">Consultando métricas de CrUX…</p>';
+    titlePill = pill("off", t("consultingLower"));
+    body = `<p class="muted" style="margin:0">${esc(t("consultingCrux"))}</p>`;
   } else if (!crux.ok) {
-    titlePill = pill("err", "error");
+    titlePill = pill("err", t("error"));
     body = `<p class="muted" style="margin:0">${esc(crux.error)}</p>`;
   } else if (!crux.data.found) {
-    titlePill = pill("off", "sin datos");
-    body = '<p class="muted" style="margin:0">CrUX no tiene datos de este origen. Solo incluye sitios con suficiente tráfico medido en Chrome.</p>';
+    titlePill = pill("off", t("noDataLower"));
+    body = `<p class="muted" style="margin:0">${esc(t("cruxNoData"))}</p>`;
   } else {
     const d = crux.data;
-    titlePill = pill("live", "API");
+    titlePill = pill("live", t("api"));
     const period = d.period && d.period.firstDate && d.period.lastDate
-      ? ` · ${esc(fmtDate(d.period.firstDate))} a ${esc(fmtDate(d.period.lastDate))}`
+      ? ` · ${esc(fmtDate(d.period.firstDate))} ${esc(t("to"))} ${esc(fmtDate(d.period.lastDate))}`
       : "";
     body = `<div class="metrics">
         ${metric("LCP", d.lcp === null ? null : `${(d.lcp / 1000).toFixed(2)} s`, lcpClass(d.lcp))}
         ${metric("INP", d.inp === null ? null : `${Math.round(d.inp)} ms`, inpClass(d.inp))}
         ${metric("CLS", d.cls === null ? null : Number(d.cls).toFixed(3), clsClass(d.cls))}
       </div>
-      <p class="hint">Percentil 75 de usuarios reales de Chrome${period}.</p>`;
+      <p class="hint">${esc(t("percentile75", [period]))}</p>`;
   }
 
   const psiLink = sourceLink(
     `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`https://${report.host}/`)}`,
-    "Abrir este origen en PageSpeed Insights (datos CrUX y más)"
+    t("psiTitle")
   );
   return `<section class="card">
-    <h3 class="section-title">Rendimiento real (CrUX) ${titlePill}<span class="title-link">${psiLink}</span></h3>
+    <h3 class="section-title">${esc(t("cruxTitle"))} ${titlePill}<span class="title-link">${psiLink}</span></h3>
     ${body}
   </section>`;
 }
@@ -524,8 +532,8 @@ function cruxCard(report) {
 function trafficCard(report) {
   const domain = encodeURIComponent(report.domain);
   return `<section class="card">
-    <h3 class="section-title">Tráfico y audiencia ${pill("off", "solo de pago")}</h3>
-    <p class="muted" style="margin:0">Porcentaje de rebote, visitas, países de origen, fuentes de tráfico, palabras clave y sitios similares no tienen una base pública gratuita equivalente. Similarweb, Semrush, Ahrefs y DataForSEO los venden por API.</p>
+    <h3 class="section-title">${esc(t("trafficAudience"))} ${pill("off", t("paidOnly"))}</h3>
+    <p class="muted" style="margin:0">${esc(t("trafficNote"))}</p>
     <div class="traffic-links">
       <a href="https://www.similarweb.com/website/${domain}/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a>
       <a href="https://www.semrush.com/website/${domain}/overview/" target="_blank" rel="noopener noreferrer">Semrush ↗</a>
@@ -587,12 +595,12 @@ function renderReport(report, options = {}) {
   els.content.scrollTop = options.preserveScroll ? previousScroll : 0;
 
   els.footer.hidden = false;
-  els.updatedAt.textContent = `Actualizado ${fmtDate(report.generatedAt, true)}${report.fromCache ? " · caché" : ""}`;
-  els.sourceCount.textContent = `${countWorkingSources(report)} fuentes con datos`;
+  els.updatedAt.textContent = t("updated", [fmtDate(report.generatedAt, true)]) + (report.fromCache ? ` · ${t("cache")}` : "");
+  els.sourceCount.textContent = t("sourcesWithData", [countWorkingSources(report)]);
 
   const optionalCount = [!cfg.radar, !cfg.openPageRank, !cfg.crux].filter(Boolean).length;
   if (!report.offlineOnly && optionalCount) {
-    els.optionalHint.textContent = `+ ${optionalCount} ${optionalCount === 1 ? "fuente opcional" : "fuentes opcionales"} · Configurar`;
+    els.optionalHint.textContent = `+ ${optionalCount} ${t(optionalCount === 1 ? "optionalSource" : "optionalSources")} · ${t("configure")}`;
     els.optionalBar.hidden = false;
   } else {
     els.optionalBar.hidden = true;
@@ -606,7 +614,7 @@ function renderReport(report, options = {}) {
 function reportAsText(report) {
   const s = report.sources || {};
   const ranks = report.offline.ranks;
-  const lines = [`CyberIndex — ${report.host}`, `Dominio registrable: ${report.domain}`];
+  const lines = [`CyberIndex — ${report.host}`, `${t("registrableDomain")} ${report.domain}`];
   if (report.offlineOnly) {
     lines.push(`Tranco (snapshot): ${ranks.tranco ? `#${fmtNum(ranks.tranco)}` : "—"}`);
   } else if (s.tranco && s.tranco.ok && s.tranco.data.rank) {
@@ -631,17 +639,17 @@ function reportAsText(report) {
   const probe = report.probe;
   if (probe && probe.ok) {
     lines.push(probe.data.reachable
-      ? `Estado del servidor: HTTP ${probe.data.status} · ${fmtNum(probe.data.ms)} ms`
-      : "Estado del servidor: Sin respuesta");
+      ? t("serverStatusText", [probe.data.status, fmtNum(probe.data.ms)])
+      : t("serverStatusNoResponseText"));
   }
   if (s.serverGeo && s.serverGeo.ok && s.serverGeo.data.ip) {
-    lines.push(`IP: ${s.serverGeo.data.ip}${s.serverGeo.data.isp ? ` · ${s.serverGeo.data.isp}` : ""}`);
+    lines.push(t("ipText", [s.serverGeo.data.ip]) + (s.serverGeo.data.isp ? ` · ${s.serverGeo.data.isp}` : ""));
   }
   if (s.rdap && s.rdap.ok && s.rdap.data.supported !== false && s.rdap.data.registrar) {
-    lines.push(`Registrador: ${s.rdap.data.registrar}`);
+    lines.push(`${t("registrar")}: ${s.rdap.data.registrar}`);
   }
   if (s.wayback && s.wayback.ok && s.wayback.data.found) {
-    lines.push(`Wayback Machine: ${fmtCdx(s.wayback.data.first)} a ${fmtCdx(s.wayback.data.last)}`);
+    lines.push(t("waybackRange", [fmtCdx(s.wayback.data.first), fmtCdx(s.wayback.data.last)]));
   }
   return lines.join("\n");
 }
@@ -667,13 +675,14 @@ async function copyReport() {
     }
     ta.remove();
   }
-  const label = copied ? "Copiado" : "No se pudo copiar";
+  const label = copied ? t("copied") : t("copyFailed");
   els.copy.title = label;
   els.copy.setAttribute("aria-label", label);
   els.copy.classList.toggle("copied", copied);
   setTimeout(() => {
-    els.copy.title = "Copiar informe";
-    els.copy.setAttribute("aria-label", "Copiar informe");
+    const idle = t("copyReport");
+    els.copy.title = idle;
+    els.copy.setAttribute("aria-label", idle);
     els.copy.classList.remove("copied");
   }, 1600);
 }
@@ -713,7 +722,7 @@ async function load(force) {
   els.refresh.classList.add("spin");
 
   if (!force) {
-    setContent('<div class="loading"><span class="spinner"></span><span>Preparando datos…</span></div>');
+    setContent(`<div class="loading"><span class="spinner"></span><span>${esc(t("preparing"))}</span></div>`);
   }
 
   try {
@@ -726,12 +735,12 @@ async function load(force) {
       requestId,
     });
     if (requestId !== currentRequestId) return;
-    if (!response || !response.ok) throw new Error((response && response.error) || "Sin respuesta del background");
+    if (!response || !response.ok) throw new Error((response && response.error) || t("noBackgroundResponse"));
     pendingSet = new Set();
     renderReport(response.report);
   } catch (err) {
     setContent(`<div class="card error-card">
-      <p class="error-title">No se pudo obtener el informe</p>
+      <p class="error-title">${esc(t("reportFailed"))}</p>
       <p class="muted">${esc(err && err.message ? err.message : String(err))}</p>
     </div>`);
   } finally {
@@ -767,12 +776,12 @@ async function init() {
   }
 
   if (!url || (url.protocol !== "http:" && url.protocol !== "https:")) {
-    els.domain.textContent = "Página no compatible";
+    els.domain.textContent = t("unsupportedPage");
     els.host.textContent = "";
     els.host.hidden = true;
     setContent(`<div class="card empty-card">
-      <p class="empty-title">CyberIndex solo analiza páginas web</p>
-      <p class="muted">Abre una dirección <code>http://</code> o <code>https://</code> y vuelve a pulsar el icono.</p>
+      <p class="empty-title">${esc(t("onlyWebPages"))}</p>
+      <p class="muted">${t("openHttp")}</p>
     </div>`);
     return;
   }
@@ -803,7 +812,7 @@ els.content.addEventListener("click", (event) => {
 
 init().catch((err) => {
   setContent(`<div class="card error-card">
-    <p class="error-title">Error al iniciar</p>
+    <p class="error-title">${esc(t("initFailed"))}</p>
     <p class="muted">${esc(err && err.message ? err.message : String(err))}</p>
   </div>`);
 });

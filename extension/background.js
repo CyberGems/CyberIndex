@@ -20,6 +20,10 @@ const DEFAULT_SETTINGS = {
   offlineOnly: false,
 };
 
+function t(key, subs) {
+  return browser.i18n.getMessage(key, subs) || key;
+}
+
 // ---------------------------------------------------------------------------
 // Small helpers
 // ---------------------------------------------------------------------------
@@ -30,8 +34,8 @@ async function getSettings() {
 }
 
 function friendlyError(err) {
-  if (!err) return "Error desconocido";
-  if (err.name === "AbortError") return "Tiempo de espera agotado";
+  if (!err) return t("unknownError");
+  if (err.name === "AbortError") return t("timeout");
   return err.message || String(err);
 }
 
@@ -218,17 +222,17 @@ function lookupRank(map, host) {
 
 async function sourceTranco(domain) {
   const res = await request(`https://tranco-list.eu/api/ranks/domain/${encodeURIComponent(domain)}`);
-  if (!res.ok) throw new Error(`Tranco respondió HTTP ${res.status}`);
+  if (!res.ok) throw new Error(t("trancoHttp", [res.status]));
   const ranks = Array.isArray(res.json && res.json.ranks) ? res.json.ranks : [];
   if (!ranks.length) {
-    return { rank: null, history: [], note: "Fuera del top 1.000.000 de Tranco" };
+    return { rank: null, history: [], note: t("outsideTranco") };
   }
   const history = ranks
     .filter((item) => item && item.date && Number.isFinite(Number(item.rank)))
     .map((item) => ({ date: item.date, rank: Number(item.rank) }))
     .sort((a, b) => a.date.localeCompare(b.date));
   if (!history.length) {
-    return { rank: null, history: [], note: "Fuera del top 1.000.000 de Tranco" };
+    return { rank: null, history: [], note: t("outsideTranco") };
   }
   const latest = history[history.length - 1];
   const oldest = history[0];
@@ -341,7 +345,7 @@ function loadRdapBootstrap() {
   if (!rdapBootstrapPromise) {
     rdapBootstrapPromise = request("https://data.iana.org/rdap/dns.json", {}, 10000)
       .then((res) => {
-        if (!res.ok || !res.json) throw new Error(`Bootstrap RDAP respondió HTTP ${res.status}`);
+        if (!res.ok || !res.json) throw new Error(t("rdapBootstrapHttp", [res.status]));
         const map = new Map();
         for (const service of res.json.services || []) {
           const tlds = service[0] || [];
@@ -366,14 +370,14 @@ async function sourceRdap(domain) {
   const tld = domain.split(".").pop().toLowerCase();
   const bootstrap = await loadRdapBootstrap();
   const base = bootstrap.get(tld);
-  if (!base) return { supported: false, note: `El TLD .${tld} no publica RDAP` };
+  if (!base) return { supported: false, note: t("noRdapTld", [tld]) };
 
   const res = await request(
     `${base}/domain/${encodeURIComponent(domain)}`,
     { headers: { Accept: "application/rdap+json" } },
     12000
   );
-  if (!res.ok || !res.json) throw new Error(`RDAP respondió HTTP ${res.status}`);
+  if (!res.ok || !res.json) throw new Error(t("rdapHttp", [res.status]));
   const json = res.json;
 
   const events = {};
@@ -436,7 +440,7 @@ async function sourceServerGeo(host, domain) {
           {},
           6000
         );
-        if (!dns.ok || !dns.json) return { error: `DNS respondió HTTP ${dns.status}` };
+        if (!dns.ok || !dns.json) return { error: t("dnsHttp", [dns.status]) };
         const answers = (dns.json.Answer || []).filter(
           (answer) => answer.type === 1 && /^\d{1,3}(\.\d{1,3}){3}$/.test(String(answer.data))
         );
@@ -458,7 +462,7 @@ async function sourceServerGeo(host, domain) {
   }
   if (!ip) {
     if (dnsError) throw new Error(dnsError);
-    return { ip: null, note: "Sin registro A" };
+    return { ip: null, note: t("noARecord") };
   }
 
   let geo = null;
@@ -516,8 +520,8 @@ async function probeSite(host) {
   return {
     reachable: false,
     error: lastError && lastError.name === "AbortError"
-      ? "Tiempo de espera agotado"
-      : (lastError && lastError.message) || "Sin respuesta",
+      ? t("timeout")
+      : (lastError && lastError.message) || t("noResponseShort"),
   };
 }
 
@@ -695,13 +699,13 @@ async function updateBadgeForTab(tabId, url) {
   const settings = await getSettings();
   const domain = await registrableDomain(host);
   let rank = null;
-  let state = "snapshot";
+  let state = t("snapshot");
 
   if (!settings.offlineOnly) {
     const live = await getCached(`cache:liverank:${domain}`, LIVE_RANK_TTL_MS);
     if (typeof live === "number") {
       rank = live;
-      state = "en vivo";
+      state = t("live");
     }
   }
   if (rank === null) {
@@ -714,8 +718,8 @@ async function updateBadgeForTab(tabId, url) {
   await browser.action.setTitle({
     tabId,
     title: rank
-      ? `CyberIndex — ${domain} · #${rank} (${state})`
-      : `CyberIndex — ${domain} · fuera del top ${limitK ? `${limitK}k` : "offline"} (snapshot)`,
+      ? t("badgeTitleRank", [domain, rank, state])
+      : t("badgeTitleNone", [domain, limitK ? `${limitK}k` : t("offline")]),
   });
 }
 
