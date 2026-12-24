@@ -112,6 +112,7 @@ docs/
   popup-full.png, popup-no-keys.png, popup-offline.png, popup-loading.png
   popup-scrollable.png
   amo-reviewer-notes.md  Notas de revisor para el envío a addons.mozilla.org
+  amo/screenshot-1.png   Captura real del popup en Firefox para la ficha de AMO
 ```
 
 ### Cómo funciona
