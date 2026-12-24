@@ -113,6 +113,7 @@ docs/
   popup-scrollable.png
   amo-reviewer-notes.md  Notas de revisor para el envío a addons.mozilla.org
   amo/screenshot-1.png   Captura real del popup en Firefox para la ficha de AMO
+  amo/listing.md, amo/listing.es.md  Texto de la ficha de AMO en inglés y español
 ```
 
 ### Cómo funciona

@@ -113,6 +113,7 @@ docs/
   popup-scrollable.png
   amo-reviewer-notes.md  Reviewer notes for the addons.mozilla.org submission
   amo/screenshot-1.png   Real Firefox capture of the popup for the AMO listing
+  amo/listing.md, amo/listing.es.md  AMO listing copy in English and Spanish
 ```
 
 ### How it works
