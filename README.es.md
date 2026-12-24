@@ -80,7 +80,7 @@ Los seis catálogos se generan desde un único registro en `scripts/build_locale
 
 ```
 extension/
-  manifest.json          MV3, Firefox 140+, default_locale en, gecko id cyberrank@cybergems.org, atajo Alt+Shift+R
+  manifest.json          MV3, Firefox 140+, default_locale en, gecko id hello@cybergems.org, atajo Alt+Shift+R
   _locales/              Seis catálogos de mensajes (en, es, de, fr, it, pt_BR)
   background.js          Event page: PSL, snapshot offline, fuentes, caché, badge, mensajes
   data/

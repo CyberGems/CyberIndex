@@ -7,7 +7,7 @@
   "description": "__MSG_extDescription__",
   "browser_specific_settings": {
     "gecko": {
-      "id": "cyberrank@cybergems.org",
+      "id": "hello@cybergems.org",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
