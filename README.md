@@ -48,7 +48,7 @@ Requires Firefox 140 or later on desktop. Not tested on Android.
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
-3. Select `extension/manifest.json` (or the archive `dist/cyberrank-0.1.4.zip`).
+3. Select `extension/manifest.json` (or the archive `dist/cyberrank-1.0.0.zip`).
 4. If Firefox asks for site access permissions, accept them: they are needed to query the APIs and probe the server.
 
 You can also run it in development with:
@@ -70,6 +70,10 @@ The `Alt+Shift+R` shortcut opens the popup (change it in `about:addons` → gear
 
 Keys cannot be bundled inside the extension: anyone could extract them from the package. That is why they are optional and entered by the user.
 
+## Privacy
+
+CyberRank sends the visited site's registrable domain (and the resolved server IP to ipwho.is) only to the public sources listed above, and only when you open the popup or refresh it. It does not store browsing history, read page content, or use analytics, telemetry or accounts. Optional keys stay in `browser.storage.local` and go only to the matching API. Offline mode disables every outbound request. The full policy is in [PRIVACY.md](PRIVACY.md) ([Español](PRIVACY.es.md)).
+
 ## Localization
 
 All user-facing strings live in `extension/_locales/<lang>/messages.json` and are loaded through `browser.i18n`, with `__MSG_*__` in `manifest.json` and `data-i18n` attributes in the HTML pages (Firefox does not substitute `__MSG_*__` in the Settings page, so `applyLocale()` applies them in JS). Firefox picks the locale matching the browser language; `default_locale` is `en`, used when the browser language is not among the six shipped catalogs (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Numbers and dates follow `browser.i18n.getUILanguage()`.
@@ -90,7 +94,7 @@ extension/
     psl.json             ICANN and PRIVATE Public Suffix List rules (173 KB)
   popup/                 Popup UI (HTML, CSS, JS)
   options/               Settings page
-  icons/                 PNG icons 16, 32, 48 and 96
+  icons/                 PNG icons 16, 32, 48, 96 and 128
 scripts/
   build_locales.py       Generates the six _locales catalogs from one registry
   check-i18n.mjs         Guard for catalog parity and externalized strings
@@ -103,10 +107,11 @@ scripts/
   build_preview.mjs      Generates a static headless preview of the popup
   capture_previews.mjs   Captures and crops the README screenshots at natural height
 dist/
-  cyberrank-0.1.4.zip   Package ready to load in Firefox
+  cyberrank-1.0.0.zip   Package ready to load in Firefox
 docs/
   popup-full.png, popup-no-keys.png, popup-offline.png, popup-loading.png
   popup-scrollable.png
+  amo-reviewer-notes.md  Reviewer notes for the addons.mozilla.org submission
 ```
 
 ### How it works
@@ -146,7 +151,7 @@ node scripts/render_smoke.mjs
 
 # Lint and package
 npx web-ext lint --source-dir extension
-npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-0.1.4.zip --overwrite-dest
+npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-1.0.0.zip --overwrite-dest
 
 # Static popup preview without opening Firefox -> scripts/.cache/preview.html
 node scripts/build_preview.mjs

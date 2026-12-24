@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the CyberRank PNG icons (16, 32, 48, 96) from the brand mark.
+"""Generate the CyberRank PNG icons (16, 32, 48, 96, 128) from the brand mark.
 
 The source logo lives at assets/cyberrank.png (1024x1024, CyberGems visual
 identity). Each icon size is produced with a high-quality LANCZOS resize so
@@ -18,7 +18,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets" / "cyberrank.png"
 OUT = ROOT / "extension" / "icons"
-SIZES = (16, 32, 48, 96)
+SIZES = (16, 32, 48, 96, 128)
 
 
 def main() -> None:
