@@ -683,7 +683,7 @@ async function updateBadgeForTab(tabId, url) {
     rank = lookupRank(tranco.map, host);
   }
 
-  const limitK = trancoLimitK();
+  const limitK = await trancoLimitK();
   await browser.action.setBadgeText({ tabId, text: compactRank(rank) });
   await browser.action.setTitle({
     tabId,
@@ -693,8 +693,9 @@ async function updateBadgeForTab(tabId, url) {
   });
 }
 
-function trancoLimitK() {
-  const tranco = offlineFiles.get("tranco");
+async function trancoLimitK() {
+  // offlineFiles stores promises, so await the entry to reach its metadata.
+  const tranco = await loadOfflineFile("tranco");
   return tranco && tranco.meta && tranco.meta.limit ? Math.round(tranco.meta.limit / 1000) : null;
 }
 

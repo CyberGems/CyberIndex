@@ -162,7 +162,7 @@ Verification status during development:
 
 - `web-ext lint`: 0 errors, 0 warnings, 0 notices.
 - `check-i18n.mjs`: all 142 keys x 6 languages aligned, placeholders match, no missing `__MSG__` or `data-i18n` key, no Spanish prose left in extension source.
-- `smoke_test.mjs` against `www.github.com`: 35/35 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 2/2 with invalid keys.
+- `smoke_test.mjs` against `www.github.com`: 36/36 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live, snapshot and no-rank badge, offline mode even with a cached online report and 0 network calls) plus 2/2 with invalid keys.
 - `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
 - Sources with keys (Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
