@@ -61,7 +61,7 @@ Al ser un complemento sin firmar, la carga temporal desaparece al cerrar Firefox
 
 ## Claves opcionales
 
-Se introducen en **Ajustes** (engranaje del popup o botón de fuentes opcionales del pie) y se guardan solo en `browser.storage.local`. Se envían únicamente al endpoint oficial de cada servicio. Cambiar cualquier ajuste vacía la caché automáticamente.
+Se introducen en **Ajustes** (engranaje del popup o botón de fuentes opcionales del pie; se abre en su propia pestaña) y se guardan solo en `browser.storage.local`. Se envían únicamente al endpoint oficial de cada servicio. Cambiar cualquier ajuste vacía la caché automáticamente.
 
 El atajo `Alt+Shift+R` abre el popup (se cambia en `about:addons` → icono de engranaje → «Administrar atajos de extensiones»). El botón de copiar del encabezado vuelca un resumen en texto plano al portapapeles. Ajustes incluye además las atribuciones y licencias de todas las fuentes y el interruptor de **modo sin red**.
 
@@ -72,7 +72,7 @@ Las claves no pueden viajar dentro de la extensión: cualquiera podría extraerl
 
 ## Localización
 
-Todas las cadenas visibles viven en `extension/_locales/<lang>/messages.json` y se cargan con `browser.i18n`, usando `__MSG_*__` en `manifest.json` y las páginas HTML. Firefox elige el idioma que coincide con el del navegador; `default_locale` es `en`, que se usa cuando el idioma del navegador no está entre los seis catálogos incluidos (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Los números y las fechas siguen `browser.i18n.getUILanguage()`.
+Todas las cadenas visibles viven en `extension/_locales/<lang>/messages.json` y se cargan con `browser.i18n`, usando `__MSG_*__` en `manifest.json` y atributos `data-i18n` en las páginas HTML (Firefox no sustituye `__MSG_*__` en la página de Ajustes, así que `applyLocale()` los aplica en JS). Firefox elige el idioma que coincide con el del navegador; `default_locale` es `en`, que se usa cuando el idioma del navegador no está entre los seis catálogos incluidos (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Los números y las fechas siguen `browser.i18n.getUILanguage()`.
 
 Los seis catálogos se generan desde un único registro en `scripts/build_locales.py`, que garantiza claves y placeholders idénticos. Ejecuta `node scripts/check-i18n.mjs` como guard antes de commitear.
 
@@ -101,6 +101,7 @@ scripts/
   smoke_test.mjs         Prueba el background en Node contra las APIs reales
   render_smoke.mjs       Prueba el render del popup en Node con DOM simulado (sin red)
   build_preview.mjs      Genera una vista previa estática del popup con datos mock
+  capture_previews.mjs   Captura y recorta las imágenes del README a su altura natural
 dist/
   cyberindex-0.1.4.zip     Paquete listo para cargar en Firefox
 docs/
@@ -152,13 +153,16 @@ node scripts/build_preview.mjs --missing
 node scripts/build_preview.mjs --offline
 node scripts/build_preview.mjs --loading
 node scripts/build_preview.mjs --scrollable   # layout real, con scroll interno
+
+# Regenerar las capturas del README recortadas a la altura natural de cada popup
+node scripts/capture_previews.mjs
 ```
 
 Estado verificado durante la construcción:
 
 - `web-ext lint`: 0 errores, 0 avisos, 0 notas.
 - `check-i18n.mjs`: las 142 claves x 6 idiomas alineadas, placeholders coincidentes, ninguna clave `__MSG__` o `data-i18n` ausente y ninguna cadena en español en el código de la extensión.
-- `smoke_test.mjs` contra `www.github.com`: 36/36 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTP, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo y snapshot, modo sin red incluso con informe online previo en caché y con 0 peticiones de red) y 3/3 con claves inválidas.
+- `smoke_test.mjs` contra `www.github.com`: 35/35 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTP, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo y snapshot, modo sin red incluso con informe online previo en caché y con 0 peticiones de red) y 2/2 con claves inválidas.
 - `render_smoke.mjs`: todas las ramas del popup (con claves, sin claves, progresivo, modo sin red, todas las fuentes fallando y dominio raíz) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, y sin fugas del dominio en los enlaces del modo sin red.
 - Las fuentes con clave (Open PageRank, CrUX) no se han probado con claves válidas porque no había ninguna disponible. Su parsing sigue la documentación oficial y el caso de clave inválida sí está probado.
 - El popup se ha revisado con capturas de Chrome headless sobre datos mock; no se ha pulsado dentro de Firefox.

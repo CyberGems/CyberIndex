@@ -61,7 +61,7 @@ Because it is an unsigned add-on, the temporary load disappears when Firefox clo
 
 ## Optional API keys
 
-Enter them in **Settings** (the gear in the popup or the optional-sources button in the footer) and they are stored only in `browser.storage.local`. They are sent only to each service's official endpoint. Changing any setting clears the cache automatically.
+Enter them in **Settings** (the gear in the popup or the optional-sources button in the footer; it opens in its own tab) and they are stored only in `browser.storage.local`. They are sent only to each service's official endpoint. Changing any setting clears the cache automatically.
 
 The `Alt+Shift+R` shortcut opens the popup (change it in `about:addons` → gear icon → «Manage Extension Shortcuts»). The copy button in the header writes a plain-text summary to the clipboard. Settings also includes the source attributions and licenses and the **offline mode** switch.
 
@@ -72,7 +72,7 @@ Keys cannot be bundled inside the extension: anyone could extract them from the 
 
 ## Localization
 
-All user-facing strings live in `extension/_locales/<lang>/messages.json` and are loaded through `browser.i18n`, with `__MSG_*__` in `manifest.json` and the HTML pages. Firefox picks the locale matching the browser language; `default_locale` is `en`, used when the browser language is not among the six shipped catalogs (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Numbers and dates follow `browser.i18n.getUILanguage()`.
+All user-facing strings live in `extension/_locales/<lang>/messages.json` and are loaded through `browser.i18n`, with `__MSG_*__` in `manifest.json` and `data-i18n` attributes in the HTML pages (Firefox does not substitute `__MSG_*__` in the Settings page, so `applyLocale()` applies them in JS). Firefox picks the locale matching the browser language; `default_locale` is `en`, used when the browser language is not among the six shipped catalogs (`en`, `es`, `de`, `fr`, `it`, `pt_BR`). Numbers and dates follow `browser.i18n.getUILanguage()`.
 
 The six catalogs are generated from a single registry in `scripts/build_locales.py`, which enforces identical keys and placeholders. Run `node scripts/check-i18n.mjs` as a guard before committing.
 
@@ -101,6 +101,7 @@ scripts/
   smoke_test.mjs         Tests the background script in Node against the live APIs
   render_smoke.mjs       Tests popup rendering in Node with a DOM stub (no network)
   build_preview.mjs      Generates a static headless preview of the popup
+  capture_previews.mjs   Captures and crops the README screenshots at natural height
 dist/
   cyberindex-0.1.4.zip   Package ready to load in Firefox
 docs/
@@ -152,13 +153,16 @@ node scripts/build_preview.mjs --missing
 node scripts/build_preview.mjs --offline
 node scripts/build_preview.mjs --loading
 node scripts/build_preview.mjs --scrollable   # real layout, inner scrollbar
+
+# Regenerate the README captures cropped to each popup's natural height
+node scripts/capture_previews.mjs
 ```
 
 Verification status during development:
 
 - `web-ext lint`: 0 errors, 0 warnings, 0 notices.
 - `check-i18n.mjs`: all 142 keys x 6 languages aligned, placeholders match, no missing `__MSG__` or `data-i18n` key, no Spanish prose left in extension source.
-- `smoke_test.mjs` against `www.github.com`: 36/36 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 3/3 with invalid keys.
+- `smoke_test.mjs` against `www.github.com`: 35/35 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live and snapshot badge, offline mode even with a cached online report and 0 network calls) plus 2/2 with invalid keys.
 - `render_smoke.mjs`: all popup branches (with keys, without keys, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
 - Sources with keys (Open PageRank, CrUX) have not been tested with valid keys because none were available. Their parsing follows the official documentation and the invalid-key case is tested.
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
