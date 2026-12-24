@@ -10,8 +10,7 @@ There is no content script, no remote code, no analytics, no telemetry and no ba
 
 ## Permissions
 
-- `<all_urls>` (host permission): needed to fetch the public APIs from the background script (MV3 requires host permissions for cross-origin requests) and to run the HTTP GET probe against the visited host (`https://<host>/` and `http://<host>/`). No page content is read and no script is injected.
-- `tabs`: reads the active tab URL and tab URL updates so the popup knows the domain and the badge can show its rank.
+- `<all_urls>` (host permission): needed to fetch the public APIs from the background script (MV3 requires host permissions for cross-origin requests), to run the HTTP GET probe against the visited host (`https://<host>/` and `http://<host>/`), and to read the active tab URL for the popup and the badge (host permissions grant tab URL access without the `tabs` permission). No page content is read and no script is injected.
 - `storage`: stores the optional API keys, the offline mode setting and the short-lived report and probe cache locally.
 - `clipboardWrite`: the header button copies the plain-text report to the clipboard.
 - `browsingActivity` (data collection permission): the visited site's registrable domain is sent to the public APIs listed below when the user opens the popup or presses Refresh. Nothing is sent automatically in the background.
