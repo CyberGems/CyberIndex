@@ -29,7 +29,7 @@ The toolbar badge shows the compact rank of the active tab using the cached live
 
 Privacy: the visited domain is sent only to these public sources when you open the popup or refresh it. No API keys, accounts or telemetry are involved. See the privacy policy for the full list of endpoints and data.
 
-Source code and license: GPL-3.0, repository at https://github.com/CyberGems/CyberIndex.
+Source code and license: GPL-3.0, repository at https://github.com/CyberGems/CyberRank.
 
 ## Category
 
@@ -46,10 +46,10 @@ GNU General Public License v3.0 (GPL-3.0)
 
 ## Links
 
-- Homepage: https://github.com/CyberGems/CyberIndex
+- Homepage: https://github.com/CyberGems/CyberRank
 - Support email: hello@cybergems.org
-- Support site: https://github.com/CyberGems/CyberIndex/issues
-- Privacy policy: https://github.com/CyberGems/CyberIndex/blob/main/PRIVACY.md
+- Support site: https://github.com/CyberGems/CyberRank/issues
+- Privacy policy: https://github.com/CyberGems/CyberRank/blob/main/PRIVACY.md
 - Reviewer notes: `docs/amo-reviewer-notes.md` in the repository
 
 ## Release notes 1.0.0
