@@ -6,7 +6,7 @@
     "message": "CyberRank"
   },
   "extDescription": {
-    "message": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e status do servidor."
+    "message": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e status do servidor."
   },
   "commandOpen": {
     "message": "Abrir CyberRank"
@@ -137,7 +137,7 @@
     "message": "Consultando o ranking ao vivo…"
   },
   "outsideTranco": {
-    "message": "Fora do top 1.000.000 do Tranco"
+    "message": "Fora do top 1.000.000"
   },
   "heroHint": {
     "message": "Snapshot offline do top $LIMIT$ ($GENERATED$). Tranco, Umbrella e Majestic usam metodologias diferentes: suas posições não são comparáveis entre si.",
@@ -180,44 +180,8 @@
   "majesticTitle": {
     "message": "Abrir a página oficial do Majestic Million"
   },
-  "key": {
-    "message": "chave"
-  },
   "api": {
     "message": "API"
-  },
-  "noScore": {
-    "message": "Sem pontuação"
-  },
-  "position": {
-    "message": "Posição #$N$",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "referringDomains": {
-    "message": "$N$ domínios de referência",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "asOf": {
-    "message": "dados de $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
-  },
-  "openPageRank": {
-    "message": "Open PageRank"
-  },
-  "openPageRankTitle": {
-    "message": "Abrir o Open PageRank para consultar o domínio"
   },
   "serverStatus": {
     "message": "Status do servidor"
@@ -299,44 +263,6 @@
   "serverDomain": {
     "message": "Servidor e domínio"
   },
-  "consultingLower": {
-    "message": "consultando"
-  },
-  "consultingCrux": {
-    "message": "Consultando métricas do CrUX…"
-  },
-  "noDataLower": {
-    "message": "sem dados"
-  },
-  "cruxNoData": {
-    "message": "O CrUX não tem dados para esta origem. Inclui apenas sites com tráfego suficiente medido no Chrome."
-  },
-  "percentile75": {
-    "message": "75º percentil de usuários reais do Chrome$PERIOD$.",
-    "placeholders": {
-      "period": {
-        "content": "$1"
-      }
-    }
-  },
-  "to": {
-    "message": "a"
-  },
-  "cruxTitle": {
-    "message": "Chrome UX Report · chave de API"
-  },
-  "psiTitle": {
-    "message": "Abrir esta origem no PageSpeed Insights (dados CrUX e mais)"
-  },
-  "paidOnly": {
-    "message": "somente pago"
-  },
-  "trafficAudience": {
-    "message": "Tráfego e audiência"
-  },
-  "trafficNote": {
-    "message": "Taxa de rejeição, visitas, países, fontes de tráfego, palavras-chave e sites semelhantes não têm um conjunto público gratuito equivalente. Similarweb, Semrush, Ahrefs e DataForSEO os vendem via API."
-  },
   "updated": {
     "message": "Atualizado $DATE$",
     "placeholders": {
@@ -355,15 +281,6 @@
         "content": "$1"
       }
     }
-  },
-  "optionalSource": {
-    "message": "fonte opcional"
-  },
-  "optionalSources": {
-    "message": "fontes opcionais"
-  },
-  "configure": {
-    "message": "Configurar"
   },
   "registrableDomain": {
     "message": "Domínio registrável:"
@@ -432,34 +349,10 @@
     "message": "CyberRank · Configurações"
   },
   "optionsSub": {
-    "message": "Chaves opcionais para fontes que exigem cadastro gratuito."
+    "message": "Modo offline, cache e atribuições das fontes."
   },
   "optionsNote": {
-    "message": "Sem chaves, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP já funcionam. As chaves são salvas apenas em <code>browser.storage.local</code> e enviadas somente ao endpoint oficial de cada serviço."
-  },
-  "oprTitle": {
-    "message": "Open PageRank · chave de API"
-  },
-  "oprHelp": {
-    "message": "Pontuação 0-10, posição global e domínios de referência. Plano gratuito com 30.000 domínios por mês."
-  },
-  "oprCreate": {
-    "message": "Criar chave gratuita ↗"
-  },
-  "oprPlaceholder": {
-    "message": "Chave do Open PageRank"
-  },
-  "cruxHelp": {
-    "message": "Core Web Vitals reais (LCP, INP, CLS) para a origem. Ative a API Chrome UX Report no Google Cloud e crie uma chave de API."
-  },
-  "cruxDocs": {
-    "message": "Documentação ↗"
-  },
-  "cruxPlaceholder": {
-    "message": "Chave da API do CrUX"
-  },
-  "showKeys": {
-    "message": "Mostrar chaves"
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP funcionam sem cadastro nem chave de API. Nenhuma configuração é enviada."
   },
   "offlineTitle": {
     "message": "Modo offline (apenas snapshot offline)"
@@ -481,12 +374,6 @@
   },
   "creditMajestic": {
     "message": "<strong>Majestic Million</strong>: CC BY 3.0, cortesia de Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>)."
-  },
-  "creditOpr": {
-    "message": "<strong>Open PageRank</strong>: dados do grafo Common Crawl via Keywords Everywhere."
-  },
-  "creditCrux": {
-    "message": "<strong>Chrome UX Report</strong>: CC BY 4.0, dados agregados de usuários do Chrome."
   },
   "creditPublic": {
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>DNS do Google</strong> e <strong>ipwho.is</strong>: serviços públicos sem chave."

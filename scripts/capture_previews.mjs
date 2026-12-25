@@ -21,7 +21,6 @@ const URL = pathToFileURL(path.join(CACHE, "preview.html")).href;
 
 const MODES = [
   { name: "full", arg: "" },
-  { name: "no-keys", arg: "--missing" },
   { name: "offline", arg: "--offline" },
   { name: "loading", arg: "--loading" },
   { name: "scrollable", arg: "--scrollable", fixedHeight: 540 },

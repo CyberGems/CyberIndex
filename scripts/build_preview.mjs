@@ -17,13 +17,12 @@ const EXT = path.join(ROOT, "extension");
 const OUT = path.join(ROOT, "scripts", ".cache", "preview.html");
 
 const history = [];
-for (let i = 29; i >= 0; i--) {
-  const date = new Date(Date.UTC(2026, 11, 19 - i));
-  const drift = Math.round(Math.sin(i / 3) * 4 + (29 - i) * 0.12);
-  history.push({ date: date.toISOString().slice(0, 10), rank: 33 - drift });
+for (let i = 38; i >= 0; i--) {
+  const date = new Date(Date.UTC(2026, 11, 24 - i));
+  const drift = Math.round(Math.sin(i / 4) * 2 + (38 - i) * 0.08);
+  history.push({ date: date.toISOString().slice(0, 10), rank: 34 - drift });
 }
 
-const missingKeys = process.argv.includes("--missing");
 const apexHost = process.argv.includes("--apex");
 const offlineOnly = process.argv.includes("--offline");
 const progressive = process.argv.includes("--loading");
@@ -32,28 +31,13 @@ const scrollable = process.argv.includes("--scrollable");
 const mock = {
   host: "www.github.com",
   domain: "github.com",
-  generatedAt: "2026-12-20T00:20:00Z",
+  generatedAt: "2026-12-24T23:51:55Z",
   offline: {
-    meta: { generated: "2026-12-20T00:12:38Z", limit: 100000 },
-    ranks: { tranco: 30, umbrella: 1770, majestic: 10 },
+    meta: { generated: "2026-12-24T12:26:10Z", limit: 1000000 },
+    ranks: { tranco: 31, umbrella: 1716, majestic: 10 },
   },
   sources: {
-    tranco: { ok: true, data: { rank: 30, date: "2026-12-19", delta: 3, days: 29, history } },
-    openPageRank: {
-      ok: true,
-      data: { found: true, score: 9.12, rank: 41, referringDomains: 412345, asOf: "2026-12-01" },
-    },
-    crux: {
-      ok: true,
-      data: {
-        found: true,
-        lcp: 2100,
-        inp: 180,
-        cls: 0.04,
-        fcp: 1300,
-        period: { firstDate: "2026-11-01", lastDate: "2026-11-30" },
-      },
-    },
+    tranco: { ok: true, data: { rank: 31, date: "2026-12-24", delta: 3, days: 38, history } },
     rdap: {
       ok: true,
       data: {
@@ -81,20 +65,13 @@ const mock = {
     },
   },
   probe: { ok: true, data: { reachable: true, status: 200, statusText: "OK", ms: 225, url: "https://github.com/" } },
-  configured: { openPageRank: true, crux: true, offlineOnly: false },
+  configured: { offlineOnly: false },
   offlineOnly: false,
   fromCache: false,
 };
 
-if (missingKeys) {
-  // Default experience without API keys: unconfigured sources are hidden.
-  mock.configured = { openPageRank: false, crux: false, offlineOnly: false };
-  mock.sources.openPageRank = { ok: true, data: { missingKey: true } };
-  mock.sources.crux = { ok: true, data: { missingKey: true } };
-}
-
 if (offlineOnly) {
-  mock.configured = { openPageRank: false, crux: false, offlineOnly: true };
+  mock.configured = { offlineOnly: true };
   mock.offlineOnly = true;
   mock.sources = {};
   mock.probe = null;
@@ -168,4 +145,4 @@ html = html.replace(
 
 await fs.mkdir(path.dirname(OUT), { recursive: true });
 await fs.writeFile(OUT, html, "utf8");
-console.log(`Preview written to ${OUT}${offlineOnly ? " (offline-only state)" : missingKeys ? " (no-keys state)" : ""}`);
+console.log(`Preview written to ${OUT}${offlineOnly ? " (offline-only state)" : ""}`);

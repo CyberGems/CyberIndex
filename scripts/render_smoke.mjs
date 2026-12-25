@@ -3,8 +3,8 @@
  * Render smoke test for the popup.
  *
  * Evaluates the real extension/popup/popup.js in a Node VM with a minimal DOM
- * stub and exercises every rendering branch (with keys, without keys,
- * progressive partials, offline-only, all-sources-failing, apex host).
+ * stub and exercises every rendering branch (full, progressive partials,
+ * offline-only, all-sources-failing, apex host).
  * Catches ReferenceErrors and broken markup that node --check cannot see.
  *
  * Usage:
@@ -53,8 +53,6 @@ const fullReport = {
   offline: { meta: { generated: "2026-12-20T00:00:00Z", limit: 100000 }, ranks: { tranco: 30, umbrella: 1770, majestic: 10 } },
   sources: {
     tranco: { ok: true, data: { rank: 31, date: "2026-12-19", delta: 3, days: 37, history } },
-    openPageRank: { ok: true, data: { found: true, score: 9.12, rank: 41, referringDomains: 412345, asOf: "2026-12-01" } },
-    crux: { ok: true, data: { found: true, lcp: 2100, inp: 180, cls: 0.04, fcp: 1300, period: { firstDate: "2026-11-01", lastDate: "2026-11-30" } } },
     rdap: {
       ok: true,
       data: { supported: true, registrar: "MarkMonitor Inc.", created: "2007-10-09T18:20:50Z", expires: "2027-10-09T18:20:50Z", statuses: ["client delete prohibited"], nameservers: ["DNS1.P08.NSONE.NET"] },
@@ -63,7 +61,7 @@ const fullReport = {
     serverGeo: { ok: true, data: { ip: "140.82.114.3", country: "United States", city: "San Francisco", region: "California", isp: "GitHub, Inc.", asn: 36459 } },
   },
   probe: { ok: true, data: { reachable: true, status: 200, statusText: "OK", ms: 444, url: "https://github.com/" } },
-  configured: { openPageRank: true, crux: true, offlineOnly: false },
+  configured: { offlineOnly: false },
   offlineOnly: false,
   fromCache: false,
 };
@@ -150,19 +148,9 @@ function inspect(label, html) {
 }
 
 const scenarios = {
-  "full keys": () => {
+  "full": () => {
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(fullReport)});`, ctx);
     return vm.runInContext("globalThis.__html", ctx);
-  },
-  "no keys": () => {
-    const r = JSON.parse(JSON.stringify(fullReport));
-    r.configured = { openPageRank: false, crux: false, offlineOnly: false };
-    delete r.sources.openPageRank;
-    delete r.sources.crux;
-    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
-    const html = vm.runInContext("globalThis.__html", ctx);
-    check("no keys: hides unconfigured sources", !html.includes("Open PageRank") && !html.includes("paid only"));
-    return html;
   },
   "progressive partial": () => {
     vm.runInContext(
@@ -184,7 +172,7 @@ const scenarios = {
   "offline only": () => {
     const r = JSON.parse(JSON.stringify(fullReport));
     r.offlineOnly = true;
-    r.configured = { openPageRank: false, crux: false, offlineOnly: true };
+    r.configured = { offlineOnly: true };
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
     const html = vm.runInContext("globalThis.__html", ctx);
     const domainLinks = [...html.matchAll(/<a\b[^>]*href="([^"]*)"/g)].filter((m) => /github\.com/.test(m[1]));

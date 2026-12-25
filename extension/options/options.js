@@ -20,13 +20,7 @@ function applyLocale() {
   }
 }
 
-const fields = {
-  openPageRankKey: document.getElementById("openPageRankKey"),
-  cruxKey: document.getElementById("cruxKey"),
-};
-
 const statusEl = document.getElementById("status");
-const showKeys = document.getElementById("showKeys");
 const offlineOnly = document.getElementById("offlineOnly");
 
 function setStatus(message, isError = false) {
@@ -36,21 +30,12 @@ function setStatus(message, isError = false) {
 
 async function load() {
   const stored = await browser.storage.local.get("settings");
-  const settings = stored.settings || {};
-  for (const [key, input] of Object.entries(fields)) {
-    input.value = settings[key] || "";
-  }
-  offlineOnly.checked = Boolean(settings.offlineOnly);
+  offlineOnly.checked = Boolean((stored.settings || {}).offlineOnly);
 }
 
 async function save() {
-  const settings = { offlineOnly: offlineOnly.checked };
-  for (const [key, input] of Object.entries(fields)) {
-    settings[key] = input.value.trim();
-  }
   try {
-    await browser.storage.local.set({ settings });
-    // Any cached report may have been built with older keys.
+    await browser.storage.local.set({ settings: { offlineOnly: offlineOnly.checked } });
     const response = await browser.runtime.sendMessage({ type: "clearCache" });
     const removed = response && response.ok ? response.removed : 0;
     setStatus(t("savedAndCleared", [removed]));
@@ -71,11 +56,6 @@ async function clearCache() {
 
 document.getElementById("save").addEventListener("click", save);
 document.getElementById("clearCache").addEventListener("click", clearCache);
-
-showKeys.addEventListener("change", () => {
-  const type = showKeys.checked ? "text" : "password";
-  for (const input of Object.values(fields)) input.type = type;
-});
 
 applyLocale();
 load().catch((err) => setStatus(t("loadFailed", [err.message || err]), true));

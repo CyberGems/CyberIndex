@@ -9,8 +9,6 @@ const els = {
   copy: document.getElementById("copy"),
   refresh: document.getElementById("refresh"),
   openOptions: document.getElementById("openOptions"),
-  optionalBar: document.getElementById("optionalBar"),
-  optionalHint: document.getElementById("optionalHint"),
   footer: document.getElementById("footer"),
   updatedAt: document.getElementById("updatedAt"),
   sourceCount: document.getElementById("sourceCount"),
@@ -140,7 +138,6 @@ const SOURCE_HOME = {
   tranco: "https://tranco-list.eu/",
   umbrella: "https://umbrella-static.s3-us-west-1.amazonaws.com/index.html",
   majestic: "https://majestic.com/reports/majestic-million",
-  openPageRank: "https://openpagerank.keywordseverywhere.com/",
 };
 
 function offlineHref(home, onlineUrl, offlineOnly) {
@@ -279,7 +276,6 @@ function offlineRow(name, rank, href, hrefTitle) {
 
 function rankingsCard(report) {
   const s = report.sources || {};
-  const cfg = report.configured || {};
   const ranks = report.offline.ranks;
   const encDomain = encodeURIComponent(report.domain);
   const trancoHref = offlineHref(SOURCE_HOME.tranco, `https://tranco-list.eu/api/ranks/domain/${encDomain}`, report.offlineOnly);
@@ -299,33 +295,6 @@ function rankingsCard(report) {
 
   rows.push(offlineRow("Cisco Umbrella", ranks.umbrella, SOURCE_HOME.umbrella, t("umbrellaTitle")));
   rows.push(offlineRow("Majestic Million", ranks.majestic, SOURCE_HOME.majestic, t("majesticTitle")));
-
-  // Open PageRank (only when a key is configured)
-  if (!report.offlineOnly && cfg.openPageRank) {
-    const opr = s.openPageRank;
-    if (!opr || pendingSet.has("openPageRank")) {
-      rows.push(pendingRow(t("openPageRank")));
-    } else if (opr.ok && !opr.data.found && !opr.data.missingKey) {
-      rows.push(sourceRow({ name: t("openPageRank"), value: t("noScore"), pillKind: "off", pillText: t("key"), href: SOURCE_HOME.openPageRank }));
-    } else if (opr.ok && opr.data.found) {
-      const d = opr.data;
-      const parts = [];
-      if (d.rank) parts.push(t("position", [fmtNum(d.rank)]));
-      if (d.referringDomains) parts.push(t("referringDomains", [fmtNum(d.referringDomains)]));
-      if (d.asOf) parts.push(t("asOf", [fmtDate(d.asOf)]));
-      rows.push(sourceRow({
-        name: t("openPageRank"),
-        value: `${Number(d.score).toFixed(2)}/10`,
-        pillKind: "live",
-        pillText: t("key"),
-        detail: esc(parts.join(" · ")),
-        href: SOURCE_HOME.openPageRank,
-        hrefTitle: t("openPageRankTitle"),
-      }));
-    } else if (!opr.ok) {
-      rows.push(sourceRow({ name: t("openPageRank"), value: t("error"), pillKind: "err", pillText: t("key"), detail: esc(opr.error), href: SOURCE_HOME.openPageRank }));
-    }
-  }
 
   return `<section class="card">
     <h3 class="section-title">${esc(t("rankingsAuthority"))}</h3>
@@ -446,79 +415,6 @@ function serverCard(report) {
   </section>`;
 }
 
-function lcpClass(value) {
-  if (value === null) return "";
-  return value <= 2500 ? "good" : value <= 4000 ? "warn" : "bad";
-}
-
-function inpClass(value) {
-  if (value === null) return "";
-  return value <= 200 ? "good" : value <= 500 ? "warn" : "bad";
-}
-
-function clsClass(value) {
-  if (value === null) return "";
-  return value <= 0.1 ? "good" : value <= 0.25 ? "warn" : "bad";
-}
-
-function metric(label, value, cls) {
-  return `<div class="metric ${cls}">
-    <div class="metric-label">${esc(label)}</div>
-    <div class="metric-value">${value === null || value === undefined ? "—" : esc(value)}</div>
-  </div>`;
-}
-
-function cruxCard(report) {
-  const crux = report.sources.crux;
-  let titlePill;
-  let body;
-
-  if (!crux || pendingSet.has("crux")) {
-    titlePill = pill("off", t("consultingLower"));
-    body = `<p class="muted" style="margin:0">${esc(t("consultingCrux"))}</p>`;
-  } else if (!crux.ok) {
-    titlePill = pill("err", t("error"));
-    body = `<p class="muted" style="margin:0">${esc(crux.error)}</p>`;
-  } else if (!crux.data.found) {
-    titlePill = pill("off", t("noDataLower"));
-    body = `<p class="muted" style="margin:0">${esc(t("cruxNoData"))}</p>`;
-  } else {
-    const d = crux.data;
-    titlePill = pill("live", t("api"));
-    const period = d.period && d.period.firstDate && d.period.lastDate
-      ? ` · ${esc(fmtDate(d.period.firstDate))} ${esc(t("to"))} ${esc(fmtDate(d.period.lastDate))}`
-      : "";
-    body = `<div class="metrics">
-        ${metric("LCP", d.lcp === null ? null : `${(d.lcp / 1000).toFixed(2)} s`, lcpClass(d.lcp))}
-        ${metric("INP", d.inp === null ? null : `${Math.round(d.inp)} ms`, inpClass(d.inp))}
-        ${metric("CLS", d.cls === null ? null : Number(d.cls).toFixed(3), clsClass(d.cls))}
-      </div>
-      <p class="hint">${esc(t("percentile75", [period]))}</p>`;
-  }
-
-  const psiLink = sourceLink(
-    `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(`https://${report.host}/`)}`,
-    t("psiTitle")
-  );
-  return `<section class="card">
-    <h3 class="section-title">${esc(t("cruxTitle"))} ${titlePill}<span class="title-link">${psiLink}</span></h3>
-    ${body}
-  </section>`;
-}
-
-function trafficCard(report) {
-  const domain = encodeURIComponent(report.domain);
-  return `<section class="card">
-    <h3 class="section-title">${esc(t("trafficAudience"))} ${pill("off", t("paidOnly"))}</h3>
-    <p class="muted" style="margin:0">${esc(t("trafficNote"))}</p>
-    <div class="traffic-links">
-      <a href="https://www.similarweb.com/website/${domain}/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a>
-      <a href="https://www.semrush.com/website/${domain}/overview/" target="_blank" rel="noopener noreferrer">Semrush ↗</a>
-      <a href="https://ahrefs.com/traffic-checker/?input=${domain}&mode=subdomains" target="_blank" rel="noopener noreferrer">Ahrefs ↗</a>
-    </div>
-  </section>`;
-}
-
 /** Count sources that actually returned usable data, not just HTTP 200. */
 function countWorkingSources(report) {
   const s = report.sources || {};
@@ -528,8 +424,6 @@ function countWorkingSources(report) {
     report.offlineOnly ? Boolean(ranks.tranco) : Boolean(settled("tranco") && s.tranco && s.tranco.ok && s.tranco.data.rank),
     Boolean(ranks.umbrella),
     Boolean(ranks.majestic),
-    Boolean(settled("openPageRank") && s.openPageRank && s.openPageRank.ok && s.openPageRank.data.found),
-    Boolean(settled("crux") && s.crux && s.crux.ok && s.crux.data.found),
     Boolean(
       settled("rdap") &&
       s.rdap && s.rdap.ok && s.rdap.data.supported !== false &&
@@ -559,13 +453,8 @@ function renderReport(report, options = {}) {
   els.host.textContent = showHost ? report.host : "";
   els.host.hidden = !showHost;
 
-  const cfg = report.configured || {};
   const parts = [heroCard(report), rankingsCard(report)];
-  if (!report.offlineOnly) {
-    parts.push(serverCard(report));
-    if (cfg.crux) parts.push(cruxCard(report));
-    if (cfg.openPageRank || cfg.crux) parts.push(trafficCard(report));
-  }
+  if (!report.offlineOnly) parts.push(serverCard(report));
   const previousScroll = els.content.scrollTop;
   setContent(parts.join(""));
   els.content.scrollTop = options.preserveScroll ? previousScroll : 0;
@@ -573,14 +462,6 @@ function renderReport(report, options = {}) {
   els.footer.hidden = false;
   els.updatedAt.textContent = t("updated", [fmtDate(report.generatedAt, true)]) + (report.fromCache ? ` · ${t("cache")}` : "");
   els.sourceCount.textContent = t("sourcesWithData", [countWorkingSources(report)]);
-
-  const optionalCount = [!cfg.openPageRank, !cfg.crux].filter(Boolean).length;
-  if (!report.offlineOnly && optionalCount) {
-    els.optionalHint.textContent = `+ ${optionalCount} ${t(optionalCount === 1 ? "optionalSource" : "optionalSources")} · ${t("configure")}`;
-    els.optionalBar.hidden = false;
-  } else {
-    els.optionalBar.hidden = true;
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -600,13 +481,6 @@ function reportAsText(report) {
   lines.push(`Majestic Million: ${ranks.majestic ? `#${fmtNum(ranks.majestic)}` : "—"}`);
   if (report.offlineOnly) return lines.join("\n");
 
-  if (s.openPageRank && s.openPageRank.ok && s.openPageRank.data.found) {
-    lines.push(`Open PageRank: ${Number(s.openPageRank.data.score).toFixed(2)}/10`);
-  }
-  if (s.crux && s.crux.ok && s.crux.data.found) {
-    const d = s.crux.data;
-    lines.push(`CrUX (p75): LCP ${d.lcp === null ? "—" : `${(d.lcp / 1000).toFixed(2)} s`}, INP ${d.inp === null ? "—" : `${Math.round(d.inp)} ms`}, CLS ${d.cls === null ? "—" : Number(d.cls).toFixed(3)}`);
-  }
   const probe = report.probe;
   if (probe && probe.ok) {
     lines.push(probe.data.reachable
@@ -774,12 +648,6 @@ function openOptions() {
   browser.runtime.openOptionsPage();
 }
 els.openOptions.addEventListener("click", openOptions);
-els.optionalHint.addEventListener("click", openOptions);
-
-els.content.addEventListener("click", (event) => {
-  const target = event.target instanceof Element ? event.target.closest('[data-action="options"]') : null;
-  if (target) openOptions();
-});
 
 init().catch((err) => {
   setContent(`<div class="card error-card">

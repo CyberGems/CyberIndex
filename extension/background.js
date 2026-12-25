@@ -14,8 +14,6 @@ const MAX_CACHE_ENTRIES = 80;
 const CACHE_INDEX_KEY = "cache:index"; // durable key->savedAt index; survives event page restarts
 
 const DEFAULT_SETTINGS = {
-  openPageRankKey: "",
-  cruxKey: "",
   offlineOnly: false,
 };
 
@@ -260,69 +258,6 @@ async function sourceTranco(domain) {
   };
 }
 
-async function sourceOpenPageRank(domain, key) {
-  if (!key) return { missingKey: true };
-  const res = await request("https://openpagerank.keywordseverywhere.com/v1/domains/bulk", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ domains: [domain], include_history: false }),
-  });
-  if (!res.ok) {
-    const message = (res.json && res.json.error && res.json.error.message) || `HTTP ${res.status}`;
-    throw new Error(message);
-  }
-  const item = res.json && res.json.results && res.json.results[0];
-  if (!item) return { found: false };
-  return {
-    found: true,
-    score: item.open_page_rank,
-    rank: item.rank,
-    referringDomains: item.referring_domains,
-    asOf: res.json.as_of || null,
-  };
-}
-
-async function sourceCrux(host, domain, key) {
-  if (!key) return { missingKey: true };
-  // CrUX is keyed by origin, so try the visited host first, then www and apex.
-  const origins = [...new Set([`https://${host}`, `https://www.${domain}`, `https://${domain}`])];
-  for (const origin of origins) {
-    const url = `https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=${encodeURIComponent(key)}`;
-    const res = await request(
-      url,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ origin }),
-      },
-      6000
-    );
-    if (!res.ok) {
-      if (res.status === 404) continue;
-      const message = (res.json && res.json.error && res.json.error.message) || `HTTP ${res.status}`;
-      throw new Error(message);
-    }
-    const metrics = (res.json && res.json.record && res.json.record.metrics) || {};
-    const p75 = (name) => {
-      const value = metrics[name] && metrics[name].percentiles && metrics[name].percentiles.p75;
-      return value === undefined || value === null ? null : Number(value);
-    };
-    return {
-      found: true,
-      origin,
-      lcp: p75("largest_contentful_paint"),
-      inp: p75("interaction_to_next_paint"),
-      cls: p75("cumulative_layout_shift"),
-      fcp: p75("first_contentful_paint"),
-      period: (res.json.record && res.json.record.collectionPeriod) || null,
-    };
-  }
-  return { found: false };
-}
-
 let rdapBootstrapPromise = null;
 
 function loadRdapBootstrap() {
@@ -538,8 +473,6 @@ async function getReport(host, force, hooks = {}) {
     limit: offline.meta && offline.meta.limit,
   };
   const configured = {
-    openPageRank: Boolean(settings.openPageRankKey),
-    crux: Boolean(settings.cruxKey),
     offlineOnly: Boolean(settings.offlineOnly),
   };
   const requestId = hooks.requestId === undefined ? null : hooks.requestId;
@@ -589,8 +522,6 @@ async function getReport(host, force, hooks = {}) {
   }
 
   const pending = ["tranco", "serverGeo", "rdap", "wayback", "probe"];
-  if (configured.openPageRank) pending.push("openPageRank");
-  if (configured.crux) pending.push("crux");
 
   const base = {
     host,
@@ -625,17 +556,13 @@ async function getReport(host, force, hooks = {}) {
     return probe;
   };
 
-  const jobs = [
+  await Promise.all([
     runSource("tranco", () => sourceTranco(domain)),
     runSource("serverGeo", () => sourceServerGeo(host, domain)),
     runSource("rdap", () => sourceRdap(domain)),
     runSource("wayback", () => sourceWayback(domain)),
     runProbe(),
-  ];
-  if (configured.openPageRank) jobs.push(runSource("openPageRank", () => sourceOpenPageRank(domain, settings.openPageRankKey)));
-  if (configured.crux) jobs.push(runSource("crux", () => sourceCrux(host, domain, settings.cruxKey)));
-
-  await Promise.all(jobs);
+  ]);
 
   const report = {
     ...base,
