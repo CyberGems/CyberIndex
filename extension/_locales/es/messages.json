@@ -352,7 +352,7 @@
     "message": "Modo sin red, caché y atribuciones de las fuentes."
   },
   "optionsNote": {
-    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTP funcionan sin registro ni clave de API. Ningún ajuste se envía a ninguna parte."
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTPS funcionan sin registro ni clave de API. Ningún ajuste se envía a ninguna parte."
   },
   "offlineTitle": {
     "message": "Modo sin red (solo snapshot offline)"

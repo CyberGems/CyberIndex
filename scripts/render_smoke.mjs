@@ -4,7 +4,7 @@
  *
  * Evaluates the real extension/popup/popup.js in a Node VM with a minimal DOM
  * stub and exercises every rendering branch (full, progressive partials,
- * offline-only, all-sources-failing, apex host).
+ * offline-only, all-sources-failing, apex host, HTTPS redirect).
  * Catches ReferenceErrors and broken markup that node --check cannot see.
  *
  * Usage:
@@ -151,6 +151,29 @@ const scenarios = {
   "full": () => {
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(fullReport)});`, ctx);
     return vm.runInContext("globalThis.__html", ctx);
+  },
+  "HTTPS redirect": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    r.probe.data.status = "3xx";
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    const html = vm.runInContext("globalThis.__html", ctx);
+    const text = vm.runInContext(`reportAsText(${JSON.stringify(r)})`, ctx);
+    check("redirect: displays status family in popup and copied report", html.includes("HTTP 3xx") && text.includes("HTTP 3xx"));
+    check(
+      "redirect: hidden redirect status counts as a good response",
+      /HTTP 3xx[^<]*<\/span>\s*<span class="pill live">/.test(html),
+      (html.match(/HTTP 3xx[\s\S]{0,160}/) || [""])[0]
+    );
+    const bad = JSON.parse(JSON.stringify(fullReport));
+    bad.probe.data.status = 500;
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(bad)});`, ctx);
+    const badHtml = vm.runInContext("globalThis.__html", ctx);
+    check(
+      "server error: 500 keeps the review pill",
+      /HTTP 500[^<]*<\/span>\s*<span class="pill err">/.test(badHtml),
+      (badHtml.match(/HTTP 500[\s\S]{0,160}/) || [""])[0]
+    );
+    return html;
   },
   "progressive partial": () => {
     vm.runInContext(

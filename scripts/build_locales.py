@@ -496,12 +496,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "pt_BR": "Modo offline, cache e atribuições das fontes.",
     },
     "optionsNote": {
-        "en": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe work with no registration or API key. No settings are sent anywhere.",
-        "es": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTP funcionan sin registro ni clave de API. Ningún ajuste se envía a ninguna parte.",
-        "de": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTP-Test funktionieren ohne Registrierung oder API-Schlüssel. Keine Einstellungen werden übertragen.",
-        "fr": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTP fonctionnent sans inscription ni clé API. Aucun paramètre n'est transmis.",
-        "it": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP funzionano senza registrazione né chiave API. Nessuna impostazione viene inviata.",
-        "pt_BR": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP funcionam sem cadastro nem chave de API. Nenhuma configuração é enviada.",
+        "en": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTPS probe work with no registration or API key. No settings are sent anywhere.",
+        "es": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTPS funcionan sin registro ni clave de API. Ningún ajuste se envía a ninguna parte.",
+        "de": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTPS-Test funktionieren ohne Registrierung oder API-Schlüssel. Keine Einstellungen werden übertragen.",
+        "fr": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTPS fonctionnent sans inscription ni clé API. Aucun paramètre n'est transmis.",
+        "it": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTPS funzionano senza registrazione né chiave API. Nessuna impostazione viene inviata.",
+        "pt_BR": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTPS funcionam sem cadastro nem chave de API. Nenhuma configuração é enviada.",
     },
     "offlineTitle": {
         "en": "Offline mode (offline snapshot only)",

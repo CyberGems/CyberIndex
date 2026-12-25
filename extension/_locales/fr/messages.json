@@ -352,7 +352,7 @@
     "message": "Mode hors ligne, cache et attributions des sources."
   },
   "optionsNote": {
-    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTP fonctionnent sans inscription ni clé API. Aucun paramètre n'est transmis."
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTPS fonctionnent sans inscription ni clé API. Aucun paramètre n'est transmis."
   },
   "offlineTitle": {
     "message": "Mode hors ligne (instantané hors ligne uniquement)"

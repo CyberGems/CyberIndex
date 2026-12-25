@@ -21,13 +21,13 @@ Abre el popup (botón de la barra o `Alt+Shift+R`) para ver:
 - **Datos de registro** vía RDAP: registrador, fechas de creación y expiración, estado y servidores de nombres.
 - **Wayback Machine**: primera y última captura.
 - **DNS, IP, proveedor, ASN y ubicación** del host visitado.
-- **Estado HTTP y latencia** mediante una sonda de la extensión.
+- **Estado HTTPS y latencia** mediante una sonda de la extensión (solo la primera respuesta; no sigue redirecciones).
 
 El badge de la barra de herramientas muestra el ranking compacto de la pestaña activa usando el resultado en vivo cacheado o el snapshot incluido. El popup se renderiza de forma progresiva, tiene botón para copiar el informe y enlaza cada fila a su fuente para contrastar los datos.
 
 El **modo sin red** de Ajustes desactiva toda petición de red saliente y muestra solo los snapshots incluidos. La interfaz está disponible en inglés, español, alemán, francés, italiano y portugués de Brasil.
 
-Privacidad: el dominio visitado solo se envía a esas fuentes públicas al abrir el popup o actualizarlo. No hay claves de API, cuentas ni telemetría. Consulta la política de privacidad para la lista completa de endpoints y datos.
+Privacidad: el dominio visitado solo se envía a esas fuentes públicas al abrir el popup o actualizarlo. No hay claves de API, cuentas ni telemetría. La extensión está deshabilitada en ventanas privadas. Consulta la política de privacidad para la lista completa de endpoints y datos.
 
 Código y licencia: GPL-3.0, repositorio en https://github.com/CyberGems/CyberRank.
 
@@ -56,7 +56,7 @@ GNU General Public License v3.0 (GPL-3.0)
 
 Primera versión pública.
 
-- Popup con ranking de Tranco en vivo y tendencia de 30 días, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS/geolocalización de IP, y estado y latencia HTTP.
+- Popup con ranking de Tranco en vivo y tendencia de 30 días, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS/geolocalización de IP, y estado y latencia HTTPS.
 - Badge en la barra de herramientas con el ranking compacto de la pestaña activa.
 - Modo sin red y snapshots incluidos del top 1.000.000 de Tranco, Cisco Umbrella y Majestic Million.
 - Copiar informe, gráfica de tendencia, render progresivo y enlaces a las fuentes.

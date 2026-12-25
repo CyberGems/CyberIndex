@@ -37,6 +37,8 @@ function friendlyError(err) {
 }
 
 async function request(url, options = {}, timeoutMs = 12000) {
+  // Remote requests must never downgrade to plaintext, even through a redirect.
+  if (new URL(url).protocol !== "https:") throw new Error("HTTPS is required");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -44,6 +46,7 @@ async function request(url, options = {}, timeoutMs = 12000) {
       cache: "no-store",
       credentials: "omit",
       ...options,
+      redirect: "error",
       signal: controller.signal,
     });
     const text = await res.text();
@@ -270,8 +273,9 @@ function loadRdapBootstrap() {
           const tlds = service[0] || [];
           const urls = service[1] || [];
           if (!urls.length) continue;
-          // Prefer an HTTPS endpoint when the registry offers both.
-          const base = urls.find((url) => String(url).startsWith("https://")) || urls[0];
+          // Skip registries that offer no encrypted endpoint.
+          const base = urls.find((url) => String(url).startsWith("https://"));
+          if (!base) continue;
           for (const tld of tlds) map.set(String(tld).toLowerCase(), String(base).replace(/\/+$/, ""));
         }
         return map;
@@ -404,44 +408,40 @@ async function sourceServerGeo(host, domain) {
 
 async function probeSite(host) {
   const started = performance.now();
-  let lastError = null;
-  for (const url of [`https://${host}/`, `http://${host}/`]) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    try {
-      const res = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-        cache: "no-store",
-        credentials: "omit",
-        signal: controller.signal,
-      });
-      const ms = Math.round(performance.now() - started);
+  const url = `https://${host}/`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(url, {
+      method: "GET",
+      // Observe the first HTTPS response without following redirects. Fetch
+      // can hide a redirect's exact status (opaqueredirect); report 3xx then.
+      redirect: "manual",
+      cache: "no-store",
+      credentials: "omit",
+      signal: controller.signal,
+    });
+    const ms = Math.round(performance.now() - started);
+    if (res.body) {
       try {
-        if (res.body) res.body.cancel();
+        await res.body.cancel();
       } catch (_) {
         // Body already consumed or locked; nothing to do.
       }
-      clearTimeout(timer);
-      return {
-        reachable: true,
-        status: res.status,
-        statusText: res.statusText || "",
-        ms,
-        url: res.url || url,
-      };
-    } catch (err) {
-      clearTimeout(timer);
-      lastError = err;
-      if (err && err.name === "AbortError") break; // timeout: skip the HTTP fallback
     }
+    return {
+      reachable: true,
+      status: res.type === "opaqueredirect" ? "3xx" : res.status,
+      ms,
+      url,
+    };
+  } catch (err) {
+    // Fetch reports TLS and network failures as TypeError; keep the UI localized.
+    const error = err && err.name === "TypeError" ? t("noResponseShort") : friendlyError(err);
+    return { reachable: false, error };
+  } finally {
+    clearTimeout(timer);
   }
-  return {
-    reachable: false,
-    error: lastError && lastError.name === "AbortError"
-      ? t("timeout")
-      : (lastError && lastError.message) || t("noResponseShort"),
-  };
 }
 
 async function getProbe(host, force) {
@@ -638,7 +638,7 @@ async function trancoLimit() {
 }
 
 browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if ((changeInfo.status === "complete" || changeInfo.url) && tab && tab.url) {
+  if ((changeInfo.status === "complete" || changeInfo.url) && tab && !tab.incognito && tab.url) {
     updateBadgeForTab(tabId, tab.url).catch(() => {});
   }
 });
@@ -646,7 +646,7 @@ browser.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 browser.tabs.onActivated.addListener(({ tabId }) => {
   browser.tabs
     .get(tabId)
-    .then((tab) => (tab && tab.url ? updateBadgeForTab(tabId, tab.url) : null))
+    .then((tab) => (tab && !tab.incognito && tab.url ? updateBadgeForTab(tabId, tab.url) : null))
     .catch(() => {});
 });
 
@@ -673,7 +673,7 @@ browser.runtime.onInstalled.addListener(() => {
 async function refreshAllBadges() {
   const tabs = await browser.tabs.query({});
   for (const tab of tabs || []) {
-    if (tab && Number.isInteger(tab.id) && tab.url) {
+    if (tab && !tab.incognito && Number.isInteger(tab.id) && tab.url) {
       await updateBadgeForTab(tab.id, tab.url).catch(() => {});
     }
   }
@@ -693,6 +693,12 @@ if (browser.storage.onChanged) {
 
 browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message && message.type === "getReport") {
+    // Firefox excludes private windows via the manifest. Also reject a
+    // private tab sender before reading the host, fetching, or caching data.
+    if (sender.tab?.incognito || sender.incognito) {
+      sendResponse({ ok: false, error: t("unknownError") });
+      return true;
+    }
     const hooks = {
       requestId: message.requestId === undefined ? null : message.requestId,
       emit: (payload) => {

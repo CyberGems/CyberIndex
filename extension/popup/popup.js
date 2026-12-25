@@ -307,12 +307,12 @@ function serverCard(report) {
   const encDomain = encodeURIComponent(report.domain);
   const rows = [];
 
-  // Live HTTP probe
+  // Live HTTPS probe
   const probe = report.probe;
   if (!probe || pendingSet.has("probe")) {
     rows.push(pendingRow(t("serverStatus")));
   } else if (probe.ok && probe.data.reachable) {
-    const good = probe.data.status >= 200 && probe.data.status < 400;
+    const good = probe.data.status === "3xx" || (probe.data.status >= 200 && probe.data.status < 400);
     rows.push(sourceRow({
       name: t("serverStatus"),
       value: `HTTP ${probe.data.status} · ${fmtNum(probe.data.ms)} ms`,

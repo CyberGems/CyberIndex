@@ -352,7 +352,7 @@
     "message": "Offline-Modus, Cache und Quellenangaben."
   },
   "optionsNote": {
-    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTP-Test funktionieren ohne Registrierung oder API-Schlüssel. Keine Einstellungen werden übertragen."
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTPS-Test funktionieren ohne Registrierung oder API-Schlüssel. Keine Einstellungen werden übertragen."
   },
   "offlineTitle": {
     "message": "Offline-Modus (nur Offline-Snapshot)"

@@ -24,7 +24,7 @@ Usa solo fuentes públicas gratuitas que no requieren registro ni clave de API. 
 | Registrador, creación, expiración, nameservers | RDAP vía [bootstrap de IANA](https://data.iana.org/rdap/dns.json) | Gratis, sin clave | Varía según el TLD |
 | Primera y última captura | [Wayback Machine CDX](https://web.archive.org/cdx/) | Gratis, sin clave | |
 | IP, proveedor, ASN y ubicación | [DNS de Google](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Gratis, sin clave | |
-| Estado HTTP y latencia | Sonda propia desde el background | Gratis, sin clave | Puede fallar si el sitio bloquea peticiones |
+| Estado HTTPS y latencia | Sonda HTTPS propia desde el background (sin redirecciones) | Gratis, sin clave | Puede fallar si el sitio bloquea peticiones o no tiene HTTPS |
 
 ## Sobre las fuentes de ranking
 
@@ -113,6 +113,7 @@ scripts/
   build_icons.py         Genera los iconos PNG sin dependencias
   smoke_test.mjs         Prueba el background en Node contra las APIs reales
   render_smoke.mjs       Prueba el render del popup en Node con DOM simulado (sin red)
+  privacy_test.mjs       Prueba los límites de privacidad en Node (sin red)
   build_preview.mjs      Genera una vista previa estática del popup con datos mock
   capture_previews.mjs   Captura y recorta las imágenes del README a su altura natural
 dist/
@@ -156,6 +157,9 @@ node scripts/smoke_test.mjs www.github.com
 # Prueba de render del popup (todas las ramas y enlaces, sin red)
 node scripts/render_smoke.mjs
 
+# Pruebas de límites de privacidad (sin red)
+node --test scripts/privacy_test.mjs
+
 # Lint y empaquetado
 npx web-ext lint --source-dir extension
 npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-1.0.0.zip --overwrite-dest
@@ -174,8 +178,9 @@ Estado verificado durante la construcción:
 
 - `web-ext lint`: 0 errores, 0 notas, 1 aviso (`KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION`): al quitar `gecko_android`, el linter asume Firefox para Android 140, anterior a `data_collection_permissions`. El objetivo validado es Firefox 140+ de escritorio.
 - `check-i18n.mjs`: las 111 claves x 6 idiomas alineadas, placeholders coincidentes, ninguna clave `__MSG__` o `data-i18n` ausente y ninguna cadena en español en el código de la extensión.
-- `smoke_test.mjs` contra `www.github.com`: 34/34 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTP, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo, snapshot y sin rank, modo sin red incluso con informe online previo en caché y con 0 peticiones de red).
-- `render_smoke.mjs`: todas las ramas del popup (completo, progresivo, modo sin red, todas las fuentes fallando y dominio raíz) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, y sin fugas del dominio en los enlaces del modo sin red.
+- `smoke_test.mjs` contra `www.github.com`: 34/34 comprobaciones (PSL ICANN y PRIVATE, formato del badge con longitud máxima de 4 caracteres, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, sonda HTTPS, caché por host e índice en disco, poda tras simular el reinicio del event page, progreso, badge en vivo, snapshot y sin rank, modo sin red incluso con informe online previo en caché y con 0 peticiones de red).
+- `render_smoke.mjs`: todas las ramas del popup (completo, progresivo, modo sin red, todas las fuentes fallando, dominio raíz y redirección HTTPS) sin errores de referencia, con enlaces `https://` limpios, `target="_blank"` y `rel="noopener noreferrer"`, sin fugas del dominio en los enlaces del modo sin red, y con el pill bueno/revisar para estados de sonda 3xx y 500.
+- `privacy_test.mjs`: 9/9 comprobaciones (el manifest excluye ventanas privadas, sin reintento en texto plano tras un fallo TLS, redirección opaca reportada como 3xx, estado HTTPS normal y cancelación del cuerpo, las peticiones a las API rechazan texto plano y bloquean redirecciones, RDAP omite registros solo HTTP, los fallos de red de la sonda muestran un mensaje localizado, y remitentes y pestañas privadas no tocan ni el almacenamiento ni los badges).
 - El popup se ha revisado con capturas de Chrome headless sobre datos mock; no se ha pulsado dentro de Firefox.
 
 ## Tamaño del paquete
@@ -191,6 +196,6 @@ Actualiza los snapshots con `python scripts/build_offline_data.py --no-cache` cu
 ## Limitaciones conocidas
 
 - Los snapshots offline cubren el top 1M de cada fuente. Para dominios fuera de ellos, las filas del snapshot muestran `—`; Tranco en vivo cubre el mismo top 1.000.000.
-- La sonda HTTP y el resto de peticiones salen desde el navegador: sitios que bloquean bots o que exigen cookies pueden responder de forma distinta a una visita normal.
+- La sonda usa solo HTTPS y muestra la primera respuesta (3xx si se oculta el código de redirección). No sigue redirecciones y omite los endpoints RDAP que solo ofrecen HTTP. Los sitios que bloquean bots o exigen cookies pueden responder de forma distinta a una visita normal. CyberRank está deshabilitado en ventanas privadas.
 - Los datos de terceros tienen sus licencias (Majestic CC BY 3.0, Tranco cita obligatoria). Las atribuciones se muestran en Ajustes.
 - Seis idiomas están incluidos, pero las traducciones no han sido revisadas por hablantes nativos. Para añadir otro idioma basta una entrada nueva en `scripts/build_locales.py` y regenerar los catálogos.

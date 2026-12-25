@@ -352,7 +352,7 @@
     "message": "Modalità offline, cache e attribuzioni delle fonti."
   },
   "optionsNote": {
-    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP funzionano senza registrazione né chiave API. Nessuna impostazione viene inviata."
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTPS funzionano senza registrazione né chiave API. Nessuna impostazione viene inviata."
   },
   "offlineTitle": {
     "message": "Modalità offline (solo snapshot offline)"
