@@ -1,8 +1,12 @@
-# CyberRank
+<p align="center">
+  English · <a href="./README.es.md">Español</a>
+</p>
 
-[Español](README.es.md)
+<h1 align="center">
+  <img src="assets/cyberrank.png" width="56" height="56" alt="CyberRank icon" /> CyberRank
+</h1>
 
-A Firefox extension from the [CyberGems](https://cybergems.org) suite that shows the public ranking and data for the site you visit. It was built as a replacement for **Blexb - Alexa Rank Alternative**, whose last release was in February 2023 and whose backend (`blexb.com`) no longer exists.
+A Firefox extension from the [CyberGems](https://cybergems.org) suite that shows public ranking and data for the site you visit. It was created as an alternative to Alexa-based ranking extensions that are no longer available or have stopped working.
 
 It uses only free public sources that need no registration or API key. The interface is available in English, Spanish, German, French, Italian and Portuguese (Brazil), and follows the browser language automatically with English as the fallback.
 
@@ -74,6 +78,8 @@ The six catalogs are generated from a single registry in `scripts/build_locales.
 ## Project layout
 
 ```
+assets/
+  cyberrank.png          1024x1024 source logo for the extension icons and README header
 extension/
   manifest.json          MV3, Firefox 140+, default_locale en, gecko id hello@cybergems.org, Alt+Shift+R
   background.js          Event page: PSL, offline snapshot, sources, cache, badge, messages
