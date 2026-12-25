@@ -29,7 +29,7 @@ El **modo sin red** de Ajustes desactiva toda petición de red saliente y muestr
 
 Privacidad: el dominio visitado solo se envía a esas fuentes públicas al abrir el popup o actualizarlo. No hay claves de API, cuentas ni telemetría. Consulta la política de privacidad para la lista completa de endpoints y datos.
 
-Código y licencia: GPL-3.0, repositorio en https://github.com/CyberGems/CyberIndex.
+Código y licencia: GPL-3.0, repositorio en https://github.com/CyberGems/CyberRank.
 
 ## Categoría
 
@@ -46,10 +46,10 @@ GNU General Public License v3.0 (GPL-3.0)
 
 ## Enlaces
 
-- Página de inicio: https://github.com/CyberGems/CyberIndex
+- Página de inicio: https://github.com/CyberGems/CyberRank
 - Correo de soporte: hello@cybergems.org
-- Soporte: https://github.com/CyberGems/CyberIndex/issues
-- Política de privacidad: https://github.com/CyberGems/CyberIndex/blob/main/PRIVACY.es.md
+- Soporte: https://github.com/CyberGems/CyberRank/issues
+- Política de privacidad: https://github.com/CyberGems/CyberRank/blob/main/PRIVACY.es.md
 - Notas de revisor: `docs/amo-reviewer-notes.md` en el repositorio
 
 ## Notas de versión 1.0.0
