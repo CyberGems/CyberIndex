@@ -7,7 +7,6 @@
   --muted: #8b95ab;
   --accent: #7c9cff;
   --good: #34d399;
-  --warn: #fbbf24;
   --bad: #f87171;
   --chip: #232b3d;
 }
@@ -366,11 +365,6 @@ button {
   color: var(--accent);
 }
 
-.title-link {
-  margin-left: auto;
-  display: inline-flex;
-}
-
 .source-value {
   margin-left: auto;
   font-weight: 600;
@@ -411,11 +405,6 @@ button {
   color: #93c5fd;
 }
 
-.pill.key {
-  background: rgba(251, 191, 36, 0.12);
-  color: var(--warn);
-}
-
 .pill.err {
   background: rgba(248, 113, 113, 0.12);
   color: var(--bad);
@@ -444,81 +433,8 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.metric {
-  background: var(--card-2);
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-
-.metric-label {
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--muted);
-}
-
-.metric-value {
-  margin-top: 2px;
-  font-size: 16px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric.good .metric-value {
-  color: var(--good);
-}
-
-.metric.warn .metric-value {
-  color: var(--warn);
-}
-
-.metric.bad .metric-value {
-  color: var(--bad);
-}
-
 .muted {
   color: var(--muted);
-}
-
-.traffic-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.traffic-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 9px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-2);
-  color: var(--accent);
-  font-size: 11.5px;
-  text-decoration: none;
-}
-
-.traffic-links a:hover {
-  border-color: var(--accent);
-}
-
-.link-btn {
-  margin-left: 6px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent);
-  font-size: 11.5px;
-  text-decoration: underline;
-  cursor: pointer;
 }
 
 .loading {
@@ -549,32 +465,6 @@ button {
   font-size: 11px;
   color: var(--muted);
   background: var(--bg);
-}
-
-.optional-bar {
-  flex: 0 0 auto;
-  padding: 0 14px 10px;
-  text-align: center;
-  background: var(--bg);
-}
-
-.optional-bar[hidden] {
-  display: none;
-}
-
-.optional-bar button {
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--accent);
-  font-family: inherit;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.optional-bar button:hover {
-  border-color: var(--accent);
 }
 
 .empty-card,

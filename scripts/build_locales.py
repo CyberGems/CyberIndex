@@ -36,12 +36,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "CyberRank", "it": "CyberRank", "pt_BR": "CyberRank",
     },
     "extDescription": {
-        "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status.",
-        "es": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo y estado del servidor.",
-        "de": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/Geo und Serverstatus.",
-        "fr": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/géo et état du serveur.",
-        "it": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e stato del server.",
-        "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo e status do servidor.",
+        "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo and server status.",
+        "es": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo y estado del servidor.",
+        "de": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/Geo und Serverstatus.",
+        "fr": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/géo et état du serveur.",
+        "it": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e stato del server.",
+        "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e status do servidor.",
     },
     "commandOpen": {
         "en": "Open CyberRank",
@@ -173,12 +173,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "pt_BR": "Consultando o ranking ao vivo…",
     },
     "outsideTranco": {
-        "en": "Outside Tranco's top 1,000,000",
-        "es": "Fuera del top 1.000.000 de Tranco",
-        "de": "Außerhalb der Top 1.000.000 von Tranco",
-        "fr": "Hors du top 1 000 000 de Tranco",
-        "it": "Fuori dalla top 1.000.000 di Tranco",
-        "pt_BR": "Fora do top 1.000.000 do Tranco",
+        "en": "Outside the top 1,000,000",
+        "es": "Fuera del top 1.000.000",
+        "de": "Außerhalb der Top 1.000.000",
+        "fr": "Hors du top 1 000 000",
+        "it": "Fuori dalla top 1.000.000",
+        "pt_BR": "Fora do top 1.000.000",
     },
     "heroHint": {
         "en": "Offline snapshot of the top $LIMIT$ ($GENERATED$). Tranco, Umbrella and Majestic use different methodologies: their positions are not comparable.",
@@ -251,42 +251,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "it": "Apri la pagina ufficiale di Majestic Million",
         "pt_BR": "Abrir a página oficial do Majestic Million",
     },
-    "key": {
-        "en": "key", "es": "clave", "de": "Schlüssel",
-        "fr": "clé", "it": "chiave", "pt_BR": "chave",
-    },
     "api": {
         "en": "API", "es": "API", "de": "API", "fr": "API", "it": "API", "pt_BR": "API",
-    },
-    "noScore": {
-        "en": "No score", "es": "Sin puntuación", "de": "Keine Bewertung",
-        "fr": "Aucun score", "it": "Nessun punteggio", "pt_BR": "Sem pontuação",
-    },
-    "position": {
-        "en": "Position #$N$", "es": "Posición #$N$", "de": "Position #$N$",
-        "fr": "Position #$N$", "it": "Posizione #$N$", "pt_BR": "Posição #$N$",
-    },
-    "referringDomains": {
-        "en": "$N$ referring domains", "es": "$N$ dominios enlazantes",
-        "de": "$N$ verweisende Domains", "fr": "$N$ domaines référents",
-        "it": "$N$ domini di riferimento", "pt_BR": "$N$ domínios de referência",
-    },
-    "asOf": {
-        "en": "data as of $DATE$", "es": "datos de $DATE$",
-        "de": "Daten vom $DATE$", "fr": "données du $DATE$",
-        "it": "dati del $DATE$", "pt_BR": "dados de $DATE$",
-    },
-    "openPageRank": {
-        "en": "Open PageRank", "es": "Open PageRank", "de": "Open PageRank",
-        "fr": "Open PageRank", "it": "Open PageRank", "pt_BR": "Open PageRank",
-    },
-    "openPageRankTitle": {
-        "en": "Open Open PageRank to look up the domain",
-        "es": "Abrir Open PageRank para consultar el dominio",
-        "de": "Open PageRank öffnen, um die Domain abzufragen",
-        "fr": "Ouvrir Open PageRank pour consulter le domaine",
-        "it": "Apri Open PageRank per consultare il dominio",
-        "pt_BR": "Abrir o Open PageRank para consultar o domínio",
     },
 
     # --- server card ---
@@ -406,73 +372,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "it": "Server e dominio", "pt_BR": "Servidor e domínio",
     },
 
-    # --- CrUX card ---
-    "consultingLower": {
-        "en": "consulting", "es": "consultando", "de": "Abfragen",
-        "fr": "consultation", "it": "consultazione", "pt_BR": "consultando",
-    },
-    "consultingCrux": {
-        "en": "Consulting CrUX metrics…", "es": "Consultando métricas de CrUX…",
-        "de": "CrUX-Metriken werden abgefragt…", "fr": "Consultation des métriques CrUX…",
-        "it": "Consultazione delle metriche CrUX…", "pt_BR": "Consultando métricas do CrUX…",
-    },
-    "noDataLower": {
-        "en": "no data", "es": "sin datos", "de": "keine Daten",
-        "fr": "aucune donnée", "it": "nessun dato", "pt_BR": "sem dados",
-    },
-    "cruxNoData": {
-        "en": "CrUX has no data for this origin. It only includes sites with enough traffic measured in Chrome.",
-        "es": "CrUX no tiene datos de este origen. Solo incluye sitios con suficiente tráfico medido en Chrome.",
-        "de": "CrUX hat keine Daten für diesen Origin. Es enthält nur Websites mit genügend gemessenem Chrome-Traffic.",
-        "fr": "CrUX n'a aucune donnée pour cette origine. Il ne couvre que les sites disposant d'un trafic suffisant mesuré dans Chrome.",
-        "it": "CrUX non ha dati per questa origine. Include solo siti con traffico sufficiente misurato in Chrome.",
-        "pt_BR": "O CrUX não tem dados para esta origem. Inclui apenas sites com tráfego suficiente medido no Chrome.",
-    },
-    "percentile75": {
-        "en": "75th percentile of real Chrome users$PERIOD$.",
-        "es": "Percentil 75 de usuarios reales de Chrome$PERIOD$.",
-        "de": "75. Perzentil echter Chrome-Nutzer$PERIOD$.",
-        "fr": "75e centile des utilisateurs réels de Chrome$PERIOD$.",
-        "it": "75° percentile degli utenti reali di Chrome$PERIOD$.",
-        "pt_BR": "75º percentil de usuários reais do Chrome$PERIOD$.",
-    },
-    "to": {
-        "en": "to", "es": "a", "de": "bis", "fr": "au", "it": "al", "pt_BR": "a",
-    },
-    "cruxTitle": {
-        "en": "Real performance (CrUX)", "es": "Rendimiento real (CrUX)",
-        "de": "Echte Leistung (CrUX)", "fr": "Performances réelles (CrUX)",
-        "it": "Prestazioni reali (CrUX)", "pt_BR": "Desempenho real (CrUX)",
-    },
-    "psiTitle": {
-        "en": "Open this origin in PageSpeed Insights (CrUX data and more)",
-        "es": "Abrir este origen en PageSpeed Insights (datos CrUX y más)",
-        "de": "Diesen Origin in PageSpeed Insights öffnen (CrUX-Daten und mehr)",
-        "fr": "Ouvrir cette origine dans PageSpeed Insights (données CrUX et plus)",
-        "it": "Apri questa origine in PageSpeed Insights (dati CrUX e altro)",
-        "pt_BR": "Abrir esta origem no PageSpeed Insights (dados CrUX e mais)",
-    },
-
-    # --- traffic card ---
-    "paidOnly": {
-        "en": "paid only", "es": "solo de pago", "de": "nur kostenpflichtig",
-        "fr": "payant uniquement", "it": "solo a pagamento", "pt_BR": "somente pago",
-    },
-    "trafficAudience": {
-        "en": "Traffic and audience", "es": "Tráfico y audiencia",
-        "de": "Traffic und Zielgruppe", "fr": "Trafic et audience",
-        "it": "Traffico e pubblico", "pt_BR": "Tráfego e audiência",
-    },
-    "trafficNote": {
-        "en": "Bounce rate, visits, countries, traffic sources, keywords and similar sites have no equivalent free public dataset. Similarweb, Semrush, Ahrefs and DataForSEO sell them via API.",
-        "es": "Porcentaje de rebote, visitas, países de origen, fuentes de tráfico, palabras clave y sitios similares no tienen una base pública gratuita equivalente. Similarweb, Semrush, Ahrefs y DataForSEO los venden por API.",
-        "de": "Absprungrate, Besuche, Länder, Traffic-Quellen, Keywords und ähnliche Websites haben keine kostenlose öffentliche Entsprechung. Similarweb, Semrush, Ahrefs und DataForSEO verkaufen sie über eine API.",
-        "fr": "Le taux de rebond, les visites, les pays, les sources de trafic, les mots-clés et les sites similaires n'ont pas d'équivalent public gratuit. Similarweb, Semrush, Ahrefs et DataForSEO les vendent via API.",
-        "it": "Tasso di rimbalzo, visite, paesi, fonti di traffico, parole chiave e siti simili non hanno un equivalente pubblico gratuito. Similarweb, Semrush, Ahrefs e DataForSEO li vendono tramite API.",
-        "pt_BR": "Taxa de rejeição, visitas, países, fontes de tráfego, palavras-chave e sites semelhantes não têm um conjunto público gratuito equivalente. Similarweb, Semrush, Ahrefs e DataForSEO os vendem via API.",
-    },
-
-    # --- footer / optional bar ---
+    # --- footer ---
     "updated": {
         "en": "Updated $DATE$", "es": "Actualizado $DATE$",
         "de": "Aktualisiert $DATE$", "fr": "Mis à jour $DATE$",
@@ -486,20 +386,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "$N$ sources with data", "es": "$N$ fuentes con datos",
         "de": "$N$ Quellen mit Daten", "fr": "$N$ sources avec données",
         "it": "$N$ fonti con dati", "pt_BR": "$N$ fontes com dados",
-    },
-    "optionalSource": {
-        "en": "optional source", "es": "fuente opcional",
-        "de": "optionale Quelle", "fr": "source optionnelle",
-        "it": "fonte opzionale", "pt_BR": "fonte opcional",
-    },
-    "optionalSources": {
-        "en": "optional sources", "es": "fuentes opcionales",
-        "de": "optionale Quellen", "fr": "sources optionnelles",
-        "it": "fonti opzionali", "pt_BR": "fontes opcionais",
-    },
-    "configure": {
-        "en": "Configure", "es": "Configurar", "de": "Konfigurieren",
-        "fr": "Configurer", "it": "Configura", "pt_BR": "Configurar",
     },
 
     # --- report as text ---
@@ -602,69 +488,20 @@ MESSAGES: dict[str, dict[str, str]] = {
         "it": "CyberRank · Impostazioni", "pt_BR": "CyberRank · Configurações",
     },
     "optionsSub": {
-        "en": "Optional keys for sources that require free registration.",
-        "es": "Claves opcionales para fuentes que requieren registro gratuito.",
-        "de": "Optionale Schlüssel für Quellen, die eine kostenlose Registrierung erfordern.",
-        "fr": "Clés optionnelles pour les sources nécessitant une inscription gratuite.",
-        "it": "Chiavi opzionali per le fonti che richiedono una registrazione gratuita.",
-        "pt_BR": "Chaves opcionais para fontes que exigem cadastro gratuito.",
+        "en": "Offline mode, cache and source attributions.",
+        "es": "Modo sin red, caché y atribuciones de las fuentes.",
+        "de": "Offline-Modus, Cache und Quellenangaben.",
+        "fr": "Mode hors ligne, cache et attributions des sources.",
+        "it": "Modalità offline, cache e attribuzioni delle fonti.",
+        "pt_BR": "Modo offline, cache e atribuições das fontes.",
     },
     "optionsNote": {
-        "en": "Without keys, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe already work. Keys are stored only in <code>browser.storage.local</code> and sent only to each service's official endpoint.",
-        "es": "Sin claves ya funcionan Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTP. Las claves se guardan solo en <code>browser.storage.local</code> y se envían únicamente al endpoint oficial de cada servicio.",
-        "de": "Ohne Schlüssel funktionieren Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTP-Test bereits. Schlüssel werden nur in <code>browser.storage.local</code> gespeichert und nur an den offiziellen Endpunkt des jeweiligen Dienstes gesendet.",
-        "fr": "Sans clé, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTP fonctionnent déjà. Les clés sont stockées uniquement dans <code>browser.storage.local</code> et envoyées seulement au point d'accès officiel de chaque service.",
-        "it": "Senza chiavi funzionano già Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP. Le chiavi sono salvate solo in <code>browser.storage.local</code> e inviate soltanto all'endpoint ufficiale di ogni servizio.",
-        "pt_BR": "Sem chaves, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP já funcionam. As chaves são salvas apenas em <code>browser.storage.local</code> e enviadas somente ao endpoint oficial de cada serviço.",
-    },
-    "oprTitle": {
-        "en": "Open PageRank · API key", "es": "Open PageRank · API key",
-        "de": "Open PageRank · API-Schlüssel", "fr": "Open PageRank · clé API",
-        "it": "Open PageRank · chiave API", "pt_BR": "Open PageRank · chave de API",
-    },
-    "oprHelp": {
-        "en": "Score 0-10, global rank and referring domains. Free plan with 30,000 domains per month.",
-        "es": "Puntuación 0-10, posición global y dominios enlazantes. Plan gratuito con 30.000 dominios al mes.",
-        "de": "Bewertung 0-10, globaler Rang und verweisende Domains. Kostenloser Plan mit 30.000 Domains pro Monat.",
-        "fr": "Score 0-10, rang mondial et domaines référents. Offre gratuite de 30 000 domaines par mois.",
-        "it": "Punteggio 0-10, posizione globale e domini di riferimento. Piano gratuito con 30.000 domini al mese.",
-        "pt_BR": "Pontuação 0-10, posição global e domínios de referência. Plano gratuito com 30.000 domínios por mês.",
-    },
-    "oprCreate": {
-        "en": "Create free key ↗", "es": "Crear clave gratis ↗",
-        "de": "Kostenlosen Schlüssel erstellen ↗", "fr": "Créer une clé gratuite ↗",
-        "it": "Crea chiave gratuita ↗", "pt_BR": "Criar chave gratuita ↗",
-    },
-    "oprPlaceholder": {
-        "en": "Open PageRank key", "es": "Clave de Open PageRank",
-        "de": "Open-PageRank-Schlüssel", "fr": "Clé Open PageRank",
-        "it": "Chiave Open PageRank", "pt_BR": "Chave do Open PageRank",
-    },
-    "cruxTitle": {
-        "en": "Chrome UX Report · API key", "es": "Chrome UX Report · API key",
-        "de": "Chrome UX Report · API-Schlüssel", "fr": "Chrome UX Report · clé API",
-        "it": "Chrome UX Report · chiave API", "pt_BR": "Chrome UX Report · chave de API",
-    },
-    "cruxHelp": {
-        "en": "Real Core Web Vitals (LCP, INP, CLS) for the origin. Enable the Chrome UX Report API in Google Cloud and create an API key.",
-        "es": "Core Web Vitals reales (LCP, INP, CLS) del origen. Habilita la Chrome UX Report API en Google Cloud y crea una clave de API.",
-        "de": "Echte Core Web Vitals (LCP, INP, CLS) für den Origin. Aktiviere die Chrome UX Report API in Google Cloud und erstelle einen API-Schlüssel.",
-        "fr": "Core Web Vitals réels (LCP, INP, CLS) pour l'origine. Activez l'API Chrome UX Report dans Google Cloud et créez une clé API.",
-        "it": "Core Web Vitals reali (LCP, INP, CLS) per l'origine. Abilita l'API Chrome UX Report in Google Cloud e crea una chiave API.",
-        "pt_BR": "Core Web Vitals reais (LCP, INP, CLS) para a origem. Ative a API Chrome UX Report no Google Cloud e crie uma chave de API.",
-    },
-    "cruxDocs": {
-        "en": "Documentation ↗", "es": "Documentación ↗", "de": "Dokumentation ↗",
-        "fr": "Documentation ↗", "it": "Documentazione ↗", "pt_BR": "Documentação ↗",
-    },
-    "cruxPlaceholder": {
-        "en": "CrUX API key", "es": "Clave de la API de CrUX",
-        "de": "CrUX-API-Schlüssel", "fr": "Clé API CrUX",
-        "it": "Chiave API CrUX", "pt_BR": "Chave da API do CrUX",
-    },
-    "showKeys": {
-        "en": "Show keys", "es": "Mostrar claves", "de": "Schlüssel anzeigen",
-        "fr": "Afficher les clés", "it": "Mostra chiavi", "pt_BR": "Mostrar chaves",
+        "en": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe work with no registration or API key. No settings are sent anywhere.",
+        "es": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalización y la sonda HTTP funcionan sin registro ni clave de API. Ningún ajuste se envía a ninguna parte.",
+        "de": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS mit Geolokalisierung und der HTTP-Test funktionieren ohne Registrierung oder API-Schlüssel. Keine Einstellungen werden übertragen.",
+        "fr": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS avec géolocalisation et la sonde HTTP fonctionnent sans inscription ni clé API. Aucun paramètre n'est transmis.",
+        "it": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS con geolocalizzazione e la sonda HTTP funzionano senza registrazione né chiave API. Nessuna impostazione viene inviata.",
+        "pt_BR": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS com geolocalização e a sonda HTTP funcionam sem cadastro nem chave de API. Nenhuma configuração é enviada.",
     },
     "offlineTitle": {
         "en": "Offline mode (offline snapshot only)",
@@ -718,22 +555,6 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "<strong>Majestic Million</strong> : CC BY 3.0, fourni par Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
         "it": "<strong>Majestic Million</strong>: CC BY 3.0, fornito da Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
         "pt_BR": "<strong>Majestic Million</strong>: CC BY 3.0, cortesia de Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>).",
-    },
-    "creditOpr": {
-        "en": "<strong>Open PageRank</strong>: data from the Common Crawl graph via Keywords Everywhere.",
-        "es": "<strong>Open PageRank</strong>: datos del grafo de Common Crawl vía Keywords Everywhere.",
-        "de": "<strong>Open PageRank</strong>: Daten aus dem Common-Crawl-Graph über Keywords Everywhere.",
-        "fr": "<strong>Open PageRank</strong> : données du graphe Common Crawl via Keywords Everywhere.",
-        "it": "<strong>Open PageRank</strong>: dati dal grafo Common Crawl tramite Keywords Everywhere.",
-        "pt_BR": "<strong>Open PageRank</strong>: dados do grafo Common Crawl via Keywords Everywhere.",
-    },
-    "creditCrux": {
-        "en": "<strong>Chrome UX Report</strong>: CC BY 4.0, aggregated Chrome user data.",
-        "es": "<strong>Chrome UX Report</strong>: CC BY 4.0, datos agregados de usuarios de Chrome.",
-        "de": "<strong>Chrome UX Report</strong>: CC BY 4.0, aggregierte Chrome-Nutzerdaten.",
-        "fr": "<strong>Chrome UX Report</strong> : CC BY 4.0, données agrégées des utilisateurs de Chrome.",
-        "it": "<strong>Chrome UX Report</strong>: CC BY 4.0, dati aggregati degli utenti di Chrome.",
-        "pt_BR": "<strong>Chrome UX Report</strong>: CC BY 4.0, dados agregados de usuários do Chrome.",
     },
     "creditPublic": {
         "en": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>Google DNS</strong> and <strong>ipwho.is</strong>: public keyless services.",

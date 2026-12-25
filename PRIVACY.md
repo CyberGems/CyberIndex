@@ -9,7 +9,7 @@ Contact: hello@cybergems.org
 - **Visited domain**: when you open the popup or refresh it, the extension derives the registrable domain from the active tab's URL (for example `example.com`) and uses it to query the public sources listed below.
 - **Server address**: the extension resolves the visited host's A record and sends that IP address to an IP geolocation service.
 - **Server probe**: the extension sends an HTTP GET request to the visited site itself to show its status code and response time.
-- **Settings and API keys**: optional Open PageRank and Chrome UX Report keys that you enter are stored only in this browser profile (`browser.storage.local`). They are never sent anywhere except the matching official API.
+- **Settings**: the offline mode preference is stored only in this browser profile (`browser.storage.local`) and is never transmitted.
 - **Local cache**: reports and probes are cached in `browser.storage.local` for 30 and 5 minutes so the popup does not repeat requests. You can clear it from Settings at any time.
 
 ## What the extension never collects
@@ -30,10 +30,8 @@ Data is sent only when you open the popup or press refresh, and only over HTTPS.
 | Google Public DNS (dns.google) | A record lookup | visited hostname |
 | ipwho.is | IP geolocation, ISP and ASN | resolved server IP |
 | Wayback Machine CDX (web.archive.org) | first and last capture | visited domain |
-| Open PageRank (keywordseverywhere.com) | optional, only with your key | visited domain |
-| Chrome UX Report (googleapis.com) | optional, only with your key | visited origin |
 
-The extension also links to third-party sites (the sources, ICANN Lookup, ipinfo.io, PageSpeed Insights and paid traffic tools) in new tabs; those sites are only contacted if you click a link.
+The extension also links to third-party sites (the sources, ICANN Lookup and ipinfo.io) in new tabs; those sites are only contacted if you click a link.
 
 ## Offline mode
 
@@ -41,11 +39,11 @@ When **Offline mode** is enabled in Settings, the extension makes no outbound ne
 
 ## Data retention
 
-The extension keeps settings, optional keys and the short-lived cache locally in `browser.storage.local` until you clear them (Settings has a clear-cache button) or Firefox removes the extension. The extension itself does not retain data on any server.
+The extension keeps the offline mode setting and the short-lived cache locally in `browser.storage.local` until you clear them (Settings has a clear-cache button) or Firefox removes the extension. The extension itself does not retain data on any server.
 
 ## Permissions
 
-- `storage`: saves settings, optional keys and cache locally.
+- `storage`: saves the offline mode setting and the cache locally.
 - `clipboardWrite`: lets the copy button write the plain-text report to the clipboard.
 - `<all_urls>`: allows the HTTP probe against the visited site, requests to the public APIs and reading the active tab URL for the badge and the popup report.
 - `browsingActivity`: declares the processing of the visited domain described above.

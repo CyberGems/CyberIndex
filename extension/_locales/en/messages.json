@@ -6,7 +6,7 @@
     "message": "CyberRank"
   },
   "extDescription": {
-    "message": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, Open PageRank, CrUX, RDAP, Wayback, DNS/geo and server status."
+    "message": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo and server status."
   },
   "commandOpen": {
     "message": "Open CyberRank"
@@ -137,7 +137,7 @@
     "message": "Consulting live ranking…"
   },
   "outsideTranco": {
-    "message": "Outside Tranco's top 1,000,000"
+    "message": "Outside the top 1,000,000"
   },
   "heroHint": {
     "message": "Offline snapshot of the top $LIMIT$ ($GENERATED$). Tranco, Umbrella and Majestic use different methodologies: their positions are not comparable.",
@@ -180,44 +180,8 @@
   "majesticTitle": {
     "message": "Open the official Majestic Million page"
   },
-  "key": {
-    "message": "key"
-  },
   "api": {
     "message": "API"
-  },
-  "noScore": {
-    "message": "No score"
-  },
-  "position": {
-    "message": "Position #$N$",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "referringDomains": {
-    "message": "$N$ referring domains",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "asOf": {
-    "message": "data as of $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
-  },
-  "openPageRank": {
-    "message": "Open PageRank"
-  },
-  "openPageRankTitle": {
-    "message": "Open Open PageRank to look up the domain"
   },
   "serverStatus": {
     "message": "Server status"
@@ -299,44 +263,6 @@
   "serverDomain": {
     "message": "Server and domain"
   },
-  "consultingLower": {
-    "message": "consulting"
-  },
-  "consultingCrux": {
-    "message": "Consulting CrUX metrics…"
-  },
-  "noDataLower": {
-    "message": "no data"
-  },
-  "cruxNoData": {
-    "message": "CrUX has no data for this origin. It only includes sites with enough traffic measured in Chrome."
-  },
-  "percentile75": {
-    "message": "75th percentile of real Chrome users$PERIOD$.",
-    "placeholders": {
-      "period": {
-        "content": "$1"
-      }
-    }
-  },
-  "to": {
-    "message": "to"
-  },
-  "cruxTitle": {
-    "message": "Chrome UX Report · API key"
-  },
-  "psiTitle": {
-    "message": "Open this origin in PageSpeed Insights (CrUX data and more)"
-  },
-  "paidOnly": {
-    "message": "paid only"
-  },
-  "trafficAudience": {
-    "message": "Traffic and audience"
-  },
-  "trafficNote": {
-    "message": "Bounce rate, visits, countries, traffic sources, keywords and similar sites have no equivalent free public dataset. Similarweb, Semrush, Ahrefs and DataForSEO sell them via API."
-  },
   "updated": {
     "message": "Updated $DATE$",
     "placeholders": {
@@ -355,15 +281,6 @@
         "content": "$1"
       }
     }
-  },
-  "optionalSource": {
-    "message": "optional source"
-  },
-  "optionalSources": {
-    "message": "optional sources"
-  },
-  "configure": {
-    "message": "Configure"
   },
   "registrableDomain": {
     "message": "Registrable domain:"
@@ -432,34 +349,10 @@
     "message": "CyberRank · Settings"
   },
   "optionsSub": {
-    "message": "Optional keys for sources that require free registration."
+    "message": "Offline mode, cache and source attributions."
   },
   "optionsNote": {
-    "message": "Without keys, Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe already work. Keys are stored only in <code>browser.storage.local</code> and sent only to each service's official endpoint."
-  },
-  "oprTitle": {
-    "message": "Open PageRank · API key"
-  },
-  "oprHelp": {
-    "message": "Score 0-10, global rank and referring domains. Free plan with 30,000 domains per month."
-  },
-  "oprCreate": {
-    "message": "Create free key ↗"
-  },
-  "oprPlaceholder": {
-    "message": "Open PageRank key"
-  },
-  "cruxHelp": {
-    "message": "Real Core Web Vitals (LCP, INP, CLS) for the origin. Enable the Chrome UX Report API in Google Cloud and create an API key."
-  },
-  "cruxDocs": {
-    "message": "Documentation ↗"
-  },
-  "cruxPlaceholder": {
-    "message": "CrUX API key"
-  },
-  "showKeys": {
-    "message": "Show keys"
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe work with no registration or API key. No settings are sent anywhere."
   },
   "offlineTitle": {
     "message": "Offline mode (offline snapshot only)"
@@ -481,12 +374,6 @@
   },
   "creditMajestic": {
     "message": "<strong>Majestic Million</strong>: CC BY 3.0, courtesy of Majestic (<a href=\"https://majestic.com/reports/majestic-million\" target=\"_blank\" rel=\"noopener noreferrer\">majestic.com ↗</a>)."
-  },
-  "creditOpr": {
-    "message": "<strong>Open PageRank</strong>: data from the Common Crawl graph via Keywords Everywhere."
-  },
-  "creditCrux": {
-    "message": "<strong>Chrome UX Report</strong>: CC BY 4.0, aggregated Chrome user data."
   },
   "creditPublic": {
     "message": "<strong>RDAP</strong>, <strong>Wayback Machine</strong>, <strong>Google DNS</strong> and <strong>ipwho.is</strong>: public keyless services."
