@@ -36,12 +36,12 @@ MESSAGES: dict[str, dict[str, str]] = {
         "fr": "CyberRank", "it": "CyberRank", "pt_BR": "CyberRank",
     },
     "extDescription": {
-        "en": "Shows the public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo and server status.",
-        "es": "Muestra el ranking y datos públicos del sitio que visitas: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo y estado del servidor.",
-        "de": "Zeigt das öffentliche Ranking und Daten der besuchten Website: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/Geo und Serverstatus.",
-        "fr": "Affiche le classement public et les données du site visité : Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/géo et état du serveur.",
-        "it": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e stato del server.",
-        "pt_BR": "Mostra o ranking público e os dados do site visitado: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e status do servidor.",
+        "en": "Shows how popular the site you visit is and its public data: domain registration, history, server location and site status.",
+        "es": "Muestra la popularidad del sitio que visitas y sus datos públicos: registro del dominio, historial, ubicación del servidor y estado del sitio.",
+        "de": "Zeigt, wie beliebt die besuchte Website ist, und ihre öffentlichen Daten: Domain-Registrierung, Verlauf, Serverstandort und Website-Status.",
+        "fr": "Affiche la popularité du site visité et ses données publiques : enregistrement du domaine, historique, localisation du serveur et état du site.",
+        "it": "Mostra la popolarità del sito visitato e i suoi dati pubblici: registrazione del dominio, cronologia, posizione del server e stato del sito.",
+        "pt_BR": "Mostra a popularidade do site visitado e seus dados públicos: registro do domínio, histórico, localização do servidor e status do site.",
     },
     "commandOpen": {
         "en": "Open CyberRank",

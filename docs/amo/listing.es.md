@@ -8,7 +8,7 @@ CyberRank
 
 ## Resumen (descripción corta)
 
-Ranking público y datos del sitio que visitas: Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback, DNS/IP y estado HTTP.
+Comprueba la popularidad de cualquier sitio web y consulta sus datos públicos: registro del dominio, historial, ubicación del servidor y estado del sitio.
 
 ## Descripción (larga)
 
