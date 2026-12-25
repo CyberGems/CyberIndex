@@ -1,47 +1,30 @@
 # AMO reviewer notes: CyberRank 1.0.0
 
-This file summarizes what the extension does, why it requests each permission and which network requests it makes. It is intended for the addons.mozilla.org review and can be pasted into the reviewer notes field.
-
-## Summary
-
-CyberRank shows the public ranking and public data for the website in the active tab. When the user opens the popup or presses Refresh, the background event page queries several public services (Tranco, RDAP, DNS, IP geolocation and Wayback Machine) and displays the result alongside the bundled ranking snapshots. The toolbar badge uses a bundled offline snapshot and the cached live rank, and performs no network requests.
-
-There is no content script, no remote code, no analytics, no telemetry and no backend. All source files are plain JavaScript, HTML, CSS and JSON in the package; no bundler or minifier is involved.
+CyberRank shows the public ranking and public data of the website in the active tab. On popup open or Refresh, the background event page queries public services (Tranco, RDAP, DNS, IP geolocation, Wayback Machine) and shows them alongside bundled ranking snapshots. The toolbar badge uses only the local snapshot and cached live rank, with no network requests. No content script, remote code, analytics, telemetry or backend; plain JS/HTML/CSS/JSON, no bundler or minifier.
 
 ## Permissions
+- <all_urls>: fetch public APIs from the background (MV3 requires host permissions for cross-origin requests), run an HTTP GET probe on the visited host (https://<host>/, http://<host>/), and read the active tab URL for the popup and badge. No page content is read, no script injected.
+- storage: offline-mode setting and short-lived report/probe cache.
+- clipboardWrite: copy button for the plain-text report.
+- browsingActivity: registrable domain sent to the APIs below only when the popup is opened or refreshed, never in the background.
 
-- `<all_urls>` (host permission): needed to fetch the public APIs from the background script (MV3 requires host permissions for cross-origin requests), to run the HTTP GET probe against the visited host (`https://<host>/` and `http://<host>/`), and to read the active tab URL for the popup and the badge (host permissions grant tab URL access without the `tabs` permission). No page content is read and no script is injected.
-- `storage`: stores the offline mode setting and the short-lived report and probe cache locally.
-- `clipboardWrite`: the header button copies the plain-text report to the clipboard.
-- `browsingActivity` (data collection permission): the visited site's registrable domain is sent to the public APIs listed below when the user opens the popup or presses Refresh. Nothing is sent automatically in the background.
+## Network requests (HTTPS, background only, on popup open/Refresh)
+- tranco-list.eu/api/ranks/domain/<domain>: live rank and 30-day history; visited domain.
+- data.iana.org/rdap/dns.json + registry RDAP endpoint: registration data; visited domain.
+- dns.google/resolve: A record; visited hostname.
+- ipwho.is/<ip>: geolocation, ISP, ASN; resolved server IP.
+- web.archive.org/cdx/search/cdx: first/last capture; visited domain.
+- https://<host>/ and http://<host>/: status and latency probe; normal GET to the visited site.
 
-## Network requests
-
-All requests originate from the background event page, use HTTPS, and happen only when the popup is opened or refreshed, except where noted.
-
-- `tranco-list.eu/api/ranks/domain/<domain>`: live rank and 30-day history. Data sent: visited domain.
-- `data.iana.org/rdap/dns.json` and the registry RDAP endpoint: registration data. Data sent: visited domain.
-- `dns.google/resolve`: A record lookup. Data sent: visited hostname.
-- `ipwho.is/<ip>`: geolocation, ISP and ASN. Data sent: resolved server IP.
-- `web.archive.org/cdx/search/cdx`: first and last capture. Data sent: visited domain.
-- `https://<host>/` and `http://<host>/`: HTTP status and latency probe. Data sent: normal GET request to the visited site.
-
-In **Offline mode** (Settings > Offline mode) the extension makes no outbound network requests at all and shows only the bundled ranking snapshots. The toolbar badge never makes network requests: it reads the local snapshot and the cached live rank.
-
-## Privacy
-
-The privacy policy is in `PRIVACY.md` (English) and `PRIVACY.es.md` (Spanish).
+In Offline mode (Settings) the extension makes zero outbound requests and shows only bundled snapshots. Privacy policy: PRIVACY.md (EN) and PRIVACY.es.md (ES).
 
 ## How to test
-
-1. Load the extension temporarily from `extension/manifest.json` (or install the signed build).
-2. Visit a website such as `https://www.github.com` and open the popup from the toolbar icon or with `Alt+Shift+R`.
-3. Check that the ranking sections fill progressively, that the footer links work and that the badge shows a rank.
-4. Open Settings from the gear icon, enable Offline mode, reopen the popup and confirm that only snapshot rows are shown and no network requests are made (the browser network monitor shows none).
-5. Use the copy button in the popup header to copy the plain-text report.
+1. Load extension/manifest.json or the signed build; visit https://www.github.com and open the popup (Alt+Shift+R).
+2. Check progressive sections, footer links and the rank badge.
+3. In Settings enable Offline mode, reopen the popup and confirm snapshot rows only and no network requests.
+4. Use the copy button.
 
 ## Known limitations
-
-- The bundled snapshots cover the top 1,000,000 domains of Tranco, Cisco Umbrella and Majestic Million; domains outside them show `—` in snapshot rows.
-- The HTTP probe and other requests go out from the browser, so sites that block bots or require cookies may respond differently from a normal visit.
-- Desktop Firefox 140+ is the validated target. Firefox for Android is not tested.
+- Bundled snapshots cover the top 1,000,000 domains of Tranco, Cisco Umbrella and Majestic Million; others show a dash.
+- Requests come from the browser, so sites that block bots may respond differently.
+- Validated on desktop Firefox 140+; Firefox for Android is not tested.
