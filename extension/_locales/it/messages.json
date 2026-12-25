@@ -6,7 +6,7 @@
     "message": "CyberRank"
   },
   "extDescription": {
-    "message": "Mostra la classifica pubblica e i dati del sito visitato: Tranco, Cisco Umbrella, Majestic, RDAP, Wayback, DNS/geo e stato del server."
+    "message": "Mostra la popolarità del sito visitato e i suoi dati pubblici: registrazione del dominio, cronologia, posizione del server e stato del sito."
   },
   "commandOpen": {
     "message": "Apri CyberRank"

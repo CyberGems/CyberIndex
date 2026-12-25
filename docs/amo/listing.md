@@ -8,7 +8,7 @@ CyberRank
 
 ## Summary (short description)
 
-Public ranking and data for the site you visit: Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback, DNS/IP and HTTP status.
+See how popular any website is and inspect its public data: domain registration, history, server location and site status.
 
 ## Description (long)
 
