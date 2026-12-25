@@ -8,7 +8,7 @@ Contact: hello@cybergems.org
 
 - **Visited domain**: when you open the popup or refresh it, the extension derives the registrable domain from the active tab's URL (for example `example.com`) and uses it to query the public sources listed below.
 - **Server address**: the extension resolves the visited host's A record and sends that IP address to an IP geolocation service.
-- **Server probe**: the extension sends an HTTP GET request to the visited site itself to show its status code and response time.
+- **Server probe**: the extension sends an HTTPS GET request to the visited site itself to show the first response status and response time. Redirects are not followed; it never falls back to HTTP.
 - **Settings**: the offline mode preference is stored only in this browser profile (`browser.storage.local`) and is never transmitted.
 - **Local cache**: reports and probes are cached in `browser.storage.local` for 30 and 5 minutes so the popup does not repeat requests. You can clear it from Settings at any time.
 
@@ -21,7 +21,7 @@ Contact: hello@cybergems.org
 
 ## Third-party services
 
-Data is sent only when you open the popup or press refresh, and only over HTTPS. The extension sends the visited domain (or the resolved server IP) to:
+Data is sent only when you open the popup or press refresh, and only over HTTPS. API redirects are not followed, and RDAP registries without an HTTPS endpoint are skipped. The extension sends the visited domain (or the resolved server IP) to:
 
 - Tranco (tranco-list.eu): live rank and 30-day trend. Data sent: visited domain.
 - IANA RDAP bootstrap and the registry RDAP server (data.iana.org): registration data. Data sent: visited domain.
@@ -35,6 +35,10 @@ The extension also links to third-party sites (the sources, ICANN Lookup and ipi
 
 When **Offline mode** is enabled in Settings, the extension makes no outbound network requests and displays only the bundled ranking snapshots. The visited domain is not sent anywhere.
 
+## Private browsing
+
+CyberRank is disabled in private windows and does not process or cache private browsing data.
+
 ## Data retention
 
 The extension keeps the offline mode setting and the short-lived cache locally in `browser.storage.local` until you clear them (Settings has a clear-cache button) or Firefox removes the extension. The extension itself does not retain data on any server.
@@ -43,7 +47,7 @@ The extension keeps the offline mode setting and the short-lived cache locally i
 
 - `storage`: saves the offline mode setting and the cache locally.
 - `clipboardWrite`: lets the copy button write the plain-text report to the clipboard.
-- `<all_urls>`: allows the HTTP probe against the visited site, requests to the public APIs and reading the active tab URL for the badge and the popup report.
+- `<all_urls>`: allows the HTTPS probe against the visited site, requests to the public APIs and reading the active tab URL for the badge and the popup report.
 - `browsingActivity`: declares the processing of the visited domain described above.
 
 ## Changes and contact

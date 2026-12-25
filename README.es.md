@@ -191,6 +191,6 @@ Actualiza los snapshots con `python scripts/build_offline_data.py --no-cache` cu
 ## Limitaciones conocidas
 
 - Los snapshots offline cubren el top 1M de cada fuente. Para dominios fuera de ellos, las filas del snapshot muestran `—`; Tranco en vivo cubre el mismo top 1.000.000.
-- La sonda HTTP y el resto de peticiones salen desde el navegador: sitios que bloquean bots o que exigen cookies pueden responder de forma distinta a una visita normal.
+- La sonda usa solo HTTPS y muestra la primera respuesta (3xx si se oculta el código de redirección). No sigue redirecciones y omite los endpoints RDAP que solo ofrecen HTTP. Los sitios que bloquean bots o exigen cookies pueden responder de forma distinta a una visita normal. CyberRank está deshabilitado en ventanas privadas.
 - Los datos de terceros tienen sus licencias (Majestic CC BY 3.0, Tranco cita obligatoria). Las atribuciones se muestran en Ajustes.
 - Seis idiomas están incluidos, pero las traducciones no han sido revisadas por hablantes nativos. Para añadir otro idioma basta una entrada nueva en `scripts/build_locales.py` y regenerar los catálogos.

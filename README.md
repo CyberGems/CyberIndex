@@ -191,5 +191,5 @@ Refresh the snapshots with `python scripts/build_offline_data.py --no-cache` whe
 ## Known limitations
 
 - The offline snapshots cover the top 1M of each source. For domains outside them, the snapshot rows show `—`; live Tranco covers the same top 1,000,000.
-- The HTTP probe and other requests go out from the browser: sites that block bots or require cookies may respond differently from a normal visit.
+- The probe uses HTTPS only and reports the first response (3xx if a redirect status is hidden). Redirects are not followed and HTTP-only RDAP endpoints are skipped. Sites that block bots or require cookies may respond differently from a normal visit. CyberRank is disabled in private windows.
 - Third-party data carries its own licenses (Majestic CC BY 3.0, Tranco citation required). Attributions are shown in Settings.

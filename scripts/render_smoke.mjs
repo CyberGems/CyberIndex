@@ -152,6 +152,15 @@ const scenarios = {
     vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(fullReport)});`, ctx);
     return vm.runInContext("globalThis.__html", ctx);
   },
+  "HTTPS redirect": () => {
+    const r = JSON.parse(JSON.stringify(fullReport));
+    r.probe.data.status = "3xx";
+    vm.runInContext(`pendingSet = new Set(); renderReport(${JSON.stringify(r)});`, ctx);
+    const html = vm.runInContext("globalThis.__html", ctx);
+    const text = vm.runInContext(`reportAsText(${JSON.stringify(r)})`, ctx);
+    check("redirect: displays status family in popup and copied report", html.includes("HTTP 3xx") && text.includes("HTTP 3xx"));
+    return html;
+  },
   "progressive partial": () => {
     vm.runInContext(
       `applyProgress({ kind: "partial", host: "www.github.com", report: ${JSON.stringify(fullReport)}, pending: ["probe", "rdap"] })`,

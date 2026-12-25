@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "incognito": "not_allowed",
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
   "default_locale": "en",
