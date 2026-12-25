@@ -2,9 +2,11 @@
   English · <a href="./README.es.md">Español</a>
 </p>
 
-<h1 align="center">
-  <img src="assets/cyberrank.png" width="56" height="56" alt="CyberRank icon" /> CyberRank
-</h1>
+<p align="center">
+  <img src="assets/cyberrank.png" width="128" height="128" alt="CyberRank icon" />
+</p>
+
+<h1 align="center">CyberRank</h1>
 
 A Firefox extension from the [CyberGems](https://cybergems.org) suite that shows public ranking and data for the site you visit. It was created as an alternative to Alexa-based ranking extensions that are no longer available or have stopped working.
 
@@ -24,6 +26,16 @@ It uses only free public sources that need no registration or API key. The inter
 | IP, provider, ASN and location | [Google DNS](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Free, no key | |
 | HTTP status and latency | Own probe from the background script | Free, no key | May fail if the site blocks requests |
 
+## About the ranking sources
+
+Alexa Rank was discontinued, so these three public lists have become the reference alternatives used by researchers, security tools and SEO analysts. None of them requires registration or an API key:
+
+- **[Tranco](https://tranco-list.eu/)** is a research-oriented top-1,000,000 ranking created by academic researchers and presented at [NDSS 2019](https://arxiv.org/abs/1806.01156) (*"Tranco: A Research-Oriented Top Sites Ranking Hardened Against Manipulation"*). It combines several independent popularity lists over a 30-day window to reduce day-to-day noise and make the rank harder to manipulate. Unlike commercial estimates, its methodology is public and each daily list is archived with a permanent identifier so results can be reproduced. CyberRank shows its live rank plus the 30-day history returned by the Tranco API.
+- **[Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html)** ranks the top 1,000,000 domains by DNS query volume observed by Cisco Umbrella's resolvers (formerly OpenDNS), aggregating each domain together with all its subdomains. Cisco publishes it daily as a public CSV. It reflects DNS resolution activity rather than visits to a specific page.
+- **[Majestic Million](https://majestic.com/reports/majestic-million)** ranks the top 1,000,000 domains by link popularity from Majestic's web crawl, specifically the number of distinct referring subnets (a proxy for how many independent sites link to a domain). It is published under CC BY 3.0.
+
+Each list measures something different (aggregated multi-source popularity, DNS queries and incoming links), so the same site can hold very different positions in each one. Showing all three together gives a broader picture than a single number, but none of them measures a site's visitor count or revenue.
+
 The **toolbar badge** shows the rank (`30`, `1.2k`, `120k`) and updates when you switch tabs. It uses the live Tranco result if cached and the offline snapshot otherwise; the tooltip indicates which one (`(live)` or `(snapshot)`).
 
 Settings includes an **offline mode** that disables all outbound network traffic and shows only the offline snapshot.
@@ -32,7 +44,7 @@ Every source row has a `↗` link to open it in a new tab and cross-check the da
 
 The hero chart shows the **start and end dates** below the axis, a baseline and the position range for the period (`best #… · worst #…`).
 
-The popup has **a single vertical scrollbar** (the styled inner one on `#content`) and **no horizontal scrollbar**: `html`, `body` and `#app` use `overflow: hidden` and a 540 px max height so Firefox does not add its own document scrollbar. The header, footer and optional-sources button stay fixed.
+The popup has **a single vertical scrollbar** (the styled inner one on `#content`) and **no horizontal scrollbar**: `html`, `body` and `#app` use `overflow: hidden` and a 540 px max height so Firefox does not add its own document scrollbar. The header and footer stay fixed.
 
 What it **does not** include: commercial traffic metrics such as bounce rate, visits, visitor countries, traffic sources, keywords and similar sites, because there is no free public equivalent.
 

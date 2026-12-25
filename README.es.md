@@ -2,9 +2,11 @@
   <a href="./README.md">English</a> · Español
 </p>
 
-<h1 align="center">
-  <img src="assets/cyberrank.png" width="56" height="56" alt="Icono de CyberRank" /> CyberRank
-</h1>
+<p align="center">
+  <img src="assets/cyberrank.png" width="128" height="128" alt="Icono de CyberRank" />
+</p>
+
+<h1 align="center">CyberRank</h1>
 
 Extensión para Firefox de la suite [CyberGems](https://cybergems.org) que muestra el ranking y datos públicos del sitio que visitas. Se creó como alternativa a las extensiones de ranking basadas en Alexa que ya no están disponibles o han dejado de funcionar.
 
@@ -24,6 +26,16 @@ Usa solo fuentes públicas gratuitas que no requieren registro ni clave de API. 
 | IP, proveedor, ASN y ubicación | [DNS de Google](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Gratis, sin clave | |
 | Estado HTTP y latencia | Sonda propia desde el background | Gratis, sin clave | Puede fallar si el sitio bloquea peticiones |
 
+## Sobre las fuentes de ranking
+
+Alexa Rank dejó de publicarse, así que estas tres listas públicas se han convertido en las alternativas de referencia que usan investigadores, herramientas de seguridad y analistas SEO. Ninguna exige registro ni clave de API:
+
+- **[Tranco](https://tranco-list.eu/)** es un ranking de investigación del top 1.000.000 creado por un equipo académico y presentado en [NDSS 2019](https://arxiv.org/abs/1806.01156) (*«Tranco: A Research-Oriented Top Sites Ranking Hardened Against Manipulation»*). Combina varias listas independientes en una ventana de 30 días para reducir el ruido diario y dificultar la manipulación. A diferencia de las estimaciones comerciales, su metodología es pública y cada lista diaria queda archivada con un identificador permanente para poder reproducir los resultados. CyberRank muestra su posición en vivo junto al historial de 30 días que devuelve la API de Tranco.
+- **[Cisco Umbrella](https://umbrella-static.s3-us-west-1.amazonaws.com/index.html)** ordena el top 1.000.000 de dominios por volumen de consultas DNS observadas por los resolvers de Cisco Umbrella (antes OpenDNS), agregando cada dominio junto con todos sus subdominios. Cisco lo publica a diario como CSV público. Refleja actividad de resolución DNS, no visitas a una página concreta.
+- **[Majestic Million](https://majestic.com/reports/majestic-million)** ordena el top 1.000.000 por popularidad de enlaces a partir del rastreo web de Majestic, concretamente por el número de subredes distintas que enlazan a un dominio (una medida aproximada de cuántos sitios independientes lo enlazan). Se publica bajo CC BY 3.0.
+
+Cada lista mide algo distinto (popularidad agregada de varias fuentes, consultas DNS y enlaces entrantes), de modo que un mismo sitio puede ocupar posiciones muy diferentes en cada una. Ver las tres a la vez ofrece una visión más completa que un solo número, pero ninguna de ellas mide el número de visitantes ni los ingresos de un sitio.
+
 El **badge** de la barra de herramientas muestra el ranking (`30`, `1.2k`, `120k`) y se actualiza al cambiar de pestaña. Usa el resultado en vivo de Tranco si está en caché y, si no, el snapshot offline; el tooltip indica cuál de los dos (`(en vivo)` o `(snapshot)`).
 
 En Ajustes existe un **modo sin red** que desactiva toda salida a internet y muestra solo el snapshot offline.
@@ -32,7 +44,7 @@ Cada fila de fuente tiene un enlace `↗` para abrirla en una pestaña nueva y c
 
 El gráfico del hero muestra las **fechas de inicio y fin** bajo el eje, una línea base de referencia y debajo el rango de posiciones del período (`mejor #… · peor #…`).
 
-El popup tiene **una sola barra de desplazamiento vertical** (la interna de `#content`, con estilo) y **ninguna horizontal**: `html`, `body` y `#app` tienen `overflow: hidden` y altura máxima de 540 px para que Firefox no añada su propia barra del documento. El encabezado, el pie y el botón de fuentes opcionales quedan fijos.
+El popup tiene **una sola barra de desplazamiento vertical** (la interna de `#content`, con estilo) y **ninguna horizontal**: `html`, `body` y `#app` tienen `overflow: hidden` y altura máxima de 540 px para que Firefox no añada su propia barra del documento. El encabezado y el pie quedan fijos.
 
 Lo que **no** incluye: métricas comerciales de tráfico como porcentaje de rebote, visitas, países de origen, fuentes de tráfico, palabras clave y sitios similares, porque no tienen equivalente público gratuito.
 
