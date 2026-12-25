@@ -307,7 +307,7 @@ function serverCard(report) {
   const encDomain = encodeURIComponent(report.domain);
   const rows = [];
 
-  // Live HTTP probe
+  // Live HTTPS probe
   const probe = report.probe;
   if (!probe || pendingSet.has("probe")) {
     rows.push(pendingRow(t("serverStatus")));

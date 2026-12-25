@@ -2,6 +2,20 @@
 
 All notable changes to CyberRank are documented in this file.
 
+## [Unreleased]
+
+### 🇺🇸 English
+
+- All remote requests require HTTPS; API redirects are not followed and RDAP registries without an HTTPS endpoint are skipped.
+- The server probe uses HTTPS only, does not follow redirects and reports a hidden redirect status as 3xx.
+- CyberRank is disabled in private windows and rejects private-window messages before reading or caching data.
+
+### 🇪🇸 Español
+
+- Todas las peticiones remotas exigen HTTPS; no se siguen redirecciones de las API y se omiten los registros RDAP sin endpoint HTTPS.
+- La sonda al servidor usa solo HTTPS, no sigue redirecciones y muestra un estado de redirección oculto como 3xx.
+- CyberRank está deshabilitado en ventanas privadas y rechaza mensajes de ventanas privadas antes de leer o guardar datos en caché.
+
 ## [1.0.0] - 2026-12-24
 
 ### 🇺🇸 English

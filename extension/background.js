@@ -432,12 +432,13 @@ async function probeSite(host) {
     return {
       reachable: true,
       status: res.type === "opaqueredirect" ? "3xx" : res.status,
-      statusText: res.statusText || "",
       ms,
       url,
     };
   } catch (err) {
-    return { reachable: false, error: friendlyError(err) };
+    // Fetch reports TLS and network failures as TypeError; keep the UI localized.
+    const error = err && err.name === "TypeError" ? t("noResponseShort") : friendlyError(err);
+    return { reachable: false, error };
   } finally {
     clearTimeout(timer);
   }

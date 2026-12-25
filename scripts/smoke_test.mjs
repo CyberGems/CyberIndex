@@ -177,7 +177,7 @@ check("Tranco live", report.sources.tranco.ok && report.sources.tranco.data.rank
 check("RDAP", report.sources.rdap.ok && Boolean(report.sources.rdap.data.registrar || report.sources.rdap.data.created), report.sources.rdap.ok ? `${report.sources.rdap.data.registrar || "?"} / ${report.sources.rdap.data.created || "?"}` : report.sources.rdap.error);
 check("Wayback", report.sources.wayback.ok && report.sources.wayback.data.found, report.sources.wayback.ok ? `${report.sources.wayback.data.first}..${report.sources.wayback.data.last}` : report.sources.wayback.error);
 check("DNS + geo", report.sources.serverGeo.ok && Boolean(report.sources.serverGeo.data.ip), report.sources.serverGeo.ok ? `${report.sources.serverGeo.data.ip} ${report.sources.serverGeo.data.isp || ""}` : report.sources.serverGeo.error);
-check("HTTP probe", report.probe.ok && report.probe.data.reachable, report.probe.ok ? `HTTP ${report.probe.data.status} in ${report.probe.data.ms} ms` : report.probe.error);
+check("HTTPS probe", report.probe.ok && report.probe.data.reachable, report.probe.ok ? `HTTP ${report.probe.data.status} in ${report.probe.data.ms} ms` : report.probe.error);
 
 // --- Progressive notifications ---------------------------------------------
 const partialMsg = progressMessages.find((m) => m.type === "reportProgress" && m.kind === "partial");

@@ -69,6 +69,14 @@ test("TLS failure never retries in plaintext", async () => {
   assert.equal(h.calls[0].options.redirect, "manual");
 });
 
+test("probe network failure reports a localized message instead of a raw browser error", async () => {
+  const h = setup(async () => { throw new TypeError("NetworkError when attempting to fetch resource."); });
+  const result = await h.eval('probeSite("example.test")');
+  assert.equal(result.reachable, false);
+  assert.equal(result.error, "noResponseShort");
+  assert.deepEqual(h.calls.map(c => c.url), ["https://example.test/"]);
+});
+
 test("probe stops at a redirect, including an opaque HTTPS-to-HTTP redirect", async () => {
   const h = setup(async (_, options) => {
     assert.equal(options.redirect, "manual");

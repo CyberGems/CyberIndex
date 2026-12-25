@@ -352,7 +352,7 @@
     "message": "Offline mode, cache and source attributions."
   },
   "optionsNote": {
-    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTP probe work with no registration or API key. No settings are sent anywhere."
+    "message": "Tranco, Cisco Umbrella, Majestic Million, RDAP, Wayback Machine, DNS with geolocation and the HTTPS probe work with no registration or API key. No settings are sent anywhere."
   },
   "offlineTitle": {
     "message": "Offline mode (offline snapshot only)"

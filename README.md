@@ -24,7 +24,7 @@ It uses only free public sources that need no registration or API key. The inter
 | Registrar, creation, expiration, nameservers | RDAP via [IANA bootstrap](https://data.iana.org/rdap/dns.json) | Free, no key | Varies by TLD |
 | First and last capture | [Wayback Machine CDX](https://web.archive.org/cdx/) | Free, no key | |
 | IP, provider, ASN and location | [Google DNS](https://dns.google/) + [ipwho.is](https://ipwho.is/) | Free, no key | |
-| HTTP status and latency | Own probe from the background script | Free, no key | May fail if the site blocks requests |
+| HTTPS status and latency | Own HTTPS probe from the background script (no redirects) | Free, no key | May fail if the site blocks requests or has no HTTPS |
 
 ## About the ranking sources
 
@@ -113,6 +113,7 @@ scripts/
   build_icons.py         Generates the PNG icons without dependencies
   smoke_test.mjs         Tests the background script in Node against the live APIs
   render_smoke.mjs       Tests popup rendering in Node with a DOM stub (no network)
+  privacy_test.mjs       Tests privacy boundaries in Node (no network)
   build_preview.mjs      Generates a static headless preview of the popup
   capture_previews.mjs   Captures and crops the README screenshots at natural height
 dist/
@@ -156,6 +157,9 @@ node scripts/smoke_test.mjs www.github.com
 # Popup render test (all branches and links, no network)
 node scripts/render_smoke.mjs
 
+# Privacy boundary tests (no network)
+node --test scripts/privacy_test.mjs
+
 # Lint and package
 npx web-ext lint --source-dir extension
 npx web-ext build --source-dir extension --artifacts-dir dist --filename cyberrank-1.0.0.zip --overwrite-dest
@@ -174,8 +178,9 @@ Verification status during development:
 
 - `web-ext lint`: 0 errors, 0 notices, 1 warning (`KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION`): without `gecko_android` the linter assumes Firefox for Android 140, which predates `data_collection_permissions`. Desktop Firefox 140+ is the validated target.
 - `check-i18n.mjs`: all 111 keys x 6 languages aligned, placeholders match, no missing `__MSG__` or `data-i18n` key, no Spanish prose left in extension source.
-- `smoke_test.mjs` against `www.github.com`: 34/34 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTP probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live, snapshot and no-rank badge, offline mode even with a cached online report and 0 network calls).
-- `render_smoke.mjs`: all popup branches (full, progressive, offline mode, all sources failing and apex domain) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, and no domain leakage in offline mode.
+- `smoke_test.mjs` against `www.github.com`: 34/34 checks (PSL ICANN and PRIVATE, badge format capped at 4 characters, Tranco, Umbrella, Majestic, RDAP, Wayback, DNS/geo, HTTPS probe, host-keyed cache and on-disk index, pruning after simulating an event page restart, progress, live, snapshot and no-rank badge, offline mode even with a cached online report and 0 network calls).
+- `render_smoke.mjs`: all popup branches (full, progressive, offline mode, all sources failing, apex domain and HTTPS redirect) with no reference errors, clean `https://` links, `target="_blank"` and `rel="noopener noreferrer"`, no domain leakage in offline mode, and the good/review pill for 3xx and 500 probe statuses.
+- `privacy_test.mjs`: 9/9 checks (manifest opts out of private windows, no plaintext retry after TLS failure, opaque redirect reported as 3xx, normal HTTPS status and body cancel, API requests reject plaintext and block redirects, RDAP skips HTTP-only registries, network probe failures show a localized message, private senders and private tab events touch neither storage nor badges).
 - The popup was reviewed with headless Chrome captures over mock data; it has not been clicked through inside Firefox.
 
 ## Package size
