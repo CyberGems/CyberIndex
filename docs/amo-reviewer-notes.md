@@ -19,14 +19,12 @@ There is no content script, no remote code, no analytics, no telemetry and no ba
 
 All requests originate from the background event page, use HTTPS, and happen only when the popup is opened or refreshed, except where noted.
 
-| Endpoint | Purpose | Data sent |
-|---|---|---|
-| `tranco-list.eu/api/ranks/domain/<domain>` | live rank and 30-day history | visited domain |
-| `data.iana.org/rdap/dns.json` and the registry RDAP endpoint | registration data | visited domain |
-| `dns.google/resolve` | A record lookup | visited hostname |
-| `ipwho.is/<ip>` | geolocation, ISP and ASN | resolved server IP |
-| `web.archive.org/cdx/search/cdx` | first and last capture | visited domain |
-| `https://<host>/` and `http://<host>/` | HTTP status and latency probe | normal GET request to the visited site |
+- `tranco-list.eu/api/ranks/domain/<domain>`: live rank and 30-day history. Data sent: visited domain.
+- `data.iana.org/rdap/dns.json` and the registry RDAP endpoint: registration data. Data sent: visited domain.
+- `dns.google/resolve`: A record lookup. Data sent: visited hostname.
+- `ipwho.is/<ip>`: geolocation, ISP and ASN. Data sent: resolved server IP.
+- `web.archive.org/cdx/search/cdx`: first and last capture. Data sent: visited domain.
+- `https://<host>/` and `http://<host>/`: HTTP status and latency probe. Data sent: normal GET request to the visited site.
 
 In **Offline mode** (Settings > Offline mode) the extension makes no outbound network requests at all and shows only the bundled ranking snapshots. The toolbar badge never makes network requests: it reads the local snapshot and the cached live rank.
 

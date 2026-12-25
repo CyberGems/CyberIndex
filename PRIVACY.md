@@ -23,13 +23,11 @@ Contact: hello@cybergems.org
 
 Data is sent only when you open the popup or press refresh, and only over HTTPS. The extension sends the visited domain (or the resolved server IP) to:
 
-| Service | Purpose | Data sent |
-|---|---|---|
-| Tranco (tranco-list.eu) | live rank and 30-day trend | visited domain |
-| IANA RDAP bootstrap and the registry RDAP server (data.iana.org) | registration data | visited domain |
-| Google Public DNS (dns.google) | A record lookup | visited hostname |
-| ipwho.is | IP geolocation, ISP and ASN | resolved server IP |
-| Wayback Machine CDX (web.archive.org) | first and last capture | visited domain |
+- Tranco (tranco-list.eu): live rank and 30-day trend. Data sent: visited domain.
+- IANA RDAP bootstrap and the registry RDAP server (data.iana.org): registration data. Data sent: visited domain.
+- Google Public DNS (dns.google): A record lookup. Data sent: visited hostname.
+- ipwho.is: IP geolocation, ISP and ASN. Data sent: resolved server IP.
+- Wayback Machine CDX (web.archive.org): first and last capture. Data sent: visited domain.
 
 The extension also links to third-party sites (the sources, ICANN Lookup and ipinfo.io) in new tabs; those sites are only contacted if you click a link.
 
