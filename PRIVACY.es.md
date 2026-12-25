@@ -23,13 +23,11 @@ Contacto: hello@cybergems.org
 
 Los datos se envían solo al abrir el popup o pulsar actualizar, y siempre por HTTPS. La extensión envía el dominio visitado (o la IP resuelta del servidor) a:
 
-| Servicio | Finalidad | Dato enviado |
-|---|---|---|
-| Tranco (tranco-list.eu) | ranking en vivo y tendencia de 30 días | dominio visitado |
-| Bootstrap RDAP de IANA y servidor RDAP del registro (data.iana.org) | datos de registro | dominio visitado |
-| Google Public DNS (dns.google) | consulta del registro A | host visitado |
-| ipwho.is | geolocalización de IP, ISP y ASN | IP resuelta del servidor |
-| Wayback Machine CDX (web.archive.org) | primera y última captura | dominio visitado |
+- Tranco (tranco-list.eu): ranking en vivo y tendencia de 30 días. Dato enviado: dominio visitado.
+- Bootstrap RDAP de IANA y servidor RDAP del registro (data.iana.org): datos de registro. Dato enviado: dominio visitado.
+- Google Public DNS (dns.google): consulta del registro A. Dato enviado: host visitado.
+- ipwho.is: geolocalización de IP, ISP y ASN. Dato enviado: IP resuelta del servidor.
+- Wayback Machine CDX (web.archive.org): primera y última captura. Dato enviado: dominio visitado.
 
 La extensión también enlaza a sitios de terceros (las fuentes, ICANN Lookup e ipinfo.io) en pestañas nuevas; esos sitios solo se contactan si haces clic en un enlace.
 

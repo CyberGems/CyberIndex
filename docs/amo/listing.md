@@ -50,7 +50,7 @@ GNU General Public License v3.0 (GPL-3.0)
 - Support email: hello@cybergems.org
 - Support site: https://github.com/CyberGems/CyberRank/issues
 - Privacy policy: https://github.com/CyberGems/CyberRank/blob/main/PRIVACY.md
-- Reviewer notes: `docs/amo-reviewer-notes.md` in the repository
+- Reviewer notes: https://github.com/CyberGems/CyberRank/blob/main/docs/amo-reviewer-notes.md
 
 ## Release notes 1.0.0
 
